@@ -1,0 +1,22 @@
+<style>
+#loading{position:fixed;inset:0;z-index:100;background:#f3e6d4 url("@cover@") left center/cover no-repeat;display:grid;align-items:center}
+#loading section{margin-left:7vw;width:32vw;text-align:center;color:#30251c;font:clamp(16px,2vw,32px) Songti SC,STSong,serif;text-shadow:0 1px 5px #fff}
+#loading strong{display:block;font-size:3em;letter-spacing:.12em;margin-bottom:.35em}
+#loading progress{display:block;margin:.7em auto;width:75%;height:.42em;accent-color:#a62916}
+#loading button{margin-top:.75em;background:#a62916;color:#fff;padding:.4em 1em;border:0;font:inherit;cursor:pointer}
+</style>
+<div id="loading">
+  <section>
+    <strong>墨行</strong>
+    <div id="loadStatus" role="status">正在载入江湖…</div>
+    <progress id="loadProgress" aria-label="游戏资源"></progress>
+    <button hidden id="retryLoad" onclick="location.reload()">重新载入</button>
+  </section>
+</div>
+<script>
+function loadFailed() {
+  document.getElementById('loadStatus').textContent = '加载失败，请检查网络'
+  document.getElementById('loadProgress').hidden = true
+  document.getElementById('retryLoad').hidden = false
+}
+</script>

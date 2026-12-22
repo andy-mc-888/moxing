@@ -974,6 +974,7 @@ $('world').onpointerup=e=>{
 $('world').onpointercancel=()=>resetInputs();
 document.oncontextmenu=e=>e.preventDefault();
 onkeydown=e=>{
+ if($('stage').inert)return;
  let code=e.code;
  if(['Space','ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Enter'].includes(code))e.preventDefault();
  if((overlay==='atlas'||overlay==='waymap')&&code==='Tab')e.preventDefault();

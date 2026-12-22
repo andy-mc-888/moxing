@@ -1,6 +1,16 @@
 # 墨行
 
-水墨风格的 Canvas 2D 离线游戏。构建后用 Chrome 打开 [dist/墨行.html](dist/墨行.html)，点击「踏入江湖」进入云津港。页面已内嵌脚本、样式、字体和图集，无需启动服务器。
+[直接在线玩《墨行》](https://andy-mc-888.github.io/moxing/) · 推荐使用电脑、键盘和鼠标。
+
+## 在线发布
+
+推送到 `main` 后，[GitHub Actions](https://github.com/andy-mc-888/moxing/actions/workflows/pages.yml) 自动检查脚本、构建并发布到 GitHub Pages。构建失败时保留上一个已发布版本。开发分支的推送不会更新线上游戏。
+
+本地运行 `npm run build:web`，再运行 `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/web`，打开 [本地预览](http://127.0.0.1:8000/)。网页与离线版共用游戏源码。在线版按文件内容生成资源名，首次进入需要加载全部游戏图片，后续可复用浏览器缓存。存档保存在当前浏览器，在线和离线进度独立。
+
+## 离线游戏
+
+运行 `npm run build` 后用 Chrome 打开 [dist/墨行.html](dist/墨行.html)，点击「踏入江湖」进入云津港。页面已内嵌脚本、样式、字体和图集，无需启动服务器。
 
 ## 在 macOS 上开发
 
@@ -33,7 +43,7 @@ open -a "Google Chrome" dist/墨行.html
 
 ## 开发约定
 
-从本地 `main` 创建任务分支，按[开发工作流](docs/开发工作流.md)检查改动。迁移前最后一个游戏版本为 `0ea0b8b`，旧主线保存在 `archive/previous-main`。构建产物、依赖和视频不提交。
+从本地 `main` 创建任务分支，按[开发工作流](docs/开发工作流.md)检查改动。构建产物、依赖和视频不提交。
 
 - [美术资源生产规范 v2](docs/美术资源生产规范-v2.md)和[资源验收门禁](docs/资源验收门禁.md)规定素材生成、合成和入库要求。
 - [大地图分块方案](docs/大地图分块方案-v1.md)说明区域、图层和碰撞边界。

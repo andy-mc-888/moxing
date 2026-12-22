@@ -3,9 +3,28 @@ const path = require("node:path")
 const { execFileSync } = require("node:child_process")
 
 const read = file => fs.readFileSync(file, "utf8")
-const base = file => fs.readFileSync(file).toString("base64")
-const output = process.argv[2] || "dist/墨行.html"
+
+const { createHash } = require("node:crypto")
+const web = process.argv[2] === "--web"
+const output = web ? "dist/web/index.html" : process.argv[2] || "dist/墨行.html"
+if (web) fs.rmSync("dist/web", { recursive: true, force: true })
 fs.mkdirSync(path.dirname(output), { recursive: true })
+
+// 资源与入口同目录，使用相对地址以兼容 GitHub Pages 的项目子路径。
+function emit(name, bytes) {
+  const { name: stem, ext } = path.parse(name)
+  const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 16)
+  const filename = stem + "." + hash + ext
+  fs.writeFileSync(path.join(path.dirname(output), filename), bytes)
+  return "./" + filename
+}
+
+function resource(file) {
+  const bytes = fs.readFileSync(file)
+  if (web) return emit(file, bytes)
+  const mime = file.endsWith(".woff2") ? "font/woff2" : "image/webp"
+  return "data:" + mime + ";base64," + bytes.toString("base64")
+}
 
 // 游戏脚本共享全局作用域，按依赖顺序拼接，最后运行 init.js。
 const scripts = [
@@ -51,32 +70,46 @@ try {
       "assets/fonts/" + file + ".ttf", "--text-file=" + letters,
       "--flavor=woff2", "--output-file=" + font
     ])
-    page = page.replace("@" + file + "@", base(font))
+    page = page.replace("@" + file + "@", resource(font))
   }
 } finally {
   fs.rmSync(temp, { recursive: true })
 }
 
+let coverURL
 for (const key of ["cover", "field", "cast", "night", "town", "burst"]) {
   const file = key === "burst" ? key : "sky" + key
-  page = page.replace("@" + key + "@", base("assets/" + file + ".webp"))
+  const url = resource("assets/" + file + ".webp")
+  if (key === "cover") coverURL = url
+  page = page.replace("@" + key + "@", url)
 }
 for (const file of images) {
   const key = file.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
-  page = page.replace("@" + key + "@", base("assets/" + file + ".webp"))
+  page = page.replace("@" + key + "@", resource("assets/" + file + ".webp"))
 }
 const copyright = read("assets/fonts/OFLz.txt").split("\n")[0]
 const license = read("assets/fonts/OFL.txt").replaceAll("--", "—")
 page = page.replace("<!--LICENSE-->", () => "<!--\n" + copyright + "\n" + license + "\n-->")
 
-const flows = { flowCourt: base("assets/motion-art/court.webp") }
+const flows = { flowCourt: resource("assets/motion-art/court.webp") }
 const flowCells = []
 for (let k = 0; k < 21; k++) {
   const prefix = "assets/motion-art/flow" + k
-  flows["flow" + k] = base(prefix + ".webp")
+  flows["flow" + k] = resource(prefix + ".webp")
   flowCells.push(JSON.parse(read(prefix + "-bounds.json")).bounds)
 }
 page = page.replace("/*MOTION*/", () =>
   "Object.assign(assets," + JSON.stringify(flows) + ");\nconst flowFrames=" + JSON.stringify(flowCells) + ";")
+if (web) {
+  page = page.replace(/<style>([\s\S]*?)<\/style>/, (_, css) =>
+    '<link rel="stylesheet" href="' + emit("game.css", css) + '">')
+  page = page.replace(/<script>([\s\S]*?)<\/script>/, (_, js) => {
+    new (require("node:vm").Script)(js)
+    if (/@[a-zA-Z0-9]+@/.test(js)) throw new Error("游戏资源未完整替换")
+    const url = emit("game.js", js)
+    return '<script src="' + url + '" onerror="loadFailed()"></script>'
+  })
+  page = page.replace("<body>", () => "<body>" + read("src/loading.html").replace("@cover@", coverURL))
+}
 fs.writeFileSync(output, page)
 console.log(output)
