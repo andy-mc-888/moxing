@@ -1,0 +1,17 @@
+{
+  "name": "moxing",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:preview": "node scripts/build.js dist/墨行·统一画质预览.html",
+    "check": "find src scripts -name \"*.js\" -print0 | xargs -0 -n 1 node --check",
+    "art:normalize": "node scripts/normalize-alpha-assets.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}

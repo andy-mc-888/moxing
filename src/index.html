@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>墨行 · 云海空战</title>
+<!--LICENSE-->
+<style>
+@font-face{font-family:brush;src:url(data:font/woff2;base64,@ma@)}
+@font-face{font-family:wild;src:url(data:font/woff2;base64,@zhi@)}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+html,body{height:100%;width:100%;overflow:clip;overflow-anchor:none}
+body{margin:0;background:#171715;color:#29221c;font-family:Songti SC,STSong,SimSun,serif}
+[hidden]{display:none!important}
+#back{position:fixed;inset:0;background:left center/cover no-repeat;pointer-events:none}
+#back.dim{filter:brightness(.47) blur(15px);transform:scale(1.1)}
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
+#world{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;transition:transform .2s,filter .2s,color .2s;display:inline-flex;align-items:center;justify-content:center;gap:12px}
+button:focus-visible{outline:3px solid #dfac57;outline-offset:4px}
+button:hover{filter:brightness(1.18);transform:translateY(-3px)}
+button:active{transform:scale(.96)}
+svg{height:1.12em;width:1.12em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#menu{position:absolute;top:126px;left:18px;width:645px;text-align:center;color:#221f1b}
+#logo{width:645px;height:311px;display:block;overflow:visible}
+.tagline{display:flex;gap:18px;align-items:center;justify-content:center;margin:5px auto 84px;font:bold 25px 'Songti SC',STSong,serif;letter-spacing:8px;padding-left:8px}
+.tagline i,.orn i{display:inline-block;width:70px;height:1px;background:linear-gradient(90deg,transparent,#7f5733);position:relative}
+.tagline i:after,.orn i:after{content:"";position:absolute;background:#9f3825;width:8px;height:8px;transform:rotate(45deg);right:0;top:-4px}
+.tagline i:last-child,.orn i:last-child{transform:rotate(180deg)}
+.stroke{background:var(--red) center/100% 100% no-repeat;width:350px;height:94px;color:#fff2d5;font:40px brush;letter-spacing:9px;text-indent:9px;position:relative;text-shadow:0 2px 4px #6d2116}
+.stroke:before,.stroke:after{content:"";width:9px;height:9px;border:1px solid #ffdaa3;transform:rotate(45deg);margin:0 14px;box-shadow:inset 0 0 0 2px #a52c1b;background:#ffdda8}
+.links{margin-top:34px;display:flex;align-items:center;gap:31px;justify-content:center}
+.links button{font:bold 26px 'Songti SC',serif;letter-spacing:3px}
+.links button:hover,.bare:hover{color:#a22b16}
+.links b{height:22px;width:1px;background:#64412688}
+#tools{position:absolute;right:40px;top:32px;display:flex;gap:16px}
+.icon{font-size:25px;width:54px;height:54px;border-radius:50%;background:#201e1bdb;color:#fbeaca;box-shadow:0 0 0 1px #38261b,inset 0 0 0 3px #211e19,inset 0 0 0 4px #cbb58a}
+.icon:hover{color:white;background:#972d1c}
+#shade{position:absolute;inset:-100%;background:#17120f88;display:grid;place-items:center;backdrop-filter:blur(5px);animation:appear .24s}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+.paper{background:linear-gradient(#ffefce44,#fffaee50),var(--paper) left top/340% auto;color:#30241b;box-shadow:0 18px 65px #0006;outline:1px solid #88582f88;outline-offset:-14px}
+#panel{position:relative;text-align:center;width:1020px;padding:52px 72px}
+.orn{display:flex;align-items:center;justify-content:center;gap:20px;font:59px brush;letter-spacing:6px;margin:0 0 31px}
+#close{position:absolute;right:32px;top:31px;width:45px;height:45px;font-size:28px}
+#guide{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;text-align:left;font-size:23px;font-weight:600;line-height:1.52}
+#guide h3{margin:0 0 4px;color:#9d311c;font:31px brush;display:flex;align-items:center;gap:12px}
+kbd{font:600 18px system-ui;border:1px solid;border-radius:4px;min-width:32px;padding:3px 9px;text-align:center;color:#44301f}
+#guide footer{grid-column:1/-1;border-top:1px solid #724a3155;padding-top:18px;line-height:1.8}
+#guide footer strong{font:27px brush;margin-right:14px}
+.choice{display:flex;align-items:center;justify-content:flex-start;width:100%;margin-top:16px;color:#fff3da;text-shadow:1px 2px 4px #100b06;background:center 35%/cover;border:2px solid #a07d52;box-shadow:inset 0 0 0 4px #ffe8b511;font:42px brush;padding:32px;gap:29px}
+.choice small{font:600 23px 'Songti SC',serif;letter-spacing:3px}
+.choice span{margin-left:auto;font:22px 'Songti SC',serif}
+.choice:disabled{cursor:default;filter:grayscale(.89) brightness(.75);transform:none}
+#talk{position:absolute;inset:0;cursor:pointer}
+#box{position:absolute;bottom:45px;left:130px;width:1340px;min-height:222px;padding:36px 110px 50px 235px;animation:appear .25s}
+#face{position:absolute;top:28px;left:43px;width:161px;height:161px;border-radius:50%;border:2px solid #795539;box-shadow:0 0 0 4px #eedfc4,0 0 0 5px #997551}
+#who{font:39px brush;color:#9d301b;letter-spacing:4px;margin-bottom:12px}
+#line{font:bold 29px/1.52 'Songti SC',serif;letter-spacing:1px}
+#next{position:absolute;right:39px;bottom:25px;font:25px brush;color:#8e291b}
+#skip{position:absolute;top:42px;left:46px;padding:10px 18px;color:ivory;background:#231e19c9;font:23px brush;letter-spacing:3px}
+#results{font:bold 28px/1.8 'Songti SC',serif;margin:15px auto 33px}
+#panel .links button{font-size:26px}
+#portrait{display:none}
+@media(orientation:portrait){#portrait{display:block;position:absolute;bottom:12%;width:100%;text-align:center;color:#ffeed2;background:#1e1916bb;padding:12px;pointer-events:none}}
+#portNav{position:absolute;right:185px;top:30px;display:flex;gap:12px}
+#portNav button{font:25px brush;color:#fff1cf;border:1px solid #e4c48d;background:#211b14ed;box-shadow:0 1px 4px #1c1712a1,inset 0 0 0 3px #241e17,inset 0 0 0 4px #c8a77e77;height:56px;padding:0 23px}
+#portNav button:hover{background:#962f1b}
+#portNav span{color:#ffcd71}
+.brief>small,.modTitle{font:bold 23px 'Songti SC',serif;letter-spacing:3px;color:#93341f}
+.brief h2{margin:14px 0 18px}
+.request{display:flex;align-items:center;gap:28px;text-align:left;border-top:1px solid #975e2f66;border-bottom:1px solid #975e2f66;padding:13px 30px;font:bold 26px/1.6 'Songti SC',serif}
+.request strong{font:32px brush;color:#9a301d;display:block;margin-bottom:5px}
+#client{height:157px;width:145px}
+.goal{font:26px brush;margin:24px 0 12px;line-height:1.55}
+#close.backlink{position:static;font:bold 22px 'Songti SC',serif;margin-top:18px;width:auto;height:auto}
+.chapters,.mods,.strip,.display,.buy,.garageTitle,.specs div{display:flex;justify-content:space-between;gap:13px;align-items:center}
+.chapters,.mods{margin-top:19px}
+.chapters button,.mods button{flex:1;border:1px solid #9d714dbb;font:26px brush;padding:12px;color:#57391f}
+.chapters button[aria-pressed=true],.mods button[aria-pressed=true]{color:#fff2d8;background:#9b321e}
+button:disabled{opacity:.56;pointer-events:none}
+.garageTitle{font:48px brush;margin-right:64px}.garageTitle span{font:29px brush;color:#943119}
+.hangar{margin:-12px -12px -12px}
+.display{margin:19px 0 20px;border-top:1px solid #895b3377;padding:20px 10px 0}
+#previewJet{display:block;width:445px;height:191px;filter:drop-shadow(0 8px 5px #70461147)}
+.model{font:29px brush;color:#9a2b18;margin-top:8px}.model small{font:600 20px 'Songti SC',serif;color:#704127}
+.specs{width:375px;font:24px/1.8 'Songti SC',serif;text-align:left}.specs span{color:#197061;width:120px;font-weight:bold}.specs b{width:94px}.specs small{font-weight:bold;min-width:110px}
+.strip div{flex:1;display:grid;place-items:center;background:#7c513412;border:1px solid #88603555;padding:5px 0 10px;font:22px brush}.strip .current{border:2px solid #a23118;background:#fff8dc88;color:#9e321e}
+.strip canvas{width:156px;height:71px}.mods button{flex-direction:column;gap:6px;padding:9px 0}.mods small{font:600 20px 'Songti SC',serif}
+.modTitle{margin:22px auto 0;font-size:21px}.mods{margin:10px 0 14px}
+.buy{font:bold 22px 'Songti SC',serif;letter-spacing:1px;text-align:left}.buy .stroke{font-size:30px;letter-spacing:2px;height:85px;flex-shrink:0}
+#results em{font-style:normal;color:#a93419}
+
+.places{display:flex;gap:12px}
+.places button{flex:1;font:30px brush;border:1px solid #a57545;padding:14px 0;white-space:nowrap}
+.places small{font-size:19px}
+.places [aria-pressed=true]{background:#982d19;color:#fff4d8}
+.inTown{font:bold 22px 'Songti SC',serif;margin:20px auto 15px}
+.contracts button{display:flex;width:100%;gap:20px;margin-top:12px;background:#f9eac477;border:1px solid #99623e70;text-align:left;padding:7px 26px;justify-content:flex-start}
+.contracts button:hover{background:#fff2deaa;filter:none}
+.contracts canvas{width:84px;height:98px}
+.contracts b{font:34px brush}
+.contracts em{color:#a3311f;font:20px brush;border:1px solid;border-radius:3px;padding:1px 4px;vertical-align:5px;margin-left:8px}
+.contracts small{display:block;font:600 21px 'Songti SC',serif;margin-top:6px}
+.contracts strong{margin-left:auto;font:26px brush;color:#834a1a}
+.contracts span{font:25px brush;color:#9a2d1e;padding-left:23px;border-left:1px solid #b0805c}
+.legend{font:600 20px 'Songti SC',serif;margin-top:21px;color:#594331}
+.inTown{display:flex;justify-content:center;align-items:center;gap:21px}
+.inTown b{font:34px brush;color:#8e2e1a}
+.contracts button{gap:13px;padding:6px 20px}
+.contracts button.current{border-color:#a6341a;background:#ffefcda8}
+.contracts label{font:27px brush;color:#884024;cursor:inherit}
+.contracts strong{text-align:right;white-space:nowrap}
+.contracts span{width:114px;text-align:center}
+.contracts button:disabled{opacity:.88;filter:grayscale(.82);transform:none;color:#675b4f;background:#88694310;cursor:default}
+.contracts button:disabled canvas{opacity:.64}
+.lead{display:flex;margin:21px auto 0;color:#952d19;border:1px solid #a64227;background:#ffedcb77;padding:12px 22px;font:30px brush}
+.lead:hover{background:#ffedcb}
+#portNav button{padding:0 18px}
+#panel:has(.hangar){width:1130px;padding:40px 60px}
+.hangar{margin:0}
+.garageTitle{font-size:43px}
+.display{margin:9px 0 13px;padding:12px 8px 0}
+#previewJet{width:504px;height:222px;outline:1px solid #704121;outline-offset:-5px}
+.specs{width:432px;font-size:26px}
+.strip canvas{width:119px;height:49px}
+.strip div{padding:2px 0 6px;font-size:21px}
+.strip .future{filter:grayscale(.83);opacity:.66}
+.modTitle{margin:13px 0 7px}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 13px}
+.mods button{flex-direction:row;justify-content:space-between;font-size:23px;padding:10px 12px}
+.mods small{font-size:18px}
+.buy{border-top:1px solid #9e65387a;padding-top:10px;font-size:20px;gap:9px}
+.buy .stroke{width:298px;height:76px;font-size:33px}
+#upgrade{border:1px solid #96713b;background:#282019;color:#ffe8ab;font:30px brush;width:278px;height:61px;box-shadow:inset 0 0 0 3px #302615,inset 0 0 0 4px #d0ac6c}
+#itinerary{color:#9e361c;font-size:24px}
+.brief .goal{margin:12px 0 8px;line-height:1.36}
+#box:not([hidden]),#panel>.brief,#results,.hangar,.contracts button{animation:inkIn .32s ease-out both}
+.contracts button:nth-child(2){animation-delay:.055s}
+.contracts button:nth-child(3){animation-delay:.11s}
+@keyframes inkIn{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.hangar{position:relative}
+.hangar #close{right:-31px;top:0}
+.garageTitle{margin-right:55px}
+#portNav{gap:9px}
+#portNav button{padding:0 15px}
+.bagTabs{margin:0 44px 24px}
+.inventory{font:600 24px/1.45 'Songti SC',serif;text-align:left}
+.good{display:grid;grid-template-columns:68px 204px 182px 1fr;align-items:center;gap:12px;border-bottom:1px solid #9b663d66;padding:13px 9px}
+.good i{font:32px brush;width:55px;height:55px;text-align:center;line-height:51px;color:#fff1d5;border-radius:50%;border:2px solid #ffdaa5;box-shadow:0 0 0 2px #68432a}
+.good b,.inventory article b{font:29px brush;color:#943218}
+.good small{font-size:21px}
+.inventory footer{margin-top:19px;color:#89301a;font-size:22px}
+.inventory p{margin:3px 0 9px;font-size:21px}
+.inventory article{padding-top:7px;border-bottom:1px solid #9b663d66}
+.prize{color:#216052;font:27px brush;display:block;margin:8px auto;animation:inkIn .6s ease-out}
+#panel:has(.prize) #results{line-height:1.58;margin-bottom:18px}
+#panel:has(.prize) .links{margin-top:17px}
+#panel:has(.contracts){padding:36px 68px}
+#panel:has(.contracts) h2{margin-bottom:18px}
+.contracts canvas{height:82px;width:70px}
+#panel:has(.contracts) .legend{margin-top:14px}
+#portNav #jianghu{background:#8e2b1c;color:#fff2be}
+#panel:has(.guild){width:1180px;padding:41px 55px}
+.guild{font:600 23px/1.55 'Songti SC',serif}
+.guild header,.sideRow,.dispatch,.guildNav,.tripPreview{display:flex;align-items:center;justify-content:space-between}
+.guild header{padding-right:56px;font-size:23px}
+.guild header b,.victory b{font:51px brush;letter-spacing:5px}
+.guild header span{color:#854629}
+.guildNav{gap:8px;border-bottom:1px solid #96643077;padding:16px 0}
+.guild button,.dispatch button{border:1px solid #8a5f3888;padding:11px 19px;font:26px brush;color:#562d1d}
+.guildNav button{padding:11px 0;flex:auto;font-size:24px}
+.guild .chosen,.guild .redBtn,.dispatch .redBtn,.guild button:hover,.dispatch button:hover{background:#97321c;color:#ffedcc;border-color:#9c2f1d}
+.guildCards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 17px}
+.guildCards button{text-align:left;height:142px;gap:15px;justify-content:start;background:#fff5e35e}
+.guildCards i{font:46px brush;border:2px solid #b1482b;outline:1px solid #b1482b;outline-offset:3px;width:60px;height:66px;display:grid;place-items:center;color:#a4371f;transform:rotate(-5deg)}
+.guildCards button:hover i{background:#fff3cf}
+.guildCards b,.sideRow b,.tripPreview b{font:35px brush}
+.guild small,.mountTitle small{display:block;font:600 20px/1.6 'Songti SC',serif;margin-top:6px}
+.guildCards em{align-self:flex-start;margin-left:auto;margin-top:7px;font:21px brush}
+.guild footer{font-size:21px;letter-spacing:1px;color:#794125;margin-top:17px}
+.tripPreview{gap:37px;margin:22px auto;text-align:left}
+.tripPreview>div{flex:1}
+.tripPreview p{margin:14px 0}
+.tripPreview strong,.tripPreview b,.sideRow b,.victory b{color:#95371e}
+#mythPic{width:378px;height:293px;background:radial-gradient(ellipse,#af865844,transparent 70%)}
+.redBtn{min-width:220px}
+.guild>.redBtn,.guild>.redBtn+button{padding:15px 38px;margin:7px;font-size:32px}
+.sideRow{padding:20px 27px;text-align:left;border-bottom:1px solid #8a5f384d}
+.dispatch{gap:14px;justify-content:center;background:#90571911;margin:15px auto;padding:14px}
+.priceTable{display:grid;grid-template-columns:1fr repeat(4,1.1fr) .75fr 1.9fr;align-items:center;grid-auto-rows:71px}
+.priceTable .here{background:#92321b;color:#ffeac8;height:100%;display:grid;place-items:center}
+.priceTable button{margin:0 5px}
+.victory{padding:42px 0 6px;animation:inkIn .55s ease-out}
+.guild footer,.guild .sideRow,.tripPreview{animation:inkIn .23s ease-out both}
+#portNav.busy #jianghu{position:absolute;top:91px;right:0}
+#portNav.busy button{padding:0 12px;font-size:23px}
+#portNav.busy #garage{font-size:22px}
+#portNav.busy #garage span{font-size:20px}
+#portNav:not(.busy) button{padding-inline:10px}
+#portNav.busy #warp{display:none}
+#portNav #warp{background:#164844;color:#e0fff3;border-color:#a3dfbc}
+#portNav #warp:hover{background:#24746b}
+#mapTravel{position:absolute;top:53px;left:66px;padding:9px 18px;font:24px brush;color:#155a4b;border:1px solid #216355}
+.plantShelf{display:grid;grid-template-columns:repeat(6,1fr);margin:15px 0 0;gap:9px}
+.plant{display:flex;flex-direction:column;align-items:center;gap:6px;background:#b89a661a;padding:10px 0}
+.plant canvas{width:103px;height:85px}
+.plant b{font:23px brush}
+.plant button{font-size:19px;padding:7px}
+.guild:has(.plantShelf) .sideRow{padding:11px 18px}
+.guild:has(.plantShelf) .sideRow b{font-size:29px}
+.guild:has(.plantShelf) .sideRow small{margin:0}
+
+.mathBoard{margin:18px auto;padding:18px 24px;text-align:left;border:2px solid #9b613a;background:linear-gradient(135deg,#fff3cfcc,#ead4a955);box-shadow:inset 0 0 0 4px #fff4d444;animation:inkIn .32s ease-out}
+.mathBoard h3{margin:0 0 8px;color:#932e1c;font:38px brush;letter-spacing:2px}
+.mathBoard h3 .stamp{font-size:19px;vertical-align:8px}
+.mathBoard p{margin:7px 0;font-size:22px;line-height:1.5}
+.mathBoard .pledge{color:#9c2d19;font:29px brush;letter-spacing:1px}
+.mathBoard strong{display:block;margin-top:11px;color:#74431d;font-size:23px}
+.mathBoard.teaser{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 18px;padding:13px 20px}
+.mathBoard.teaser h3,.mathBoard.teaser p,.mathBoard.teaser strong{grid-column:1;margin:0}
+.mathBoard.teaser .redBtn{grid-column:2;grid-row:1 / span 3;min-width:220px}
+.mathQuestion{margin:14px 0;padding:17px 20px;background:#fff8e899;border-left:5px solid #a3331f;font:bold 27px/1.55 'Songti SC',serif}
+.mathHint{display:block;color:#704929;font:20px/1.5 'Songti SC',serif}
+.mathAnswer{display:flex;gap:14px;margin-top:17px;align-items:center}
+.mathAnswer input{width:260px;height:55px;padding:7px 14px;border:1px solid #8c5a35;background:#fffdf2;color:#34251a;font:27px 'Songti SC',serif;user-select:text;-webkit-user-select:text;touch-action:auto}
+.mathAnswer input:focus{outline:3px solid #d5a34d}
+.mathAnswer .redBtn{min-width:180px;padding:11px 22px;font:27px brush}
+.mathBoard.solved{background:#e7f0dca8;border-color:#4f7f5e}
+.mathBoard.solved h3{color:#3e7650}
+.mathBoard.reveal{position:relative;overflow:hidden;animation:mathReveal .7s ease-out both}
+.mathBoard.reveal:before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,#8b2d1d00 20%,#fff8db99 48%,#8b2d1d00 72%);transform:translateX(-110%);animation:inkSweep 1.1s .2s ease-out both;pointer-events:none}
+.boardSeal{display:inline-block;padding:5px 18px;margin:0 auto 7px;color:#fff1d0;background:#a3311f;border:2px solid #f2ca86;box-shadow:0 0 0 3px #a3311f;transform:rotate(-3deg);font:25px brush;letter-spacing:3px;animation:sealDrop .55s ease-out both}
+.mathBoard.reveal h3{animation:titleRise .55s .18s ease-out both}
+.ceremony{position:relative;overflow:hidden;background:linear-gradient(#fff2cfc9,#e9d59dba),radial-gradient(ellipse at 50% 10%,#fffbd5,#b8782c55 68%);border-color:#c18a31;animation:ceremonyOpen .75s ease-out both}
+.ceremony h3{color:#9d421d;text-shadow:0 2px #ffe8a3;animation:titleRise .5s .2s ease-out both}
+.fireworkStage{position:relative;height:235px;margin:5px -5px 7px;overflow:hidden;background:radial-gradient(ellipse at center bottom,#a13c1f2e,transparent 66%)}
+.fireworkHand{position:absolute;bottom:-72px;width:100px;height:180px;filter:drop-shadow(0 5px 3px #6e341866);animation:handCelebrate 3.8s cubic-bezier(.16,.8,.22,1) both}
+.fireworkHand svg{width:100px;height:180px;display:block;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
+.confetti{position:absolute;left:50px;top:26px;width:1px;height:1px;pointer-events:none}
+.confetti b{position:absolute;display:block;width:7px;height:13px;border-radius:2px;background:var(--c);box-shadow:0 0 6px var(--c);opacity:0;animation:confettiBurst 3s var(--delay) cubic-bezier(.18,.78,.26,1) both}
+.hand0{left:4%;animation-delay:.05s}.hand1{left:14%;animation-delay:.18s}.hand2{left:25%;animation-delay:.02s}.hand3{left:35%;animation-delay:.22s}.hand4{left:46%;animation-delay:.1s}.hand5{left:57%;animation-delay:.27s}.hand6{left:67%;animation-delay:.08s}.hand7{left:77%;animation-delay:.2s}.hand8{left:86%;animation-delay:.14s}.hand9{left:92%;animation-delay:.31s}
+.hand0 i,.hand3 i,.hand6 i{color:#ff6a3d}.hand1 i,.hand4 i,.hand8 i{color:#6fe7ff}.hand2 i,.hand5 i,.hand9 i{color:#cfa1ff}
+.rewardChest{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);width:128px;height:70px;display:grid;place-items:center;color:#ffe28a;background:linear-gradient(#c78a2e,#74411b);border:3px solid #ffe39a;box-shadow:0 0 0 4px #9f5c23,0 0 28px #ffe57a;animation:chestOpen 1.1s .35s ease-out both;font:42px brush}
+.rewardChest:before{content:'';position:absolute;left:-16px;right:-16px;top:10px;border-top:3px solid #ffe9a6}.rewardChest small{position:absolute;bottom:-31px;white-space:nowrap;color:#7c3b1a;font:20px brush}
+.rewardReveal{color:#8b4a1c!important;animation:rewardText 1.1s .9s ease-out both}
+.ceremonyNote{margin-top:12px;color:#6f4b2f;font:21px 'Songti SC',serif;animation:rewardText 1.2s 1.05s ease-out both}
+@keyframes mathReveal{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes inkSweep{to{transform:translateX(110%)}}
+@keyframes sealDrop{from{opacity:0;transform:translateY(-34px) rotate(-12deg) scale(.7)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
+@keyframes titleRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ceremonyOpen{from{opacity:0;transform:scale(.93);filter:saturate(.55)}to{opacity:1;transform:none;filter:saturate(1)}}
+@keyframes handCelebrate{0%{opacity:0;transform:translateY(120px) rotate(-18deg) scale(.55)}30%{opacity:1}72%{transform:translateY(-128px) rotate(8deg) scale(1.03)}100%{opacity:0;transform:translateY(-250px) rotate(-5deg) scale(.84)}}
+@keyframes confettiBurst{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.35)}14%{opacity:1}66%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}100%{opacity:0;transform:translate(calc(var(--x) * 1.18),calc(var(--y) * 1.5 + 38px)) rotate(calc(var(--r) * 1.6)) scale(.7)}}
+@keyframes chestOpen{0%{opacity:0;transform:translateX(-50%) translateY(30px) scale(.5)}65%{transform:translateX(-50%) translateY(-4px) scale(1.08)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes rewardText{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.guild:has(#mythPic) .dispatch button{padding:10px 14px;font-size:23px}
+.guild:has(#mythPic) .dispatch{gap:11px}
+.guild .victory p{margin:9px auto;font-size:21px}
+.guild .victory{padding-top:22px}
+/*GUILD-STYLE*/
+</style>
+<body>
+<div id="back"></div>
+<main id="stage">
+<canvas id="world" width="1600" height="900"></canvas>
+<section id="menu" hidden>
+<canvas id="logo" width="1290" height="622" aria-label="墨行 · 空战"></canvas>
+<div class="tagline"><i></i>长空泼墨　千里护航<i></i></div>
+<button class="stroke" id="start">启程</button>
+<div class="links"><button id="guideBtn"></button><b></b><button id="mapBtn"></button></div>
+</section>
+<section id="talk" hidden>
+<button id="skip">跳过对话  »</button>
+<div id="box" class="paper">
+<canvas id="face" width="322" height="322"></canvas>
+<div id="who"></div><div id="line"></div><button id="next"></button>
+</div></section>
+<nav id="portNav" hidden><button id="goHome">主界面</button><button id="jianghu">江湖 N</button><button id="dojo">武场 K</button><button id="travel">出城</button><button id="warp">传送 P</button><button id="book">委托簿</button><button id="bag">行囊 B</button><button id="garage">机库</button></nav>
+<nav id="tools">
+<button class="icon" id="pause" title="暂停 (Esc)" hidden></button>
+<button class="icon" id="audio" title="音乐与音效"></button>
+<button class="icon" id="full" title="切换全屏"></button>
+</nav>
+<div id="shade" hidden><section class="paper" id="panel"></section></div>
+</main>
+<div id="portrait">横屏体验更佳 · 推荐使用键盘和鼠标</div>
+<script>
+const assets={mountrelic0:"@mountrelic0@",mountrelic1:"@mountrelic1@",mountsoul0:"@mountsoul0@",mountsoul1:"@mountsoul1@",mountsoul2:"@mountsoul2@",mountpounce0:"@mountpounce0@",mountpounce1:"@mountpounce1@",mountpounce2:"@mountpounce2@",mountzen:"@mountzen@",mountgaze:"@mountgaze@",mountblow:"@mountblow@",mountcasket:"@mountcasket@",mountaltar:"@mountaltar@",celestial:"@celestial@",bizprops:"@bizprops@",workshop:"@workshop@",tianCloud:"@tianCloud@",tianPalaces:"@tianPalaces@",tianBeasts:"@tianBeasts@",tianFlap:"@tianFlap@",starDeck:"@starDeck@",wingFlight:"@wingFlight@",shopWares:"@shopWares@",teaSky:"@teaSky@",ironSky:"@ironSky@",jadeWall:"@jadeWall@",redWall:"@redWall@",snowWall:"@snowWall@",rocksFall:"@rocksFall@",verges:"@verges@",paving:"@paving@",crags:"@crags@",soil:"@soil@",wildprops:"@wildprops@",shancloud:"@shancloud@",herbwalk:"@herbwalk@",herbcrawl:"@herbcrawl@",crawlbeast:"@crawlbeast@",kungstrike:"@kungstrike@",firebird:"@firebird@",whitetiger:"@whitetiger@",tide:"@tide@",bestiary:"@bestiary@",peaks:"@peaks@",depot:"@depot@",elite:"@elite@",apron:"@apron@",kungfu:"@kungfu@",realm:"@realm@",bamboo:"@bamboo@",pass:"@pass@",lantern:"@lantern@",extras:"@extras@",port:"@port@",villagers:"@villagers@",runner:"@runner@",planes:"@planes@",river:"@river@",boat:"@boat@",cover:"@cover@",field:"@field@",night:"@night@",town:"@town@",cast:"@cast@",burst:"@burst@",zoneYunjinCentral:"@zoneYunjinCentral@",zoneYunjinNorth:"@zoneYunjinNorth@",zoneYunjinMarket:"@zoneYunjinMarket@",zoneYunjinDock:"@zoneYunjinDock@",zoneYunjinSouth:"@zoneYunjinSouth@"}
+/*MOTION*/
+/*GAME*/
+</script></body></html>
