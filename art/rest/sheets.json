@@ -46,5 +46,21 @@
   "restYun": {
     "src": "yun.gif",
     "max": 118
+  },
+  "restLuWork": {
+    "src": "lu-work.gif",
+    "max": 118
+  },
+  "restFangWork": {
+    "src": "fang-work.gif",
+    "max": 118
+  },
+  "restTieWork": {
+    "src": "tie-work.gif",
+    "max": 118
+  },
+  "restGuWork": {
+    "src": "gu-work.gif",
+    "max": 118
   }
 }

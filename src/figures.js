@@ -106,11 +106,11 @@ function drawMartialHero(d,a){
 const townsfolk=[null,'townLu','townJiang','townLin','townSu','townFang','townJing',
  'townTie','townXu','townBai','townGu','townYan','townYun'];
 // 各自做完一次小动作后停在起始姿势，间隔随人物错开。
-function townIdle(id,o,height,dir){
- const sheet=townsfolk[id].replace('town','rest');
- const t=(clock+id*1.73)%(4.2+id%4*.56);
+function townIdle(id,o,height,dir,working){
+ const sheet=townsfolk[id].replace('town','rest')+(working?'Work':'');
+ const t=(clock+id*1.73+(working?2.2:0))%(4.2+id%4*.56);
  const k=playFrame(sheet,t,false);
- drawFigure(sheet,k,o.x,o.y,height*1.05,dir,.515,.965)
+ drawFigure(sheet,k,o.x,o.y,height*1.05,dir,.515,working?.977:.965)
 }
 const jobOutfit=i=>i>=12&&i<16?3:0;
 function speakerPortrait(g,who,expression){
