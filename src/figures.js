@@ -4,16 +4,27 @@ function figureCell(name,i,height){
  return (page.small&&height<=page.small[i][3]*1.08?page.small:page.rects)[i]
 }
 function drawFigure(name,i,x,y,height,dir=1,footX=.5,footY=1,g=ctx){
- const r=figureCell(name,i,height),width=height*r[2]/r[3];
- g.save();g.translate(x,y);g.scale(dir,1);
- g.imageSmoothingEnabled=true;
- g.imageSmoothingQuality='medium';
- g.drawImage(imgs[name],...r,-width*footX,-height*footY,width,height);
+ // 根据镜头缩放后的像素高度选图。城镇镜头为 1.1 倍，常用姿势可以逐像素贴图。
+ const {a,b,c,d,e,f}=g.getTransform(),px=height*Math.hypot(c,d);
+ const r=figureCell(name,i,px);
+ g.save();
+ if(!b&&!c&&d>0&&Math.abs(px-r[3])<.5){
+  const flip=dir*Math.sign(a);
+  g.setTransform(flip,0,0,1,Math.round(a*x+e-flip*r[2]*footX),Math.round(d*y+f-r[3]*footY));
+  g.drawImage(imgs[name],...r,0,0,r[2],r[3])
+ }else{
+  const width=height*r[2]/r[3];
+  g.translate(x,y);g.scale(dir,1);
+  g.imageSmoothingEnabled=true;
+  g.imageSmoothingQuality='medium';
+  g.drawImage(imgs[name],...r,-width*footX,-height*footY,width,height)
+ }
  g.restore()
 }
-function playFrame(name,seconds){
+function playFrame(name,seconds,loop=true){
  const times=figures[name].ms;
- let t=(seconds*1000)%times.reduce((sum,d)=>sum+d,0);
+ let t=seconds*1000;
+ if(loop)t%=times.reduce((sum,d)=>sum+d,0);
  for(let i=0;i<times.length;i++)if((t-=times[i])<0)return i;
  return 0
 }
@@ -90,6 +101,13 @@ function drawMartialHero(d,a){
 // 任务的 actor 编号也用于商铺。南埠的四份委托各有一套职业动作。
 const townsfolk=[null,'townLu','townJiang','townLin','townSu','townFang','townJing',
  'townTie','townXu','townBai','townGu','townYan','townYun'];
+// 各自做完一次小动作后停在起始姿势，间隔随人物错开。
+function townIdle(id,o,height,dir){
+ const sheet=townsfolk[id].replace('town','rest');
+ const t=(clock+id*1.73)%(4.2+id%4*.56);
+ const k=playFrame(sheet,t,false);
+ drawFigure(sheet,k,o.x,o.y,height*1.05,dir,.515,.965)
+}
 const jobOutfit=i=>i>=12&&i<16?3:0;
 function speakerPortrait(g,who,expression){
  const person=who.split(' · ')[0];

@@ -205,7 +205,8 @@ function groundPerson(o,id,facing,height,pose=0){
  ellipse(o.x,o.y-3,height*.34,height*.083,'#3826113c');
  ellipse(o.x,o.y-3,height*.21,height*.046,'#21170f38');
  if(o===runner){drawShen(o,facing,height);return}
- drawFigure(townsfolk[id],pose,o.x,o.y,height,facing)
+ if(pose===0)townIdle(id,o,height,facing);
+ else drawFigure(townsfolk[id],pose,o.x,o.y,height,facing)
 }
 function jobPortrait(i,cv){
  const name=townsfolk[jobs[i].actor],pose=jobOutfit(i);

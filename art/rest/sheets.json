@@ -1,0 +1,50 @@
+{
+  "restLu": {
+    "src": "lu.gif",
+    "max": 118
+  },
+  "restJiang": {
+    "src": "jiang.gif",
+    "max": 118
+  },
+  "restLin": {
+    "src": "lin.gif",
+    "max": 118
+  },
+  "restSu": {
+    "src": "su.gif",
+    "max": 118
+  },
+  "restFang": {
+    "src": "fang.gif",
+    "max": 118
+  },
+  "restJing": {
+    "src": "jing.gif",
+    "max": 118
+  },
+  "restTie": {
+    "src": "tie.gif",
+    "max": 118
+  },
+  "restXu": {
+    "src": "xu.gif",
+    "max": 118
+  },
+  "restBai": {
+    "src": "bai.gif",
+    "max": 118
+  },
+  "restGu": {
+    "src": "gu.gif",
+    "max": 118
+  },
+  "restYan": {
+    "src": "yan.gif",
+    "max": 118
+  },
+  "restYun": {
+    "src": "yun.gif",
+    "max": 118
+  }
+}

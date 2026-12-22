@@ -7,7 +7,7 @@
   "shenIdle": {
     "src": "idle.gif",
     "max": 248,
-    "small": 132
+    "small": 128
   },
   "shenTurn": {
     "src": "turn.png",
@@ -16,7 +16,7 @@
       2
     ],
     "max": 320,
-    "small": 128
+    "small": 121
   },
   "shenFaces": {
     "src": "faces.png",
@@ -29,7 +29,7 @@
   "shenRun": {
     "src": "dash.gif",
     "max": 235,
-    "small": 124
+    "small": 120
   },
   "shenFist": {
     "src": "fist.png",
@@ -43,12 +43,12 @@
   "shenAway": {
     "src": "away.gif",
     "max": 235,
-    "small": 130
+    "small": 123
   },
   "shenToward": {
     "src": "toward.gif",
     "max": 235,
-    "small": 130
+    "small": 123
   },
   "shenPunch": {
     "src": "punch.gif",
