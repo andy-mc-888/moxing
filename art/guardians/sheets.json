@@ -1,0 +1,94 @@
+{
+  "masterFerry": {
+    "src": "ferry.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 190,
+    "take": [
+      4,
+      5
+    ],
+    "silhouettes": true
+  },
+  "masterSpring": {
+    "src": "spring.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 190,
+    "take": [
+      4,
+      5
+    ],
+    "silhouettes": true
+  },
+  "masterBridge": {
+    "src": "bridge.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 190,
+    "take": [
+      4,
+      5
+    ],
+    "silhouettes": true
+  },
+  "masterStage": {
+    "src": "stage.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 190,
+    "take": [
+      4,
+      5
+    ],
+    "silhouettes": true
+  },
+  "masterFerryWalk": {
+    "src": "ferry-walk.gif",
+    "max": 187,
+    "small": 122
+  },
+  "masterFerryHit": {
+    "src": "ferry-hit.gif",
+    "max": 187,
+    "small": 122
+  },
+  "masterSpringWalk": {
+    "src": "spring-walk.gif",
+    "max": 187,
+    "small": 122
+  },
+  "masterSpringHit": {
+    "src": "spring-hit.gif",
+    "max": 187,
+    "small": 122
+  },
+  "masterBridgeWalk": {
+    "src": "bridge-walk.gif",
+    "max": 187,
+    "small": 122
+  },
+  "masterBridgeHit": {
+    "src": "bridge-hit.gif",
+    "max": 187,
+    "small": 122
+  },
+  "masterStageWalk": {
+    "src": "stage-walk.gif",
+    "max": 187,
+    "small": 122
+  },
+  "masterStageHit": {
+    "src": "stage-hit.gif",
+    "max": 187,
+    "small": 122
+  }
+}

@@ -91,7 +91,7 @@ function flowStageActor(m,t,hero){
  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(tilt);
  ctx.translate(-p.x,-p.y);
  if(dt<.076)ctx.filter='brightness(1.58)';
- fighterArt(m.type,point(p.x,p.y-lift),h,dir,0,false,false);ctx.restore();
+ fighterArt(schools[m.type],point(p.x,p.y-lift),h,dir,0,false,false);ctx.restore();
  if(m.release>t)flowBind({...m,...p,bound:m.release-t},t)
 }
 function drawFlowStage(s){

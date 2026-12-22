@@ -175,17 +175,23 @@ function tickDuel(dt){
 }
 // 每路武者有完整的交替步和出招动作。蓄力末段加速，判定落在拳掌完全伸展时。
 const schools=[
- {hit:'fastPalm',walk:'fastWalk',power:8,scale:1.055,base:.97},
- {hit:'ironFist',walk:'ironWalk',power:8,scale:1.055,base:.984},
- {hit:'veilPalm',walk:'veilWalk',power:8,scale:1.104,base:.967}
+ {hit:'fastPalm',walk:'fastWalk',power:8,scale:1.055,base:.97,walkScale:1.12},
+ {hit:'ironFist',walk:'ironWalk',power:8,scale:1.055,base:.984,walkScale:1.124},
+ {hit:'veilPalm',walk:'veilWalk',power:8,scale:1.104,base:.967,walkScale:1.165}
 ];
-function fighterArt(type,p,h,dir,k=0,walk=false,shadow=true){
- const a=schools[type],sheet=walk?a.walk:a.hit;
+const masterStyles=[
+ {portrait:'masterFerry',power:8,scale:1.061,base:.987,walkScale:1.113,walkBase:.954},
+ {portrait:'masterSpring',power:7,scale:1.044,base:.987,walkScale:1.097,walkBase:.96},
+ {portrait:'masterBridge',power:8,scale:1.076,base:.97,walkScale:1.1,walkBase:.955},
+ {portrait:'masterStage',power:8,scale:1.065,base:.965,walkScale:1.098,walkBase:.952}
+].map(a=>({...a,walk:a.portrait+'Walk',hit:a.portrait+'Hit'}));
+function fighterArt(a,p,h,dir,k=0,walk=false,shadow=true){
+ const sheet=walk?a.walk:a.hit;
  if(shadow)ellipse(p.x,p.y-2,h*.42,h*.091,'#28150856');
- drawFigure(sheet,k,p.x,p.y,h*(walk?[1.12,1.124,1.165][type]:a.scale),dir,.48,walk?.95:a.base)
+ drawFigure(sheet,k,p.x,p.y,h*(walk?a.walkScale:a.scale),dir,.48,walk?(a.walkBase??.95):a.base)
 }
 function schoolFighter(m,h){
- const a=schools[m.type],walking=m.moving&&!m.attack&&!m.stun;
+ const a=m.style??schools[m.type],walking=m.moving&&!m.attack&&!m.stun;
  let k=0;
  if(m.attack)k=a.power+Math.round((figures[a.hit].rects.length-1-a.power)*sat(1-m.attack/.27));
  else if(m.wind>0){
@@ -195,7 +201,7 @@ function schoolFighter(m,h){
   const n=figures[a.walk].rects.length;
   k=Math.floor(m.stride*n)%n
  }else if(m.guard)k=3;
- fighterArt(m.type,m,h,m.dir,k,walking)
+ fighterArt(a,m,h,m.dir,k,walking)
 }
 function duelScene(){
  let d=duel;

@@ -73,7 +73,7 @@ function satchel(page=0){
  let tabs=['行囊','江湖志','武学','传承谱'].map((name,i)=>'<button data-bag="'+i+'" aria-pressed="'+(page===i)+'">'+name+'</button>').join('');
  let body=page===2?manuals.map(([name,text],i)=>'<article><b>'+name+'　·　'+(guild.xp>i?'已习得':'历练 '+(i+1)+' 解锁')+'</b><p>'+text+'</p></article>').join('')+'<footer>武学历练 '+guild.xp+'　·　武场切磋或山海悬赏每胜一场，历练 +1。</footer>':page?guardians.map(([who,line,epilogue],i)=>{
   let done=completed(i)>=3;
-  return '<article><b>'+towns[i].name+' · '+who+'</b><p>'+(done?epilogue:'完成本城三回主线，解开'+who+'的往事。')+'</p></article>'
+  return '<article class="guardian">'+guildIcon(masterStyles[i].portrait,done?0:1,78,77)+'<div><b>'+towns[i].name+' · '+who+'</b><p>'+(done?epilogue:'完成本城三回主线，解开'+who+'的往事。')+'</p></div></article>'
  }).join('')+ (jobs.slice(0,storyCount).every((j,i)=>jobDone(i))?'<footer>四境终章　·　来年春，第一斗新稻送到了桥边的茶棚。有人问该谢谁。沈砚把茶钱压在碗底，笑着说，谢下一位帮你扶住门的人吧。</footer>':'<footer>四城主线全部完成后，揭晓终章。</footer>'):
  goods.map(([name,where,key,note],i)=>'<div class="good">'+guildIcon('toolsBag',i,60,57)+'<b>'+name+' × '+stock[i]+'</b><span>'+where+'　<kbd>'+key+'</kbd></span><small>'+note+'</small></div>').join('')+'<footer>战斗时按快捷键或点击左下角道具。共用 2.5 秒冷却，满值时不消耗。</footer>';
  $('panel').innerHTML='<div class="places bagTabs">'+tabs+'</div><div class="inventory">'+body+'</div><button id="close" class="icon" aria-label="关闭">'+icon('M5 5 19 19 M5 19 19 5')+'</button>';

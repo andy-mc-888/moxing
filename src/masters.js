@@ -12,7 +12,9 @@ function startRound(){
   let p=[point(492,496),point(1100,590),point(798,398)][i];
   if(dist(p,runner)<144)p=point(765,630);
   let master=finale&&!i,hp=([136,195,145][type]+d.level*24)*(master?2.6:1);
-  return makeOpponent(onSquare(p),type,master,Math.round(hp),i)
+  const foe=makeOpponent(onSquare(p),type,master,Math.round(hp),i);
+  if(master)foe.style=masterStyles[city];
+  return foe
  });
  d.banner=finale?3.8:1.32;
  d.master=finale;d.info=finale?guardians[city][1]:'';
@@ -134,7 +136,7 @@ function opponentHeight(m){
 function opponentArt(m){
  let h=opponentHeight(m);
  if(m.machine==null&&m.beast==null)for(let f of m.echoes){
-  ctx.save();ctx.globalAlpha=.26*f.t/.32;fighterArt(m.type,f,h,f.dir);ctx.restore()
+  ctx.save();ctx.globalAlpha=.26*f.t/.32;fighterArt(m.style??schools[m.type],f,h,f.dir);ctx.restore()
  }
  if(!m.hp){
   ctx.globalAlpha=m.dead/.47;let t=1-ctx.globalAlpha;
