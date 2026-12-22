@@ -8,7 +8,6 @@ const poses={
  herbwalk:[[68,122,387,351],[535,77,406,392],[1053,42,387,425],[47,529,391,434],[543,529,393,434],[1016,484,431,435]],
  herbcrawl:[[76,39,404,357],[581,38,561,356],[1165,0,608,396],[0,442,677,400],[680,442,468,412],[1153,414,621,450]],
  crawlbeast:[[0,0,754,454],[776,0,760,454],[51,531,651,417],[712,531,804,417]],
- kungstrike:[[0,0,450,490],[511,0,472,490],[1011,0,525,490],[0,586,450,430],[475,527,526,490],[1008,520,524,496]],
  firebird:[[0,0,704,505],[765,0,771,506],[0,510,709,514],[751,508,785,516]],
  whitetiger:[[0,0,711,481],[770,0,766,481],[0,539,793,485],[795,541,741,483]],
  tide:[[1,0,630,606],[656,0,656,600],[0,607,616,592],[639,605,673,594]],
@@ -258,18 +257,18 @@ function counterFlow(m){
 function taijiArt(d){
  let strong=d.riposte>0,t=strong?1-d.riposte/.67:1-d.guard/d.guardDuration;
  ctx.save();ctx.translate(runner.x,runner.y-5);
- ctx.globalAlpha=sat((1-t)*3);ctx.scale(1,.49);ctx.rotate(t*TAU+(strong?1.7:0));
- let r=strong?105+155*Math.sqrt(t):46+91*Math.sqrt(t);
+ ctx.globalAlpha=.49*sat((1-t)*3);ctx.scale(1,.375);ctx.rotate(t*TAU+(strong?1.7:0));
+ let r=strong?82+135*Math.sqrt(t):43+62*Math.sqrt(t);
  for(let j=0;j<2;j++){
   let c=j?'#fff4cf':'#10252b';
   ctx.beginPath();ctx.arc(0,0,r,-PI/2,PI/2);ctx.arc(0,r/2,r/2,PI/2,-PI/2);ctx.arc(0,-r/2,r/2,PI/2,-PI/2,true);ctx.fillStyle=c;ctx.fill();
   ellipse(0,r/2,r*.102,r*.102,j?ink:cream);
   ctx.rotate(PI)
  }
- for(let i=0;i<24;i++){
-  ctx.rotate(TAU/24);ctx.beginPath();ctx.arc(0,0,r+11+i%3,i%2?.03:0,.22);
-  ctx.lineWidth=i%2?5:9;ctx.strokeStyle=strong?'#ffcd52':'#55ffdb';ctx.stroke();
-  if(strong)ellipse(r+34+82*t,0,28,4,'#fffabe')
+ ctx.globalAlpha=sat((1-t)*3)*.83;
+ for(let i=0;i<2;i++){
+  ctx.rotate(PI);ctx.beginPath();ctx.arc(0,0,r+6,.18,2.93);
+  ctx.lineWidth=3;ctx.strokeStyle=strong?'#e8b45f':'#b3efdf';ctx.stroke()
  }
  ctx.restore()
 }
@@ -294,14 +293,4 @@ function clashArt(f,t){
   }
  }
  ctx.restore()
-}
-function heroEcho(d){
- let f=d.pose?d.move:-1;
- if(f===1||f===3||f===0){
-  for(let i=3;i>0;i--){
-   let p=point(runner.x-runner.dir*i*16,runner.y+4*i);
-   ctx.save();ctx.globalAlpha=.21*d.pose/.35*(1-i*.2);
-   fighterArt(f===1?1:0,p,114,runner.dir,f===1?24:0);ctx.restore()
-  }
- }
 }

@@ -41,3 +41,48 @@ function drawShen(a,facing,h){
 function shenPortrait(g,expression){
  drawFigure('shenFaces',expression,161,323,318,1,.5,1,g)
 }
+
+// 普通招式保持原判定，每段动画按蓄力、击中和收势分配姿势。
+const shenMoves={
+ punch:{sheet:'shenPunch',hit:7,base:338},
+ palm:{sheet:'shenPalm',hit:7,base:342},
+ kick:{sheet:'shenKick',hit:7,base:338},
+ ward:{sheet:'shenWard',hit:6,base:336},
+ leap:{sheet:'shenLeap',hit:7,base:343}
+}
+function martialCel(move,k,x,y,dir,height=128){
+ drawFigure(move.sheet,k,x,y,height*1.066,dir,.5,move.base/352)
+}
+function attackPose(d){
+ const move=d.move===3?shenMoves.leap:d.move===1?shenMoves.palm:
+  [shenMoves.kick,shenMoves.punch,shenMoves.palm][d.sequence];
+ const last=figures[move.sheet].rects.length-1;
+ // 命中当帧即便发生卡肉停顿，拳脚也停在伸展最远的位置。
+ const k=d.palm?Math.floor(move.hit*sat(1-d.palm.t/d.palm.delay)):
+  move.hit+Math.round((last-move.hit)*sat(1-d.pose/(d.contactLeft||d.moveTime)));
+ return {move,k}
+}
+function drawMartialHero(d,a){
+ const {x,y,dir}=a;
+ ellipse(x,y-2,49,10,'#28150856');
+ let move,k;
+ if(d.riposte>.29){
+  move=shenMoves.kick;
+  k=Math.round(3+7*sat((.67-d.riposte)/.38))
+ }else if(d.guard){
+  move=shenMoves.ward;
+  k=Math.round(11*sat(1-d.guard/d.guardDuration))
+ }else if(d.pose&&d.move<4){
+  ({move,k}=attackPose(d))
+ }else{
+  move=shenMoves.ward;
+  k=d.pose?Math.round(4+7*sat(1-d.pose/d.moveTime)):0
+ }
+ if(d.riposte>.29||d.pose&&d.move===3){
+  for(let j=2;j>0;j--){
+   ctx.save();ctx.globalAlpha*=.19/j;
+   martialCel(move,Math.max(0,k-j),x-j*24*dir,y,dir);ctx.restore()
+  }
+ }
+ martialCel(move,k,x,y,dir)
+}

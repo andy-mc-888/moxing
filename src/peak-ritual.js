@@ -191,7 +191,7 @@ function seatedRite(i,t){
  sunRays(800,407,857,q,power*.75);
  ellipse(800,753,296,41,'#09091875');
  let size=665+3*breath,top=761-size-12*power;
- ctx.drawImage(imgs.mountzen,800-size*.548,top,size,size);
+ drawFigure('shenZen',0,800,top,size,1,.54,0);
  let heart=top+size*.462;
  heartStreams(q,800,heart,power,c);
  for(let j=0;j<21;j++){
@@ -212,11 +212,11 @@ function suddenGaze(t){
  let h=(opened?459:318)*peakEase(u/.124)*(1-peakEase((u-.66)/.143));
  let x=800,y=434;
  ctx.save();ctx.beginPath();ctx.rect(0,y-h/2,W,h);ctx.clip();
- ctx.drawImage(imgs.mountgaze,0,opened?627:0,1254,627,x-w*.518,y-w*.325,w,w*.5);
+ drawFigure('shenGaze',+opened,x,y,w*.5,1,.506,opened?.51:.56);
  if(opened){
   let v=t-5.96;
   for(let side of [-1,1]){
-   let ex=x+w*side*.159;
+   let ex=x+w*side*.20;
    ctx.save();ctx.globalCompositeOperation='lighter';
    halo(ex,y,142,'#ff9f3a84');starLight(ex,y,65*(1-sat(v/.36)),'#fff4ae');
    let g=ctx.createLinearGradient(ex-467,0,ex+467,0);g.addColorStop(0,'#fb962300');g.addColorStop(.5,'#ffdf93');g.addColorStop(1,'#ffac2900');
@@ -228,13 +228,10 @@ function suddenGaze(t){
  if(opened)peakTint('#ffeead',.52*(1-sat((t-5.96)/.125)))
 }
 // 六幅不同的身体动作。依次收膝、起身、沉肩、送胯、出拳、贯劲，以地面与拳锋对齐。
-const fistFrames=[
- [0,10,459,479],[509,14,473,475],[1034,12,460,475],
- [0,520,464,480],[469,521,523,479],[998,520,535,480]
-];
+const fistFrames=figures.shenFist.rects;
 function fistPose(n,x,y,h){
  let r=fistFrames[n],w=h*r[2]/r[3];
- ctx.drawImage(imgs.mountblow,...r,x-w/2,y-h,w,h)
+ ctx.drawImage(imgs.shenFist,...r,x-w/2,y-h,w,h)
 }
 // 主浪是向前卷起的弧面，内侧几道水脊延迟跟进。飞沫离开浪尖后按抛物线落下。
 function peakBreaker(x,y,w,h,c,phase){
@@ -297,9 +294,9 @@ function strikeRite(i,t){
  let q=t-6.38,v=t-peakFistAt,e=peakEase(v/.51),art=peakArts[i],c=art.color;
  let n=v>=.36?5:v>=0?4:q>=.5?3:q>=.32?2:q>=.167?1:0;
  let x=[475,446,434,451,495,505][n]+(n===4?19*e:0);
- let h=[501,554,581,590,594,583][n],base=797;
+ let h=[441,529,586,596,596,593][n],base=797;
  let r=fistFrames[n],w=h*r[2]/r[3];
- let sx=x+w*.459,sy=base-h*(n===5?.638:.665);
+ let sx=x+w*.453,sy=base-h*(n===5?.745:.735);
  let kick=v<0?0:Math.exp(-6*v);
  ctx.save();ctx.translate(Math.cos(t*102)*16*kick,Math.sin(t*88)*12*kick);
  altarView(t,1.11-.049*e,'#041324',.36);

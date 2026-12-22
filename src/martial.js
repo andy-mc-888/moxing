@@ -76,7 +76,7 @@ function martialAction(i,aim){
  }
  if(i===2){
   if(d.guard<.52)d.guard=d.guardDuration=.52;
-  impact(runner,'卸势',c,110,.55);tone(290,.34,.06,730);return
+  impact(runner,'卸势',c,0,.55);tone(290,.34,.06,730);return
  }
  if(i===3){
   let start=point(runner.x,runner.y);
@@ -84,11 +84,12 @@ function martialAction(i,aim){
   if(guild.xp>=1)d.echo={t:.21,at:point(runner.x,runner.y)};
   d.effects.push({...start,end:point(runner.x,runner.y),age:0,life:.43,kind:'wind',color:c})
  }else if(i<2)pushMartial(runner,v,clamp(dist(runner,target)-75,0,i?78:34));
- d.palm={i,t:i===1?.115:.052,dir:runner.dir,sequence:d.sequence}
+ const delay=i===1?.115:.052;
+ d.palm={i,t:delay,delay,dir:runner.dir,sequence:d.sequence}
 }
 function palmContact(d){
  let {i,dir,sequence}=d.palm;
- d.palm=null;
+ d.palm=null;d.contactLeft=d.pose;
  let foes=d.foes.filter(m=>m.hp>0),c=moveColors[i];
  let r=[157,213,0,183][i];
  impact(runner,i===3?moves[i]:'',c,r,.33,'arc');
@@ -193,27 +194,19 @@ function duelScene(){
   if(t<.47&&!d.peakCast)sign(a.x,a.y+47,'E 卸势',143,true)
  }
  // 守峰神兽体型大，近身时以肩背处作为遮挡分界，始终看得清沈砚出拳与卸势。
- const depth=a=>a.peakBoss?a.y-peakBodyHeight(a)*.8:a.y;
+ const depth=a=>a.peakBoss?a.y-peakBodyHeight(a)*.8:a===runner&&(d.pose||d.riposte)?a.y+65:a.y;
  for(let a of [...d.foes,runner].sort((a,b)=>depth(a)-depth(b))){
   ctx.save();
   if(a===runner){
    if(d.guard||d.riposte)taijiArt(d);
+   if(d.guard)halo(a.x,a.y-47,77,'#5de2d65a');
    let form=flowStance(d);
-   if(!form)heroEcho(d);
-   if(d.riposte>.29){
-    for(let j=1;j<=3;j++){
-     ctx.save();ctx.globalAlpha=.3/j;fighterArt(1,point(a.x-j*a.dir*25,a.y),127,a.dir,13);ctx.restore()
-    }
-   }
    if(d.inv&&!form&&Math.sin(clock*37)<0)ctx.globalAlpha=.65;
-   if(d.riposte>.29)fighterArt(1,a,126,a.dir,16);
+   if(d.riposte>.29||!form&&(d.guard||d.pose||!a.step))drawMartialHero(d,a);
    else if(form)drawFlowHero(d.peakCast,form);
-   else if(d.guard)fighterArt(d.guard>.35?0:2,a,116,d.guard>.42?-a.dir:a.dir);
-   else if(d.pose&&d.move<4)avatarAttack(d,a);
-   else if(d.pose)fighterArt(2,a,124,a.dir);
    else groundPerson(a,0,a.dir,128);
-   if(d.guard){ellipse(a.x,a.y-55,82,81,'#7bffe1',4);halo(a.x,a.y-51,107,'#42f6ffa0')}
-   ellipse(a.x,a.y,45,11,'#0a7858',4)
+   if(d.guard)ellipse(a.x,a.y-54,77,79,'#b9f5e1ac',2);
+   ellipse(a.x,a.y,39,8,'#0a7858b0',2)
   }else if(a.hp||a.dead){
    if(a.lift)ctx.translate(0,-a.lift);opponentArt(a);
   }
@@ -225,17 +218,29 @@ function duelScene(){
   let t=f.age/f.life,x=f.x,y=f.y-60,r=f.r*Math.sqrt(t);
   ctx.save();ctx.globalAlpha=1-t**2;
   if(f.kind==='wind'){
-   for(let i=-2;i<=2;i++)path([point(x,y+i*20),point(f.end.x,f.end.y-52+i*8)],i?'#37c3be':'#e8fcff',6)
+   let tx=f.end.x,ty=f.end.y-54;
+   for(let i=-1;i<=1;i++){
+    let u=sat(t*1.26-.08*i);
+    ctx.beginPath();ctx.moveTo(mix(x,tx,u),mix(y,ty,u)+i*17);
+    ctx.quadraticCurveTo(mix(x,tx,.7+.3*u),mix(y,ty,.7+.3*u)+i*8-6,tx,ty+i*9);
+    ctx.lineWidth=(i?2:4)*(1-u);ctx.strokeStyle=i?'#429b9bc9':'#ffeed2ce';ctx.stroke()
+   }
   }else if(f.kind==='bolt'){
    let pts=Array.from({length:16},(_,i)=>point(x+Math.cos(i*27+Math.floor(clock*24))*22,y-295+i*20));
    path(pts,'#7136c5',14);path(pts,'#fff8ff',5)
   }else if(f.kind==='shock'){
    ellipse(x,y+60,r,r*.72,'#ef7735',6)
   }else if(f.kind==='arc'){
-   ctx.translate(x,y);ctx.scale(f.dir,1);
-   for(let i=0;i<5;i++){
-    ctx.beginPath();ctx.arc(0,0,r*.86+i*3,-1.55+t*1.8,.16+t*1.8);
-    ctx.strokeStyle=i===1?'#fff9d2':i===0?ink:f.color;ctx.lineWidth=i===0?14:4;ctx.stroke()
+   // 弧线从拳端起笔，沿出手方向拉长再收细。
+   ctx.translate(x,y-18);ctx.scale(f.dir,1);
+   const radius=46+(f.r*.84-46)*(1-(1-t)**2);
+   const angle=-.52+1.04*t,span=.17+.59*Math.sin(PI*t);
+   ctx.globalAlpha*=1-t;
+   for(let j=0;j<2;j++){
+    const rr=radius-j*4;
+    ctx.beginPath();ctx.arc(0,0,rr,angle-span,angle+span);
+    ctx.quadraticCurveTo(rr*Math.cos(angle)*(1+span*span*.46)-9+j*6,rr*Math.sin(angle),rr*Math.cos(angle-span),rr*Math.sin(angle-span));
+    ctx.fillStyle=j?'#fff9de':f.color;ctx.fill()
    }
   }else if(f.kind==='ink'){
    ctx.translate(x,y);ctx.rotate(t*3);

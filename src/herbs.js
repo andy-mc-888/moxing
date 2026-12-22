@@ -86,12 +86,3 @@ function showPlant(a){
  }
  ctx.restore()
 }
-function avatarAttack(d,a){
- let t=sat(1-d.pose/d.moveTime);
- let seq=d.move===1?[3,3,4,4,4,5,5,0]:d.move===3?[3,4,4,5]:!d.sequence?[0,2,2,5]:d.sequence===1?[0,1,1,5]:[3,4,4,5];
- let k=seq[Math.min(seq.length-1,Math.floor(t*seq.length))];
- let r=poses.kungstrike[k],h=[130,123,117,107,113,125][k],w=h*r[2]/r[3];
- let lift=k===2?Math.sin(t*PI)*26:0;
- ellipse(a.x,a.y-2,49,10,'#28150856');
- spiritSprite('kungstrike',k,a.x+a.dir*Math.sin(t*PI)*13,a.y-h*.5-lift,w,a.dir)
-}

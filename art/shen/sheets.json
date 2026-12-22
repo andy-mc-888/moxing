@@ -49,5 +49,42 @@
     "src": "toward.gif",
     "max": 235,
     "small": 130
+  },
+  "shenPunch": {
+    "src": "punch.gif",
+    "max": 288,
+    "small": 150
+  },
+  "shenKick": {
+    "src": "kick.gif",
+    "max": 288,
+    "small": 150
+  },
+  "shenWard": {
+    "src": "ward.gif",
+    "max": 288,
+    "small": 150
+  },
+  "shenPalm": {
+    "src": "palm.gif",
+    "max": 288,
+    "small": 150
+  },
+  "shenLeap": {
+    "src": "leap.gif",
+    "max": 288,
+    "small": 150
+  },
+  "shenZen": {
+    "src": "zen.png",
+    "max": 970
+  },
+  "shenGaze": {
+    "src": "gaze.png",
+    "grid": [
+      1,
+      2
+    ],
+    "max": 1230
   }
 }

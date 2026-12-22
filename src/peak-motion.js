@@ -107,12 +107,12 @@ function flowSpirit(f,spirit){
  }
  ctx.restore()
 }
-// 三套新拳脚与传承过场的重拳共用沈砚造型。每个姿态的脚底高度按原图单独对齐。
+// 每招选六个节拍，与神兽出手的时间点对应。每套动作保留原生帧中的重心变化。
 const flowForms=[
- {id:18,h:[117,145,134,143,111,137],lift:[0,0,48,12,0,0],anchor:[.56,.61,.57,.53,.54,.54]},
- {id:19,h:[134,134,151,123,127,143],lift:[0,0,0,0,0,0],anchor:[.54,.54,.56,.55,.53,.57]},
- {id:20,h:[141,113,133,139,112,122],lift:[0,0,88,51,0,0],anchor:[.56,.58,.61,.58,.56,.55]},
- {id:-1,h:[111,121,129,132,136,135],lift:[0,0,0,0,0,0],anchor:[.61,.56,.55,.51,.47,.47]}
+ {move:shenMoves.kick,frames:[1,4,7,8,9,11]},
+ {move:shenMoves.ward,frames:[0,3,6,7,8,9]},
+ {move:shenMoves.leap,frames:[0,2,5,7,10,1]},
+ {move:shenMoves.punch,frames:[0,1,3,5,7,8]}
 ];
 const flowStyles=[0,2,1,1,1,2,3,0,0,1,3,2,1,2,0,1,2,3];
 function flowStance(d){
@@ -150,17 +150,14 @@ function flowStance(d){
   else pose=u<.3?4:u<.51?5:u<.84?2:3;
   push=pose>=4?19:0
  }
- let form=flowForms[style],lift=form.lift[pose]+up;
+ let form=flowForms[style],lift=up;
  // 空中换姿时按起跳、腾空、下落的弧线落脚。
- if(style===2&&pose<4)lift=82*Math.sin(PI*flowBeat(u,.35,1));
+ if(style===2&&pose<4)lift=40*Math.sin(PI*flowBeat(u,.35,1));
  if(style===0)lift=46*Math.sin(PI*sat((u+(t<first?-.67:.33))/.85));
  return {form,pose,push,lift}
 }
 function flowFighter(form,k,x,y,dir){
- let r=form.id<0?fistFrames[k]:flowFrames[form.id][k],h=form.h[k],w=r[2]*h/r[3];
- ctx.save();ctx.translate(x,y);ctx.scale(dir,1);
- ctx.drawImage(form.id<0?imgs.mountblow:imgs['flow'+form.id],...r,-w*form.anchor[k],-h,w,h);
- ctx.restore()
+ martialCel(form.move,form.frames[k],x,y,dir,141)
 }
 function drawFlowHero(f,state){
  let {form,pose,push,lift}=state,p=f.hero,d=p.dir||f.dir,x=p.x+d*push,y=p.y-lift;
@@ -174,8 +171,8 @@ function drawFlowHero(f,state){
  }
  halo(x,y-66,118,lit+'58');
  flowFighter(form,pose,x,y,d);
- if(form.id===19&&pose<4){
-  let cx=x+[14,54,11,0][pose]*d,cy=y-[72,81,143,53][pose],r=9+7*Math.sin(f.age*20)**2;
+ if(form.move===shenMoves.ward&&pose<4){
+  let cx=x+[19,28,21,32][pose]*d,cy=y-[86,90,125,84][pose],r=9+7*Math.sin(f.age*20)**2;
   halo(cx,cy,57,low+'c0');halo(cx,cy,29,lit+'e0');starLight(cx,cy,r)
  }
 }

@@ -43,13 +43,13 @@ const images = [
   "boat", "realm", "bamboo", "pass", "lantern",
   "extras", "elite", "depot", "apron", "kungfu",
   "firebird", "whitetiger", "tide", "bestiary", "peaks",
-  "herbwalk", "herbcrawl", "crawlbeast", "kungstrike", "crags",
+  "herbwalk", "herbcrawl", "crawlbeast", "crags",
   "soil", "wildprops", "shancloud", "jadeWall", "redWall",
   "snowWall", "rocksFall", "verges", "paving", "celestial",
   "bizprops", "workshop", "tianCloud", "tianPalaces", "tianBeasts",
   "tianFlap", "starDeck", "wingFlight", "shopWares", "teaSky",
   "ironSky", "mountsoul0", "mountsoul1", "mountsoul2", "mountpounce0",
-  "mountpounce1", "mountpounce2", "mountzen", "mountgaze", "mountblow",
+  "mountpounce1", "mountpounce2",
   "mountcasket", "mountaltar", "mountrelic0", "mountrelic1",
 ]
 
@@ -95,7 +95,7 @@ for (const file of fs.readdirSync("assets/actors").filter(file => file.endsWith(
 const flows = { flowCourt: resource("assets/motion-art/court.webp") }
 for (const key of Object.keys(art)) flows[key] = resource("assets/actors/" + key + ".webp")
 const flowCells = []
-for (let k = 0; k < 21; k++) {
+for (let k = 0; k < 18; k++) {
   const prefix = "assets/motion-art/flow" + k
   flows["flow" + k] = resource(prefix + ".webp")
   flowCells.push(JSON.parse(read(prefix + "-bounds.json")).bounds)

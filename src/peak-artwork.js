@@ -171,7 +171,7 @@ function peakSignature(i,x,y,time,scale=1,dir=1){
    let u=sat((t-.072*j)*1.68),a=j-(count-1)*.5;
    let px=80+u*681,py=(i===14?66:86)*a*u;
    ctx.save();ctx.globalAlpha*=Math.sin(PI*u);
-   if(i===6)fighterArt(1,point(px,py+56),151,1);
+   if(i===6)martialCel(shenMoves.kick,7,px,py+56,1,151);
    else if(i===8)keeperPortrait(i,px,py+39,238,163,true,1);
    else if(i===10){
     path([point(6,0),point(px*.78,py*1.42),point(px+187,py*.5)],'#ffdc76bd',3,true,true)
