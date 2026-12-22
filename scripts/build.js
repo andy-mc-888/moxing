@@ -41,7 +41,7 @@ const scripts = [
 const images = [
   "port", "planes", "river",
   "boat", "realm", "bamboo", "pass", "lantern",
-  "elite", "depot", "apron", "kungfu",
+  "elite", "depot", "apron",
   "firebird", "whitetiger", "tide", "bestiary", "peaks",
   "herbwalk", "herbcrawl", "crawlbeast", "crags",
   "soil", "wildprops", "shancloud", "jadeWall", "redWall",

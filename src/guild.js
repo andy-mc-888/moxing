@@ -188,7 +188,7 @@ function showHelpers(d){
  if(!d.helper)return;
  let a=d.helper,u=(clock-a.t)/.58;if(u>1)return;
  ctx.save();ctx.globalAlpha=Math.sin(u*PI);
- fighterArt(6,point(a.x-a.dir*(61+123*(1-u)**3),a.y+21),121,a.dir,19*Math.sin(u*PI));ctx.restore()
+ fighterArt(0,point(a.x-a.dir*(61+123*(1-u)**3),a.y+21-19*Math.sin(u*PI)),121,a.dir,Math.round(u*13));ctx.restore()
 }
 function beastArt(m,body,h,lunge){
  let w=h*1.62;

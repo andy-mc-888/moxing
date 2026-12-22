@@ -1,6 +1,6 @@
 // 拳场的三路敌手分别擅长追步、架势和换位。收招间隙可以卸势，重击能破架。
 function makeOpponent(p,type,master,hp,i){
- return {x:p.x,y:p.y,type,master,hp,max:hp,dir:1,step:0,wind:0,wait:(master?.48:.83)+i*.52,stun:0,
+ return {x:p.x,y:p.y,type,master,hp,max:hp,dir:1,step:0,stride:0,wind:0,wait:(master?.48:.83)+i*.52,stun:0,
    hit:0,attack:0,dead:0,cycle:0,armor:0,guard:0,combo:0,side:i%2?1:-1,evade:0,echoes:[]}
 }
 function startRound(){
@@ -64,6 +64,7 @@ function releaseBlow(m){
  else if(m.type===2)m.evade=.33
 }
 function opponentStep(m,dt){
+ m.moving=false;
  for(let k of ['hit','attack','wait','stun','dead','armor','guard','evade'])m[k]=Math.max(0,m[k]-dt);
  for(let f of m.echoes)f.t-=dt;
  m.echoes=m.echoes.filter(f=>f.t>0);
@@ -88,7 +89,11 @@ function opponentStep(m,dt){
  if(range>reach*.7){
   let flank=m.type===0&&range>175?m.side*.52:0;
   let dir=unit(point(0,0),point(v.x-flank*v.y,v.y+flank*v.x));
-  pushMartial(m,dir,[208,123,174][m.type]*dt*(m.master?1.17:1));m.step+=dt*13
+  const x=m.x,y=m.y;
+  pushMartial(m,dir,[208,123,174][m.type]*dt*(m.master?1.17:1));m.step+=dt*13;
+  const moved=Math.hypot(x-m.x,y-m.y);
+  m.moving=moved>.01;
+  m.stride+=moved/[151,158,143][m.type]
  }
  for(let other of duel.foes)if(other!==m&&other.hp&&dist(m,other)<82)pushMartial(m,unit(other,m),dt*105)
 }
@@ -129,7 +134,7 @@ function opponentHeight(m){
 function opponentArt(m){
  let h=opponentHeight(m);
  if(m.machine==null&&m.beast==null)for(let f of m.echoes){
-  ctx.save();ctx.globalAlpha=.26*f.t/.32;fighterArt(3+m.type,f,h,f.dir);ctx.restore()
+  ctx.save();ctx.globalAlpha=.26*f.t/.32;fighterArt(m.type,f,h,f.dir);ctx.restore()
  }
  if(!m.hp){
   ctx.globalAlpha=m.dead/.47;let t=1-ctx.globalAlpha;
@@ -144,7 +149,7 @@ function opponentArt(m){
  if(m.peakBoss)drawPeakKeeper(m,body,h,lunge);
  else if(m.machine!=null)machineArt(m,body,h,lunge);
  else if(m.beast!=null)beastArt(m,body,h,lunge);
- else fighterArt((m.attack?6:3)+m.type,body,h,m.dir,m.wind>0?0:lunge*8);
+ else schoolFighter(m,h);
  ctx.filter='none';
  if(!duel.peakCast)opponentBar(m,h)
 }

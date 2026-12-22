@@ -173,12 +173,29 @@ function tickDuel(dt){
  if(!d.trail&&!visions.length&&(!d.peakCast||d.peakCast.beat===d.peakCast.times.length)&&d.foes.every(m=>!m.hp)){d.rings=[];d.wait=1.18;
   impact(runner,d.wave===d.total?'得胜':'破阵','#ffe18b',180,1.16)}
 }
-const fightingFrames=[[2,71,402,346],[416,9,416,296],[833,84,407,332],[10,447,350,389],[405,456,396,380],[830,471,412,364],[6,877,399,356],[390,885,448,348],[811,891,434,342]];
-function fighterArt(index,p,h,direction,lift=0,shadow=true){
- let r=fightingFrames[index],w=h*r[2]/r[3];
+// 每路武者有完整的交替步和出招动作。蓄力末段加速，判定落在拳掌完全伸展时。
+const schools=[
+ {hit:'fastPalm',walk:'fastWalk',power:8,scale:1.055,base:.97},
+ {hit:'ironFist',walk:'ironWalk',power:8,scale:1.055,base:.984},
+ {hit:'veilPalm',walk:'veilWalk',power:8,scale:1.104,base:.967}
+];
+function fighterArt(type,p,h,dir,k=0,walk=false,shadow=true){
+ const a=schools[type],sheet=walk?a.walk:a.hit;
  if(shadow)ellipse(p.x,p.y-2,h*.42,h*.091,'#28150856');
- ctx.save();ctx.translate(p.x,p.y-lift);ctx.scale(direction,1);
- ctx.drawImage(imgs.kungfu,...r,-w*.47,-h,w,h);ctx.restore()
+ drawFigure(sheet,k,p.x,p.y,h*(walk?[1.12,1.124,1.165][type]:a.scale),dir,.48,walk?.95:a.base)
+}
+function schoolFighter(m,h){
+ const a=schools[m.type],walking=m.moving&&!m.attack&&!m.stun;
+ let k=0;
+ if(m.attack)k=a.power+Math.round((figures[a.hit].rects.length-1-a.power)*sat(1-m.attack/.27));
+ else if(m.wind>0){
+  const u=sat(1-m.wind/m.totalWind);
+  k=u<.78?Math.floor(u*5.12):Math.floor(4+(a.power-4)*(u-.78)/.22)
+ }else if(walking){
+  const n=figures[a.walk].rects.length;
+  k=Math.floor(m.stride*n)%n
+ }else if(m.guard)k=3;
+ fighterArt(m.type,m,h,m.dir,k,walking)
 }
 function duelScene(){
  let d=duel;
