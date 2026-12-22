@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨行 · 原画与动作</title>
+<!--LICENSE-->
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><strong>墨行</strong><span>画录</span></div>
+  <nav aria-label="分类" id="categories"></nav>
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
+    <input id="search" type="search" autocomplete="off" placeholder="搜名字、招式或动作" aria-label="查找画稿">
+  </label>
+</header>
+<main>
+  <aside id="index">
+    <div class="index-title"><span id="volume">全卷</span><span class="count" id="count"></span></div>
+    <div id="subjects"></div>
+  </aside>
+  <section class="viewer" id="viewer" aria-label="原画与动作预览">
+    <div class="toolbar">
+      <div id="surfaces" aria-label="预览底色">
+        <button title="月白" aria-label="月白" aria-pressed="true"></button>
+        <button title="黛青" aria-label="黛青" aria-pressed="false"></button>
+        <button title="透明网格" aria-label="透明网格" aria-pressed="false"></button>
+      </div>
+      <div class="tools">
+        <button class="link" id="compare" aria-pressed="false" hidden>对照参考图</button>
+        <button class="link" id="natural" aria-pressed="false">原尺寸</button>
+        <button class="link" id="expand" title="双击画面切换放大">放大</button>
+      </div>
+    </div>
+    <div id="format" hidden aria-label="动作版本">
+      <button id="native" aria-pressed="true">原生 GIF</button>
+      <button id="game" aria-pressed="false">游戏逐帧</button>
+      <button id="small" aria-pressed="false">游戏小图</button>
+    </div>
+    <div id="pairTitles" hidden><span id="from"></span><span id="dest"></span></div>
+    <div id="mount">
+      <img id="basis" alt="" hidden>
+      <img id="sheet" alt="">
+      <canvas id="cel" hidden></canvas>
+    </div>
+    <div id="motion" hidden>
+      <button id="previous" title="上一帧" aria-label="上一帧">‹</button>
+      <button id="play">暂停</button>
+      <button id="next" title="下一帧" aria-label="下一帧">›</button>
+      <input type="range" min="0" max="15" step="1" id="scrub" aria-label="逐帧查看">
+      <output id="number"></output>
+      <button id="speed" title="切换播放速度">1×</button>
+    </div>
+    <div class="legend"><b id="label"></b><span id="meta"></span></div>
+  </section>
+  <aside id="detail">
+    <div class="identity">
+      <div class="overline" id="type"></div>
+      <h1 id="title"></h1>
+      <div id="caption"></div>
+    </div>
+    <div id="works"></div>
+    <div class="actions">
+      <button id="source">生成记录</button>
+      <a id="original" target="_blank" rel="noopener">打开原件 ↗</a>
+    </div>
+  </aside>
+  <div id="nothing" hidden>没有找到相符的画稿。<button class="link" id="clear">查看全卷</button></div>
+</main>
+<dialog id="record">
+  <form method="dialog"><button title="关闭" aria-label="关闭">×</button></form>
+  <h2 id="recordTitle"></h2>
+  <p class="info" id="location"></p>
+  <div id="references"></div>
+  <h3 id="promptLabel">生成提示词</h3>
+  <div id="prompt"></div>
+  <p class="info">原件和参考图位于游戏项目中。从项目的 dist 目录打开本画册即可访问。</p>
+</dialog>
+<script>
+const catalog = /*ART*/;
+/*PLAYER*/
+</script>
+</body>
+</html>
