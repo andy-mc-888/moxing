@@ -210,17 +210,23 @@ function drawDepot(){
   }
  }
 }
-function drawCrate(x,y){
- ctx.fillStyle='#985126';ctx.fillRect(x-25,y-35,50,35);
- ctx.strokeStyle='#542e1e';ctx.lineWidth=3;ctx.strokeRect(x-25,y-35,50,35);
- for(let i of [-1,1])path([point(x-21,y-18+i*14),point(x+21,y-18-i*14)],'#f3b763',4);
- ellipse(x,y-18,8,8,'#bd3116')
+// 同一种货物在西侧、搬运途中、交付点用同一幅图。粮车有自己的装车位置。
+const errandArt={
+ 稻种:['parcel',0],粮车:['parcel',0],新种:['parcel',0],
+ 药篓:['parcel',1],邮袋:['parcel',2],手印:['parcel',3],铁索:['parcel',4],春茶:['parcel',5],
+ 河灯:['wayfare',1],星灯:['wayfare',0],
+ 印记:['stations',0],钟声:['stations',1],烽火:['stations',2],
+ 水闸:['stations',3],水令:['stations',4],村名:['stations',5],
+ 缆绳:['fittings',0],药匣:['fittings',1],桥钉:['fittings',2],
+ 闸绳:['fittings',3],碑钉:['fittings',4],灯芯:['fittings',5],封签:['stations',0]
+};
+function parcel(label,x,y,size=55){
+ const [sheet,n]=errandArt[label];
+ fitFigure(sheet,n,x,y,size,size)
 }
-function drawLamp(x,y){
- halo(x,y,52,'#ffba4488');ellipse(x,y,20,23,'#c53217');
- ellipse(x,y,11,22,'#f96c1b');halo(x,y,18,'#ffed82');
- for(let s of [-1,1])path([point(x-11,y+s*22),point(x+11,y+s*22)],'#663a16',5);
- path([point(x,y+24),point(x+5*Math.sin(7*clock),y+36)],'#dca122',4)
+function drawLamp(x,y,lotus=false){
+ halo(x,y,53+Math.sin(clock*4)*4,'#ffb73e9d');
+ fitFigure('wayfare',lotus?1:0,x,y,lotus?74:57,65,1,.5)
 }
 function drawErrand(){
  let a=errand;if(ready())return;
@@ -235,51 +241,36 @@ function drawErrand(){
   }
   glowRing(m,37,true);
   ctx.save();ctx.translate(m.x,m.y-59+yoff*2);
-  if(bird){
-   ctx.rotate(.25*Math.sin(clock*5));
-   let tail=Array.from({length:18},(_,i)=>point(-i*4,13+i*2+7*Math.sin(i*.52-clock*9)));
-   path(tail,red,4);
-   for(let s of [-1,1]){
-    let wing=point(s*44,Math.sin(clock*12)*12-8);
-    let tri=[point(0,-25),wing,point(s*18,9),point(0,19)];
-    path(tri,s<0?'#b82d1c':'#feeab2',0,true,true);path(tri,ink,2,true)
-   }
-  }else drawLamp(0,0);
+  if(bird)fitFigure('swallowKite',playFrame('swallowKite',clock),0,0,97,97,1,.5);
+  else drawLamp(0,0);
   ctx.restore();sign(m.x,m.y-125,bird?'纸鸢':'引路灯',154,true);return
  }
  for(let [i,o] of a.items.entries()){
   let x=o.x,y=o.y+yoff;
   if(o.done){
-   if(a.label==='河灯')drawLamp(x,y-35);
+   if(a.label==='河灯'){
+    halo(x,y-21,43+4*Math.cos(clock*3+i),'#ffd05eaf');
+    parcel(a.label,x,y,59)
+   }
    else{ellipse(x,y-13,17,17,'#236b57');textAt('✓',x,y-13,23)}
    continue
   }
   let active=a.kind==='order'?a.found===i:a.kind==='haul'?+a.carrying===i:true;
   glowRing(o,36,active);halo(x,y-24,49,active?'#ffb831ba':'#ffdfa947');
+  if(a.label==='粮车'&&i)fitFigure('wayfare',5,x,y,93,65);
+  else parcel(a.label,x,y);
   if(a.kind==='timing'){
-   ellipse(x,y-28,36,36,ink);ellipse(x,y-28,31,31,'#ffda89',2);textAt(a.label,x,y-28,23);
-   if(!beatNear())sign(x,y-105,'靠近操作',174,true)
+   if(!beatNear())sign(x,y-93,a.label+' · 靠近操作',232,true)
   }else if(a.kind==='order'){
-   ellipse(x,y-31,27,27,active?red:ink);ellipse(x,y-31,25,25,'#fbd688',2);
-   textAt(iz[i],x,y-31,31);sign(x,y-97,a.label,128,active)
+   ellipse(x+24,y-13,19,19,active?red:ink);ellipse(x+24,y-13,18,18,'#fbd688',2);
+   textAt(iz[i],x+24,y-13,23);sign(x,y-94,a.label,128,active)
   }else if(a.kind==='haul'){
-   drawCrate(x,y);sign(x,y-78,i?'交货':'取货',141,active)
-  }else{
-   if(a.label==='河灯')drawLamp(x,y-37);
-   else if(a.label==='药篓'){
-    for(let k=-2;k<=2;k++)path([point(x,y-16),point(x+k*10,y-50+Math.abs(k)*5)],'#3d7336',8);
-    path([point(x-24,y-31),point(x+24,y-31),point(x+14,y),point(x-14,y)],'#824722',0,true,true);
-    for(let j=0;j<4;j++)path([point(x-20+j*2,y-28+7*j),point(x+20-j*2,y-28+7*j)],'#ebad58',3)
-   }else if(a.label==='邮袋'){
-    ctx.fillStyle='#633516';ctx.fillRect(x-26,y-38,52,37);ctx.fillStyle=cream;ctx.fillRect(x-23,y-35,46,31);
-    path([point(x-23,y-35),point(x,y-17),point(x+23,y-35)],ink,2);ellipse(x,y-17,6,6,red)
-   }else drawCrate(x,y);
-   sign(x,y-87,a.label+' '+(i+1),148,true)
-  }
+   if(active)sign(x,y-98,i?'交货':'取货',141,true)
+  }else sign(x,y-92,a.label+' '+(i+1),148,true)
  }
 }
 function townEffects(){
- if(!duel&&errand?.carrying)drawCrate(runner.x,runner.y-112);
+ if(!duel&&errand?.carrying)parcel(errand.label,runner.x,runner.y-112,41);
  for(let p of sparks){
   ctx.save();ctx.globalAlpha=1-p.t/.78;ctx.translate(p.x,p.y);ctx.rotate(7*p.t);
   ctx.fillStyle=p.color;ctx.fillRect(-3,-6,6,12);ctx.restore()

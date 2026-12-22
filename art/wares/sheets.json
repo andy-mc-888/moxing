@@ -118,5 +118,49 @@
     "max": 142,
     "small": 64,
     "silhouettes": true
+  },
+  "wayfare": {
+    "src": "wayfare.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 132,
+    "small": 70,
+    "silhouettes": true
+  },
+  "parcel": {
+    "src": "parcel.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 108,
+    "small": 61,
+    "silhouettes": true
+  },
+  "stations": {
+    "src": "stations.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 95,
+    "small": 61,
+    "silhouettes": true
+  },
+  "fittings": {
+    "src": "fittings.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 95,
+    "small": 61,
+    "silhouettes": true
+  },
+  "swallowKite": {
+    "src": "swallow.gif",
+    "max": 107
   }
 }

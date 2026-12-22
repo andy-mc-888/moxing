@@ -155,14 +155,11 @@ function drawTrial(){
   ctx.save();ctx.lineDashOffset=-clock*58;ctx.setLineDash([15,11]);path([hero,p],ink,4);path([hero,p],c,2);ctx.restore();
   halo(p.x,p.y,r*1.5,c+'95');airRing(p,r,c);
   if(t.kind==='guard')jet(1,p.x,p.y,159,1,.05*Math.cos(clock),'','#ffb342');
-  if(t.kind==='light')drawLamp(p.x,p.y);
+  if(t.kind==='light')drawLamp(p.x,p.y,t.label==='河灯');
   if(voyage&&job===valleyJob&&t.kind==='gates')guildPicture(ctx,'floraMove0',playFrame('floraMove0',clock),p.x,p.y,111,111);
   if(t.kind==='salvage'){
-   if(!t.carrying){
-    drawCrate(p.x,p.y+22);
-    path([point(p.x-20,p.y-11),point(p.x-34,p.y-48),point(p.x+34,p.y-48),point(p.x+20,p.y-11)],ink,2);
-    ctx.beginPath();ctx.arc(p.x,p.y-48,36,PI,TAU);ctx.fillStyle=cream;ctx.fill();ctx.stroke()
-   }else drawCrate(hero.x,hero.y+68)
+   if(!t.carrying)fitFigure('wayfare',4,p.x,p.y,94,112,1,.53);
+   else fitFigure('wayfare',3,hero.x,hero.y+76,48,48)
   }
   let label=t.kind==='light'?(t.element+1)+' · '+elements[t.element]+'灵':t.carrying?'交付 '+t.label:t.label;
   sign(p.x,p.y>490?p.y-r-26:p.y+r+28,label,182,true)
