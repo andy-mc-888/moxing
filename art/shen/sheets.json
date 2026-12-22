@@ -35,7 +35,10 @@
       3,
       2
     ],
-    "max": 500
+    "max": 500,
+    "take": [
+      5
+    ]
   },
   "shenAway": {
     "src": "away.gif",
@@ -83,5 +86,9 @@
       2
     ],
     "max": 1230
+  },
+  "shenRise": {
+    "src": "rise.gif",
+    "max": 416
   }
 }

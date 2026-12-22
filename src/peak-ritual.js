@@ -227,11 +227,11 @@ function suddenGaze(t){
  for(let side of [-1,1])path([point(0,y+side*h/2),point(1600,y+side*h/2)],'#ffc85e',2);
  if(opened)peakTint('#ffeead',.52*(1-sat((t-5.96)/.125)))
 }
-// 六幅不同的身体动作。依次收膝、起身、沉肩、送胯、出拳、贯劲，以地面与拳锋对齐。
-const fistFrames=figures.shenFist.rects;
-function fistPose(n,x,y,h){
- let r=fistFrames[n],w=h*r[2]/r[3];
- ctx.drawImage(imgs.shenFist,...r,x-w/2,y-h,w,h)
+// 以蹬地的后脚作支点，留出前腿跨步和肩胯往前送的距离。
+const riseFeet=[[82,396],[80,396],[72,395],[79,401],[70,405],[61,404],[57,401],[48,402],[31,402]];
+function fistPose(n,x,y){
+ const [bx,by]=riseFeet[n];
+ drawFigure('shenRise',n,x,y,650,1,bx/416,by/416)
 }
 // 主浪是向前卷起的弧面，内侧几道水脊延迟跟进。飞沫离开浪尖后按抛物线落下。
 function peakBreaker(x,y,w,h,c,phase){
@@ -292,15 +292,14 @@ function fistTide(x,y,t,c){
 }
 function strikeRite(i,t){
  let q=t-6.38,v=t-peakFistAt,e=peakEase(v/.51),art=peakArts[i],c=art.color;
- let n=v>=.36?5:v>=0?4:q>=.5?3:q>=.32?2:q>=.167?1:0;
- let x=[475,446,434,451,495,505][n]+(n===4?19*e:0);
- let h=[441,529,586,596,596,593][n],base=797;
- let r=fistFrames[n],w=h*r[2]/r[3];
- let sx=x+w*.453,sy=base-h*(n===5?.745:.735);
+ const n=v>=0?8:Math.floor(q*8/(peakFistAt-6.38));
+ const back=240,base=797,x=444+63*peakEase(q/.64);
+ // 起势用九帧动画，拳锋爆闪后用同一招的高清原画定姿。
+ const held=v>=.067,sx=held?812:800,sy=held?355:374;
  let kick=v<0?0:Math.exp(-6*v);
  ctx.save();ctx.translate(Math.cos(t*102)*16*kick,Math.sin(t*88)*12*kick);
  altarView(t,1.11-.049*e,'#041324',.36);
- if(n>=3){
+ if(n>=6){
   let a=sat((q-.47)*3.47);
   ctx.save();ctx.globalAlpha*=.61*a*(1-.64*peakEase((v-.63)/.7));
   halo(357,335,458,c+'d7');
@@ -318,10 +317,11 @@ function strikeRite(i,t){
   peakSignature(i,sx,sy,v);
   for(let j=0;j<3;j++){
    ctx.save();ctx.globalAlpha*=.24*(1-j/4)*(1-sat(v));
-   fistPose(3,x-j*65-64,base,h);ctx.restore()
+   fistPose(7-j,back-j*42-45,base);ctx.restore()
   }
  }
- fistPose(n,x,base,h);
+ if(held)drawFigure('shenFist',0,back,base,593,1,27/500,478/481);
+ else fistPose(n,back,base);
  if(v>=0){
   ctx.save();ctx.globalCompositeOperation='lighter';
   halo(sx,sy,121+131*kick,'#fabb39dd');
