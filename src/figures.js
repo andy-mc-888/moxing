@@ -47,7 +47,7 @@ function drawShen(a,facing,h){
   if(view)drawFigure(name,k,x,y,h*1.015,1,.5,.975);
   else drawFigure(name,k,x,y,h*.99,facing,.531,.959);
  }else if(view&&!duel){
-  drawFigure('shenTurn',view<0?4:0,x,y,h,1,view<0?.51:.615)
+  drawFigure('shenTurn',view<0?1:0,x,y,h,1,view<0?.51:.615)
  }else{
   drawFigure('shenIdle',playFrame('shenIdle',clock),x,y,h*312/295,facing,167/312,299/312)
  }
@@ -112,13 +112,14 @@ function townIdle(id,o,height,dir,working){
  const k=playFrame(sheet,t,false);
  drawFigure(sheet,k,o.x,o.y,height*1.05,dir,.515,working?.977:.965)
 }
-const jobOutfit=i=>i>=12&&i<16?3:0;
+const jobOutfit=i=>i>=12&&i<16?1:0;
 function speakerPortrait(g,who,expression){
  const person=who.split(' · ')[0];
  if(person==='沈砚')return shenPortrait(g,expression??(ending?0:1));
  const sheet=person==='青羽'?'townQing':person==='山君'?'townShan':
   townsfolk[jobs.find(j=>j.npc===person).actor];
- const frame=expression??(ending?4:5);
+ // 人物图集前两格是委托立绘，后两格对应原画第 4、5 号表情。
+ const frame=(expression??(ending?4:5))-2;
  const [,,w,h]=figures[sheet].rects[frame];
  drawFigure(sheet,frame,161,323,Math.min(317,371*h/w),1,.5,1,g)
 }

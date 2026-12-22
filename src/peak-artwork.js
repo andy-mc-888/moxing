@@ -2,7 +2,7 @@
 const keeperSheet=i=>i===14?'tiger':'keeper'+i;
 const keeperStride=i=>i===14?'tigerRun':'stride'+i;
 function keeperPortrait(i,x,y,w,h,attack=false,dir=1){
- const frame=attack?3:w<=110?4:0;
+ const frame=attack?2:w<=110?3:0;
  fitFigure(keeperSheet(i),frame,x,y,w,h,dir)
 }
 const airborneBeast=i=>[4,7,9,11,12,15,17].includes(i);

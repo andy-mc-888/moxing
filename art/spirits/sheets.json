@@ -5,29 +5,20 @@
       3,
       2
     ],
-    "max": 540,
-    "small": 155,
-    "silhouettes": true
-  },
-  "vermillion": {
-    "src": "flame.png",
-    "grid": [
-      3,
-      2
+    "max": [
+      540,
+      225,
+      249,
+      110
     ],
-    "max": 500,
-    "small": 150,
-    "silhouettes": true
-  },
-  "azure": {
-    "src": "wave.png",
-    "grid": [
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
       3,
-      2
-    ],
-    "max": 500,
-    "small": 150,
-    "silhouettes": true
+      4
+    ]
   },
   "tigerRun": {
     "src": "tiger-move.gif",

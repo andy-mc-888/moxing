@@ -127,7 +127,9 @@ async function pack(dir,name,spec) {
     for(let i=0;i<frames.length;i+=cols) {
       let x=pad,rowHeight=0
       for(const frame of frames.slice(i,i+cols)){
-        const {data,info}=await frame.clone().resize(max,max,{fit:'inside',withoutEnlargement:true,kernel:'lanczos3'}).png().toBuffer({resolveWithObject:true})
+        // 设定表里的头像、战斗姿势和传承大图按各自的最大显示尺寸出图。
+        const bound=Array.isArray(max)?max[list.length]:max
+        const {data,info}=await frame.clone().resize(bound,bound,{fit:'inside',withoutEnlargement:true,kernel:'lanczos3'}).png().toBuffer({resolveWithObject:true})
         list.push([x,h+pad,info.width,info.height])
         buffers.push({input:data,left:x,top:h+pad})
         rowHeight=Math.max(rowHeight,info.height)

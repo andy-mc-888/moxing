@@ -5,9 +5,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper1": {
     "src": "turtle.png",
@@ -15,12 +26,23 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
     "silhouettes": true,
     "matte": [
       195,
       242
+    ],
+    "take": [
+      0,
+      1,
+      3,
+      4
     ]
   },
   "keeper2": {
@@ -29,9 +51,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper3": {
     "src": "fox.png",
@@ -39,9 +72,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper4": {
     "src": "luan.png",
@@ -49,12 +93,23 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
     "silhouettes": true,
     "matte": [
       220,
       245
+    ],
+    "take": [
+      0,
+      1,
+      3,
+      4
     ]
   },
   "keeper5": {
@@ -63,12 +118,23 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
     "silhouettes": true,
     "matte": [
       199,
       241
+    ],
+    "take": [
+      0,
+      1,
+      3,
+      4
     ]
   },
   "keeper6": {
@@ -77,9 +143,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper7": {
     "src": "fish.png",
@@ -87,9 +164,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper8": {
     "src": "panther.png",
@@ -97,9 +185,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper9": {
     "src": "phoenix.png",
@@ -107,12 +206,23 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
     "silhouettes": true,
     "matte": [
       11,
       249
+    ],
+    "take": [
+      0,
+      1,
+      3,
+      4
     ]
   },
   "keeper10": {
@@ -121,9 +231,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper11": {
     "src": "bifang.png",
@@ -131,9 +252,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper12": {
     "src": "ying.png",
@@ -141,12 +273,23 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
     "silhouettes": true,
     "matte": [
       204,
       242
+    ],
+    "take": [
+      0,
+      1,
+      3,
+      4
     ]
   },
   "keeper13": {
@@ -155,9 +298,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper15": {
     "src": "chong.png",
@@ -165,12 +319,23 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
     "silhouettes": true,
     "matte": [
       219,
       245
+    ],
+    "take": [
+      0,
+      1,
+      3,
+      4
     ]
   },
   "keeper16": {
@@ -179,9 +344,20 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
-    "silhouettes": true
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
+    "silhouettes": true,
+    "take": [
+      0,
+      1,
+      3,
+      4
+    ]
   },
   "keeper17": {
     "src": "zhu.png",
@@ -189,12 +365,23 @@
       3,
       2
     ],
-    "max": 545,
-    "small": 146,
+    "max": [
+      545,
+      225,
+      249,
+      110
+    ],
+    "small": 122,
     "silhouettes": true,
     "matte": [
       15,
       240
+    ],
+    "take": [
+      0,
+      1,
+      3,
+      4
     ]
   },
   "stride0": {

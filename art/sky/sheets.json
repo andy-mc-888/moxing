@@ -65,23 +65,23 @@
   },
   "skyBaizeFlight": {
     "src": "baize-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 284,
+    "small": 157
   },
   "skyEagleFlight": {
     "src": "eagle-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 284,
+    "small": 157
   },
   "skySnakeFlight": {
     "src": "snake-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 284,
+    "small": 157
   },
   "skyKiteFlight": {
     "src": "kite-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 284,
+    "small": 157
   },
   "skyFrost": {
     "src": "frost.png",
@@ -179,32 +179,32 @@
   },
   "skyFrostFlight": {
     "src": "frost-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 314,
+    "small": 141
   },
   "skySerpentineFlight": {
     "src": "serpentine-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 314,
+    "small": 141
   },
   "skyFangsFlight": {
     "src": "fangs-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 314,
+    "small": 141
   },
   "skyScarletFlight": {
     "src": "scarlet-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 314,
+    "small": 141
   },
   "skyKingFlight": {
     "src": "king-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 314,
+    "small": 141
   },
   "skyCicadaFlight": {
     "src": "cicada-move.gif",
-    "max": 400,
-    "small": 139
+    "max": 314,
+    "small": 141
   }
 }

@@ -1,12 +1,7 @@
 {
-  "shen": {
-    "src": "anchor.png",
-    "max": 512,
-    "small": 136
-  },
   "shenIdle": {
     "src": "idle.gif",
-    "max": 248,
+    "max": 172,
     "small": 128
   },
   "shenTurn": {
@@ -15,8 +10,11 @@
       3,
       2
     ],
-    "max": 320,
-    "small": 121
+    "max": 121,
+    "take": [
+      0,
+      4
+    ]
   },
   "shenFaces": {
     "src": "faces.png",
@@ -28,7 +26,7 @@
   },
   "shenRun": {
     "src": "dash.gif",
-    "max": 235,
+    "max": 172,
     "small": 120
   },
   "shenFist": {
@@ -37,43 +35,42 @@
       3,
       2
     ],
-    "max": 500,
-    "small": 158
+    "max": 500
   },
   "shenAway": {
     "src": "away.gif",
-    "max": 235,
+    "max": 172,
     "small": 123
   },
   "shenToward": {
     "src": "toward.gif",
-    "max": 235,
+    "max": 172,
     "small": 123
   },
   "shenPunch": {
     "src": "punch.gif",
-    "max": 288,
-    "small": 150
+    "max": 219,
+    "small": 136
   },
   "shenKick": {
     "src": "kick.gif",
-    "max": 288,
-    "small": 150
+    "max": 219,
+    "small": 136
   },
   "shenWard": {
     "src": "ward.gif",
-    "max": 288,
-    "small": 150
+    "max": 219,
+    "small": 136
   },
   "shenPalm": {
     "src": "palm.gif",
-    "max": 288,
-    "small": 150
+    "max": 219,
+    "small": 136
   },
   "shenLeap": {
     "src": "leap.gif",
-    "max": 288,
-    "small": 150
+    "max": 219,
+    "small": 136
   },
   "shenZen": {
     "src": "zen.png",
