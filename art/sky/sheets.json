@@ -1,0 +1,210 @@
+{
+  "skyBaize": {
+    "src": "baize.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "matte": [
+      24,
+      246
+    ],
+    "take": [
+      0
+    ]
+  },
+  "skyEagle": {
+    "src": "eagle.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "matte": [
+      208,
+      244
+    ],
+    "take": [
+      0
+    ]
+  },
+  "skySnake": {
+    "src": "snake.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "matte": [
+      168,
+      243
+    ],
+    "take": [
+      0
+    ]
+  },
+  "skyKite": {
+    "src": "kite.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "take": [
+      0
+    ]
+  },
+  "skyBaizeFlight": {
+    "src": "baize-move.gif",
+    "max": 400,
+    "small": 139
+  },
+  "skyEagleFlight": {
+    "src": "eagle-move.gif",
+    "max": 400,
+    "small": 139
+  },
+  "skySnakeFlight": {
+    "src": "snake-move.gif",
+    "max": 400,
+    "small": 139
+  },
+  "skyKiteFlight": {
+    "src": "kite-move.gif",
+    "max": 400,
+    "small": 139
+  },
+  "skyFrost": {
+    "src": "frost.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "matte": [
+      97,
+      240
+    ],
+    "take": [
+      0
+    ]
+  },
+  "skySerpentine": {
+    "src": "serpentine.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "take": [
+      0
+    ]
+  },
+  "skyFangs": {
+    "src": "fangs.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "matte": [
+      28,
+      248
+    ],
+    "take": [
+      0
+    ]
+  },
+  "skyScarlet": {
+    "src": "scarlet.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "take": [
+      0
+    ]
+  },
+  "skyKing": {
+    "src": "king.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "matte": [
+      162,
+      244
+    ],
+    "take": [
+      0
+    ]
+  },
+  "skyCicada": {
+    "src": "cicada.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 410,
+    "small": 132,
+    "silhouettes": true,
+    "matte": [
+      222,
+      244
+    ],
+    "take": [
+      0
+    ]
+  },
+  "skyFrostFlight": {
+    "src": "frost-move.gif",
+    "max": 400,
+    "small": 139
+  },
+  "skySerpentineFlight": {
+    "src": "serpentine-move.gif",
+    "max": 400,
+    "small": 139
+  },
+  "skyFangsFlight": {
+    "src": "fangs-move.gif",
+    "max": 400,
+    "small": 139
+  },
+  "skyScarletFlight": {
+    "src": "scarlet-move.gif",
+    "max": 400,
+    "small": 139
+  },
+  "skyKingFlight": {
+    "src": "king-move.gif",
+    "max": 400,
+    "small": 139
+  },
+  "skyCicadaFlight": {
+    "src": "cicada-move.gif",
+    "max": 400,
+    "small": 139
+  }
+}

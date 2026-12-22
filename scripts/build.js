@@ -45,9 +45,9 @@ const images = [
   "peaks",
   "herbwalk", "herbcrawl", "crags",
   "soil", "wildprops", "shancloud", "jadeWall", "redWall",
-  "snowWall", "rocksFall", "verges", "paving", "celestial",
-  "bizprops", "workshop", "tianCloud", "tianPalaces", "tianBeasts",
-  "tianFlap", "starDeck", "wingFlight", "shopWares", "teaSky",
+  "snowWall", "rocksFall", "verges", "paving",
+  "bizprops", "workshop", "tianCloud", "tianPalaces",
+  "starDeck", "shopWares", "teaSky",
   "ironSky",
 
   "mountcasket", "mountaltar", "mountrelic0", "mountrelic1",

@@ -1,8 +1,6 @@
 // 云海、浮岛、航路与战机处于不同景深。机关与阵眼仍用战机的屏幕坐标判定。
 Object.assign(poses,{
- tianPalaces:[[10,2,480,471],[514,1,488,443],[1060,1,459,477],[0,473,492,523],[500,445,540,572],[1051,494,485,489]],
- tianBeasts:[[3,92,512,360],[522,78,505,397],[1028,6,508,458],[0,499,481,521],[464,496,635,511],[1110,568,426,340]],
- tianFlap:[[0,0,491,477],[494,0,517,477],[1011,0,525,477],[0,477,509,547],[514,477,501,547],[1028,479,508,545]]
+ tianPalaces:[[10,2,480,471],[514,1,488,443],[1060,1,459,477],[0,473,492,523],[500,445,540,572],[1051,494,485,489]]
 });
 const skyGold='#ffdb8e',skyJade='#79ffe1';
 function skySpark(x,y,r,c,angle=0){
@@ -250,20 +248,9 @@ function drawSkyBeast(m,w){
   }
   halo(-dir*w*.26,-6,57+13*pulse,m.wind?'#ff521fe0':c+'d6')
  }
- // 蝉与朱雀各有抬翅、平展、收翅三帧。通过身体锚点保持飞行平稳。
  ctx.save();ctx.scale(dir,1);ctx.rotate(-dir*m.pitch);
  if(m.hit>.05)ctx.filter='brightness(1.65) saturate(.45)';
- if(k===5||k===3){
-  let f=[0,1,2,1][Math.floor(a*(k===5?15:8))%4];
-  let idx=f+(k===5?0:3),r=poses.tianFlap[idx],scale=w/496;
-  let x0=k===5?[186,184,185][f]:[190,187,184][f];
-  let y0=k===5?246:287;
-  ctx.drawImage(imgs.tianFlap,...r,-x0*scale,-y0*scale,r[2]*scale,r[3]*scale)
- }else{
-  let phase=Math.sin(a*(k===2?8:4));
-  ctx.translate(-w*.04,phase*3);ctx.scale(1+phase*.033,1-phase*.037);
-  spiritSprite('tianBeasts',k,0,0,w,1,.058*phase)
- }
+ skyFlight(forgeGuardians[k],a,w*1.08);
  ctx.restore();
  if(m.shield){
   ellipse(0,0,112,104,'#6644f647');

@@ -2,11 +2,25 @@
 Object.assign(poses,{
  bizprops:[[6,35,559,437],[594,74,452,387],[1098,0,438,481],[9,558,538,365],[574,560,402,398],[984,535,552,438]],
  workshop:[[16,0,467,482],[529,0,479,481],[1037,0,499,485],[0,508,505,472],[514,493,488,531],[1025,509,511,486]],
- celestial:[[0,0,493,490],[504,0,503,493],[1019,0,517,501],[0,508,484,516],[496,504,511,502],[1018,505,518,519]],
- shopWares:[[0,0,480,446],[495,0,521,458],[1026,0,510,453],[0,457,496,567],[508,462,510,537],[1044,456,492,568]],
- wingFlight:[[0,0,505,496],[522,0,492,496],[1024,0,512,496],[0,496,505,528],[518,496,496,528],[1024,496,512,528]]
+ shopWares:[[0,0,480,446],[495,0,521,458],[1026,0,510,453],[0,457,496,567],[508,462,510,537],[1044,456,492,568]]
 });
+// 毕方、九尾狐与山中相同。机关四灵有独立的铰接翼与铜甲。
+const airGuardians=[11,'skyBaize','skyEagle','skySnake',3,'skyKite'];
+const forgeGuardians=['skyFrost','skySerpentine','skyFangs','skyScarlet','skyKing','skyCicada'];
+function skyFlight(id,seconds,width){
+ const name=typeof id==='number'?keeperStride(id):id+'Flight';
+ const k=playFrame(name,seconds);
+ fitBeast(name,k,0,0,width,width,-1,.5)
+}
 function guildPicture(g,sheet,n,x,y,w,h,flip=1){
+ if(sheet==='celestial'||sheet==='tianBeasts'){
+  const id=(sheet==='celestial'?airGuardians:forgeGuardians)[n];
+  sheet=typeof id==='number'?keeperSheet(id):id;n=0
+ }
+ if(figures[sheet]){
+  const [,,iw,ih]=figures[sheet].rects[n];
+  drawFigure(sheet,n,x,y,Math.min(h,w*ih/iw),flip,.5,.5,g);return
+ }
  let r=poses[sheet][n],ratio=Math.min(w/r[2],h/r[3]);
  g.save();g.translate(x,y);g.scale(flip,1);
  g.drawImage(imgs[sheet],...r,-r[2]*ratio*.5,-r[3]*ratio*.5,r[2]*ratio,r[3]*ratio);
@@ -22,7 +36,7 @@ function guildIcon(sheet,index,w,h){
  return '<canvas data-art="'+sheet+' '+index+'" width="'+w*2+'" height="'+h*2+'" style="width:'+w+'px;height:'+h+'px"></canvas>'
 }
 function flyingCreature(k,x,y,w,dir,age,angle=0,hit=0){
- let color=flightBeastColors[k],bird=k===0||k===2;
+ let color=flightBeastColors[k];
  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(dir,1);
  halo(0,0,w*.59,color+'61');
  for(let i=0;i<12;i++){
@@ -30,17 +44,11 @@ function flyingCreature(k,x,y,w,dir,age,angle=0,hit=0){
   halo((.16+phase*.65)*w,ry,16*(1-phase)+4,color+'b8')
  }
  if(hit>.07)ctx.filter='brightness(1.67)';
- if(bird){
-  let frame=[0,1,2,1][Math.floor(age*(k===0?10:7))%4];
-  let o=k===0?[.04,.04,.04]:[-.07,-.07,-.07];
-  spiritSprite('wingFlight',frame+(k===2?3:0),0,o[frame]*w,w)
- }else{
-  if(k===5){
-   ctx.save();ctx.translate(22,1);ctx.rotate(age*2.6);
-   spiritSprite('workshop',5,0,0,w*.77);ctx.restore()
-  }
-  spiritSprite('celestial',k,0,Math.sin(age*4)*5,w,1,Math.sin(age*4)*.061)
+ if(k===5){
+  ctx.save();ctx.translate(22,1);ctx.rotate(age*2.6);
+  spiritSprite('workshop',5,0,0,w*.77);ctx.restore()
  }
+ skyFlight(airGuardians[k],age,w*1.09);
  ctx.restore()
 }
 function voyageSky(){
