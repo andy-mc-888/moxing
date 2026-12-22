@@ -1,9 +1,3 @@
-const folks=[[0,0,414,887],[446,31,411,846],[853,13,433,873],[1353,3,407,883]];
-folks.push(
- [126,3,213,389],[502,2,232,390],[920,6,197,386],
- [142,402,186,407],[494,401,233,408],[890,400,248,410],
- [78,813,280,435],[511,813,210,435],[890,813,252,435]
-);
 const boatCrop=[0,0,510,340];
 const worldW=3200,worldH=1800;
 // 外出时切换到可步行的驿道；城内与驿道分别使用各自的地图坐标。
@@ -207,19 +201,17 @@ function book(){
  if(errand){errandInfo();return}
  selectedTown=city;panel('map')
 }
-function groundPerson(o,id,facing,height){
+function groundPerson(o,id,facing,height,pose=0){
  ellipse(o.x,o.y-3,height*.34,height*.083,'#3826113c');
  ellipse(o.x,o.y-3,height*.21,height*.046,'#21170f38');
  if(o===runner){drawShen(o,facing,height);return}
- const r=folks[id],w=height*r[2]/r[3];
- ctx.save();ctx.translate(o.x,o.y);ctx.scale(facing,1);
- ctx.drawImage(actorSheet(id),...r,-w*.54,-height,w,height);
- ctx.restore()
+ drawFigure(townsfolk[id],pose,o.x,o.y,height,facing)
 }
-function actorSheet(id){return id>=4?imgs.extras:imgs.villagers}
-function faceOf(id,g,h,x,y){
- let r=folks[id],w=h*r[2]/r[3];
- g.drawImage(actorSheet(id),...r,x-w/2,y-h/2,w,h)
+function jobPortrait(i,cv){
+ const name=townsfolk[jobs[i].actor],pose=jobOutfit(i);
+ const [,,w,h]=figures[name].rects[pose];
+ const height=Math.min(cv.height-10,(cv.width-8)*h/w);
+ drawFigure(name,pose,cv.width/2,cv.height/2,height,1,.5,.5,cv.getContext('2d'))
 }
 function directory(){
  const saga=sagas[selectedTown];
@@ -229,7 +221,7 @@ function directory(){
   const status=done?'已完成':open?'当前主线':'未解锁';
   const detail=!open?'完成「'+jobs[previousJob(i)].name+'」后开启':!i&&!finished?'商队 · 第'+iz[part]+'章　'+names[part]:j.team+' · '+j.place;
   return `<button data-walk="${i}" ${open?'':'disabled'} class="${!done&&open?'current':''}">
-   <label>${iz[chapterNo(i)]}</label><canvas width="168" height="196" data-portrait="${j.actor}"></canvas>
+   <label>${iz[chapterNo(i)]}</label><canvas width="168" height="196" data-portrait="${i}"></canvas>
    <div><b>${j.name}</b><em>${status}</em><small>${detail}</small></div>
    <strong>${bounty(i,part)} 银铢<small>${i?difficulty(i,part):"难度 1–3"}</small></strong><span>${done?'重游 〉':open?'引路 〉':'待续'}</span></button>`
  }).join('');
@@ -238,7 +230,7 @@ function directory(){
  <section class="contracts">${cards}</section><div class="legend">各城主线独立推进　·　选中任务自动引路　·　全境完成 ${totalDone()}</div>`
 }
 function showClients(){
- for(let cv of document.querySelectorAll('[data-portrait]'))faceOf(+cv.dataset.portrait,cv.getContext('2d'),188,84,98)
+ for(let cv of document.querySelectorAll('[data-portrait]'))jobPortrait(+cv.dataset.portrait,cv)
 }
 function sign(x,y,t,w=250,selected=false){
  ctx.drawImage(selected?portRed:black,x-w/2,y-33,w,66);
@@ -277,7 +269,7 @@ function drawTown(){
   if(o===boardSite()){boardArt();continue}
   let i=stops.indexOf(o);
   if(i<0)groundPerson(o,0,o.dir,110);
-  else groundPerson(o,jobs[i].actor,(i%3===0?1:-1),102)
+  else groundPerson(o,jobs[i].actor,o.x<800?1:-1,102,jobOutfit(i))
  }
  townEffects();
  if(!errand)for(let i of ids){

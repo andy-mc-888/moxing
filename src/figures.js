@@ -86,3 +86,17 @@ function drawMartialHero(d,a){
  }
  martialCel(move,k,x,y,dir)
 }
+
+// 任务的 actor 编号也用于商铺。南埠的四份委托各有一套职业动作。
+const townsfolk=[null,'townLu','townJiang','townLin','townSu','townFang','townJing',
+ 'townTie','townXu','townBai','townGu','townYan','townYun'];
+const jobOutfit=i=>i>=12&&i<16?3:0;
+function speakerPortrait(g,who,expression){
+ const person=who.split(' · ')[0];
+ if(person==='沈砚')return shenPortrait(g,expression??(ending?0:1));
+ const sheet=person==='青羽'?'townQing':person==='山君'?'townShan':
+  townsfolk[jobs.find(j=>j.npc===person).actor];
+ const frame=expression??(ending?4:5);
+ const [,,w,h]=figures[sheet].rects[frame];
+ drawFigure(sheet,frame,161,323,Math.min(317,371*h/w),1,.5,1,g)
+}

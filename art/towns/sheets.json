@@ -1,0 +1,136 @@
+{
+  "townLu": {
+    "src": "lu.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townJiang": {
+    "src": "jiang.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 335,
+    "small": 125
+  },
+  "townLin": {
+    "src": "lin.png",
+    "max": 330,
+    "small": 125,
+    "rowCounts": [
+      4,
+      3
+    ],
+    "take": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "townSu": {
+    "src": "su.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townFang": {
+    "src": "fang.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townJing": {
+    "src": "jing.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townTie": {
+    "src": "tie.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townXu": {
+    "src": "xu.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townBai": {
+    "src": "bai.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townGu": {
+    "src": "gu.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townYan": {
+    "src": "yan.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townYun": {
+    "src": "yun.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townQing": {
+    "src": "qing.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  },
+  "townShan": {
+    "src": "shan.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 330,
+    "small": 125
+  }
+}

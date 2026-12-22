@@ -39,9 +39,9 @@ const scripts = [
   "foundry-combat.js", "foundry-art.js", "foundry-rune-art.js", "foundry-chart.js", "init.js",
 ]
 const images = [
-  "port", "villagers", "planes", "river",
+  "port", "planes", "river",
   "boat", "realm", "bamboo", "pass", "lantern",
-  "extras", "elite", "depot", "apron", "kungfu",
+  "elite", "depot", "apron", "kungfu",
   "firebird", "whitetiger", "tide", "bestiary", "peaks",
   "herbwalk", "herbcrawl", "crawlbeast", "crags",
   "soil", "wildprops", "shancloud", "jadeWall", "redWall",

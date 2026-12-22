@@ -12,7 +12,7 @@ const iz=['壹','贰','叁','肆'],names=['枫岭云海','月隐长空','朝阳�
 elements=['火','雷','水'],skills=['焚川','惊蛰','回澜'],tones=['#ff5928','#b585ff','#28d8ed'],
 colors=['#b93419','#653bab','#08798c'],
 stories=[
-[['陆掌柜 · 商队领航机','飞墨一号，听得到吗？山洪冲垮了粮仓。两架运输机装的是朝阳城明年的稻种，全靠你护航了。'],['沈砚 · 飞墨一号','收到。青羽跟我飞，商队保持编队。右上方发现黑色截击机！',4],['青羽 · 僚机','用 WASD 升降和加减速，按住左键瞄准连射，或按住 J 自动瞄准。我会跟着你开火。']],
+[['陆掌柜 · 商队领航机','飞墨一号，听得到吗？山洪冲垮了粮仓。两架运输机装的是朝阳城明年的稻种，全靠你护航了。'],['沈砚 · 飞墨一号','收到。青羽跟我飞，商队保持编队。右上方发现黑色截击机！',4],['青羽 · 僚机','用 WASD 升降和加减速，按住左键瞄准连射，或按住 J 自动瞄准。我会跟着你开火。',4]],
 [['陆掌柜 · 商队领航机','有敌机从后方追上来了！它们只盯着装旧稻种的那架飞机。'],['沈砚 · 飞墨一号','旧种的封条是山君的印记。去年城里借粮，答应还它第一斗新稻。'],['青羽 · 僚机','紫翼机在蓄力！按住右键划线布下墨墙，或画个圈封住它。']],
 [['陆掌柜 · 商队领航机','朝阳城就在云层下面。山君的指挥机封住了进场航线。'],['沈砚 · 飞墨一号','山君，洪水冲走了今年的收成。放我们过去，明年两岸的第一斗稻，照约定还你。',3],['山君 · 玄天号','那就守好你身后的机群。让我看看，这些种子能不能飞过最后一片云。']],
 [['山君 · 玄天号','航线已开。记住，第一斗稻要留在地里，让它年年都能发芽。'],['陆掌柜 · 商队领航机','两架运输机都已降落，稻种一袋不少！'],['沈砚 · 飞墨一号','青羽，收队。等到明年春天，咱们再飞一次这条航线，看看两岸的秧苗。',5]]
@@ -193,12 +193,7 @@ function dialogue(end){
 function showLine(){
  const [who,line,expression]=lines[dlg],g=$('face').getContext('2d');
  g.fillStyle='#e8cfa3';g.fillRect(0,0,322,322);
- let id=who.startsWith('沈砚')?0:who.startsWith('青羽')?2:who.startsWith('陆')?1:who.startsWith('林')?2:5;
- let r=rects[id];let h=300*r[3]/r[2];
- if(job&&who.startsWith(jobs[job].npc))faceOf(jobs[job].actor,g,317,161,163);
- else if(!id)shenPortrait(g,expression??(ending?0:1));
- else if(who.startsWith('江'))g.drawImage(imgs.boat,20,67,282,188);
- else g.drawImage(imgs.cast,...r,11,161-h/2,300,h);
+ speakerPortrait(g,who,expression);
  $('who').textContent=who;$('line').textContent=line;
  $('next').textContent=dlg<lines.length-1?'继续　▸':ending?'收卷　▸':sky?'入云　▸':'迎战　▸';
 }

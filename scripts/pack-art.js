@@ -25,13 +25,14 @@ function cuts(length, n, ink) {
 }
 function slices(rgba, width, height, spec) {
   if (spec.rects) return spec.rects
-  const [cols,rows]=spec.grid||[1,1]
+  const [columns,rows]=spec.grid||[1,spec.rowCounts?.length||1]
   const rowInk=new Uint32Array(height)
   for (let i=0; i<width*height; i++) {
     if (rgba[i*4+3]>32) rowInk[Math.floor(i/width)]++
   }
   const ys=cuts(height,rows,rowInk), cells=[]
   for(let j=0;j<rows;j++){
+    const cols=spec.rowCounts?.[j]||columns
     const colInk=new Uint32Array(width)
     for(let y=ys[j];y<ys[j+1];y++)for(let x=0;x<width;x++){
       if(rgba[4*(y*width+x)+3]>32)colInk[x]++
