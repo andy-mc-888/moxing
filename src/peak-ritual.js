@@ -304,8 +304,7 @@ function strikeRite(i,t){
   let a=sat((q-.47)*3.47);
   ctx.save();ctx.globalAlpha*=.61*a*(1-.64*peakEase((v-.63)/.7));
   halo(357,335,458,c+'d7');
-  let pose=Math.min(5,Math.floor((q-.5)*4.8));
-  flowFrame(i,pose,341-37*e+18*Math.sin(q*4),321-49*e+14*Math.cos(q*6),419+24*e,1);
+  flowFrame(i,Math.max(0,q-.5),341-37*e+18*Math.sin(q*4),321-49*e+14*Math.cos(q*6),419+24*e,1);
   ctx.restore()
  }
  let energy=v<0?peakEase(q/.62):1;

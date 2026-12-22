@@ -42,14 +42,14 @@ const images = [
   "port", "planes", "river",
   "boat", "realm", "bamboo", "pass", "lantern",
   "elite", "depot", "apron",
-  "bestiary", "peaks",
-  "herbwalk", "herbcrawl", "crawlbeast", "crags",
+  "peaks",
+  "herbwalk", "herbcrawl", "crags",
   "soil", "wildprops", "shancloud", "jadeWall", "redWall",
   "snowWall", "rocksFall", "verges", "paving", "celestial",
   "bizprops", "workshop", "tianCloud", "tianPalaces", "tianBeasts",
   "tianFlap", "starDeck", "wingFlight", "shopWares", "teaSky",
-  "ironSky", "mountsoul0", "mountsoul1", "mountsoul2", "mountpounce0",
-  "mountpounce1", "mountpounce2",
+  "ironSky",
+
   "mountcasket", "mountaltar", "mountrelic0", "mountrelic1",
 ]
 
@@ -94,15 +94,8 @@ for (const file of fs.readdirSync("assets/actors").filter(file => file.endsWith(
 }
 const flows = { flowCourt: resource("assets/motion-art/court.webp") }
 for (const key of Object.keys(art)) flows[key] = resource("assets/actors/" + key + ".webp")
-const flowCells = []
-for (let k = 0; k < 18; k++) {
-  const prefix = "assets/motion-art/flow" + k
-  flows["flow" + k] = resource(prefix + ".webp")
-  flowCells.push(JSON.parse(read(prefix + "-bounds.json")).bounds)
-}
 page = page.replace("/*MOTION*/", () =>
-  "Object.assign(assets," + JSON.stringify(flows) + ");\nconst flowFrames=" + JSON.stringify(flowCells) +
-    ";\nconst figures=" + JSON.stringify(art) + ";")
+  "Object.assign(assets," + JSON.stringify(flows) + ");\nconst figures=" + JSON.stringify(art) + ";")
 if (web) {
   page = page.replace(/<style>([\s\S]*?)<\/style>/, (_, css) =>
     '<link rel="stylesheet" href="' + emit("game.css", css) + '">')

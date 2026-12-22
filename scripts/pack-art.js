@@ -97,6 +97,12 @@ async function originals(dir,spec) {
     return {frames,ms:meta.delay}
   }
   const {data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  // 少数透明原稿带半透明底色。按该张原稿的底色和主体不透明度还原轮廓渐变。
+  if(spec.matte) {
+    const [lo,hi]=spec.matte
+    for(let i=3;i<data.length;i+=4)
+      data[i]=Math.round(Math.min(1,Math.max(0,(data[i]-lo)/(hi-lo)))*255)
+  }
   if(spec.silhouettes)return {frames:silhouettes(data,info,spec)}
   const cells=slices(data,info.width,info.height,spec)
   const frames=(spec.take||cells.map((_,i)=>i)).map(i=>{

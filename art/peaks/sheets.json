@@ -1,0 +1,285 @@
+{
+  "keeper0": {
+    "src": "lushu.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper1": {
+    "src": "turtle.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true,
+    "matte": [
+      195,
+      242
+    ]
+  },
+  "keeper2": {
+    "src": "moon.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper3": {
+    "src": "fox.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper4": {
+    "src": "luan.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true,
+    "matte": [
+      220,
+      245
+    ]
+  },
+  "keeper5": {
+    "src": "kui.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true,
+    "matte": [
+      199,
+      241
+    ]
+  },
+  "keeper6": {
+    "src": "ape.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper7": {
+    "src": "fish.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper8": {
+    "src": "panther.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper9": {
+    "src": "phoenix.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true,
+    "matte": [
+      11,
+      249
+    ]
+  },
+  "keeper10": {
+    "src": "rhino.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper11": {
+    "src": "bifang.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper12": {
+    "src": "ying.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true,
+    "matte": [
+      204,
+      242
+    ]
+  },
+  "keeper13": {
+    "src": "suanni.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper15": {
+    "src": "chong.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true,
+    "matte": [
+      219,
+      245
+    ]
+  },
+  "keeper16": {
+    "src": "xuan.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true
+  },
+  "keeper17": {
+    "src": "zhu.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 545,
+    "small": 146,
+    "silhouettes": true,
+    "matte": [
+      15,
+      240
+    ]
+  },
+  "stride0": {
+    "src": "lushu-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride1": {
+    "src": "turtle-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride2": {
+    "src": "moon-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride3": {
+    "src": "fox-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride4": {
+    "src": "luan-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride5": {
+    "src": "kui-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride6": {
+    "src": "ape-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride7": {
+    "src": "fish-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride8": {
+    "src": "panther-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride9": {
+    "src": "phoenix-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride10": {
+    "src": "rhino-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride11": {
+    "src": "bifang-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride12": {
+    "src": "ying-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride13": {
+    "src": "suanni-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride15": {
+    "src": "chong-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride16": {
+    "src": "xuan-move.gif",
+    "max": 450,
+    "small": 165
+  },
+  "stride17": {
+    "src": "zhu-move.gif",
+    "max": 450,
+    "small": 165
+  }
+}

@@ -113,7 +113,7 @@ function drawFlowStage(s){
  if(state)drawFlowHero(f,state);
  else{
   ellipse(hero.x,hero.y,50,10,'#170f1a71');
-  flowFighter(flowForms[1],0,hero.x,hero.y+Math.sin(3*t)*1.6,1)
+  martialCel(shenMoves.ward,0,hero.x,hero.y+Math.sin(3*t)*1.6,1,141)
  }
  for(let m of f.targets)if(m.y>=hero.y-21)flowStageActor(m,age,hero);
  if(i===1&&age<2.45)flowShell(hero,2.45-age);

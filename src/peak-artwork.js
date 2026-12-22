@@ -1,60 +1,32 @@
-// 一套正面立绘用于传承，一套侧身扑击用于交战。预处理仅在首次绘制该帧时执行。
-const keeperCells=new Map();
-// 画幅中舒展的翅膀和兽尾并不齐整。相邻两帧用同一条折线分开，坐标为原画所在行。
-const keeperEdges=[
- [[512],[1024]], [[509],[1034]],
- [[502,297,517,352,550],[1003]], [[494,628,482,774,502,825,521],[1026,666,997,753,1027]],
- [[551,146,543,191,536,287,523,300,512,333,500],[1015,306,1002,386,1017]],
- [[549,708,513,778,501,802,474,837,457,861,439],[994,750,1007,806,1036]]
-];
-function keeperCell(i,attack=false){
- let id=i+(attack?18:0);
- if(keeperCells.has(id))return keeperCells.get(id);
- let sheet=imgs['mount'+(attack?'pounce':'soul')+peakPart(i)];
- let row=Math.floor(i/3),col=i%3;
- let mid=attack?[473,475,487][peakPart(i)]:[505,504,480][peakPart(i)];
- let sy=row%2?mid:0,h=row%2?1024-mid:mid;
- let borders=attack?keeperEdges[row]:[[512],[1024]];
- let left=col?borders[col-1]:[0],right=col<2?borders[col]:[1536];
- let sx=Math.min(...left.filter((_,j)=>j%2===0)),w=Math.max(...right.filter((_,j)=>j%2===0))-sx;
- let frame=document.createElement('canvas');frame.width=w;frame.height=h;
- let fog=!attack&&i<12;
- let g=frame.getContext('2d',{willReadFrequently:fog});
- function side(edge){
-  let pts=[point(edge[0]-sx,0)];
-  for(let j=1;j<edge.length;j+=2){
-   pts.push(point(edge[j-1]-sx,edge[j]-sy),point(edge[j+1]-sx,edge[j]-sy))
-  }
-  return [...pts,point(edge.at(-1)-sx,h)]
- }
- g.beginPath();
- for(let p of [...side(left),...side(right).reverse()])g.lineTo(p.x,p.y);
- g.closePath();g.clip();
- g.drawImage(sheet,sx,sy,w,h,0,0,w,h);
- // 正面画的纸雾也带透明度。只显出轮廓，防止夜色中出现矩形纸边。
- if(fog){
-  let pixels=g.getImageData(0,0,w,h),data=pixels.data;
-  for(let p=3;p<data.length;p+=4)data[p]=255*sat((data[p]-207)/39);
-  g.putImageData(pixels,0,0)
- }
- // 脚底、尾羽与地面的接点以各帧的实际外接矩形为准。
- let [x,y,ex,ey]=keeperBounds[id];
- let cell={frame,r:[x-sx,y-sy,ex-x+1,ey-y+1]};
- keeperCells.set(id,cell);return cell
+// 白虎既是令丘山守峰者，也是白虎惊蛰的召唤兽。两处共用同一份原画和动作。
+const keeperSheet=i=>i===14?'tiger':'keeper'+i;
+const keeperStride=i=>i===14?'tigerRun':'stride'+i;
+function fitBeast(sheet,k,x,y,w,h,dir=1,base=1){
+ const [,,iw,ih]=figures[sheet].rects[k];
+ drawFigure(sheet,k,x,y,Math.min(w*ih/iw,h),dir,.5,base)
 }
-const keeperBounds=[
- [64,7,461,486],[522,10,1012,479],[1105,10,1478,490],[7,523,500,1006],[525,512,1007,1015],[1047,520,1516,1004],
- [15,0,494,489],[515,12,1020,495],[1102,16,1535,491],[0,511,510,1007],[537,513,993,1006],[1033,512,1522,1007],
- [16,10,511,471],[537,7,995,473],[1032,7,1503,466],[12,492,493,992],[521,496,1016,984],[1045,485,1525,980],
- [44,56,499,436],[509,58,1018,442],[1061,24,1525,439],[15,533,504,939],[529,504,1006,998],[1046,561,1526,968],
- [3,59,526,459],[519,22,997,470],[1012,34,1527,429],[14,488,498,995],[490,567,1017,935],[1003,479,1534,994],
- [11,23,543,465],[504,39,1010,466],[1010,59,1529,467],[13,517,527,979],[455,514,1022,978],[1007,507,1527,978]
-];
-function keeperPortrait(i,x,y,w,h,attack=false,dir=-1){
- let {frame,r}=keeperCell(i,attack),s=Math.min(w/r[2],h/r[3]);
- let width=r[2]*s,height=r[3]*s;
- ctx.save();ctx.translate(x,y);if(attack&&dir>0)ctx.scale(-1,1);
- ctx.drawImage(frame,...r,-width*.5,-height,width,height);ctx.restore()
+function keeperPortrait(i,x,y,w,h,attack=false,dir=1){
+ const frame=attack?3:w<=110?4:0;
+ fitBeast(keeperSheet(i),frame,x,y,w,h,dir)
+}
+const airborneBeast=i=>[4,7,9,11,12,15,17].includes(i);
+// 取整段动画触地时的蹄爪高度。每一帧沿用同一落点，保留腾跃和振翅的高度变化。
+const keeperFeet=[.916,.9,.925,.855,.95,.92,.953,.88,.78,.94,.8,.98,.98,.95,.78,.97,.9,.99];
+function keeperInBattle(i,m,x,y,w,h){
+ const flying=airborneBeast(i);
+ if((!m.alert&&m.peakBoss)||!m.hp||m.stun||m.bound>0||m.guard>0){
+  fitBeast(keeperSheet(i),0,x,y,w,h,m.dir);return
+ }
+ const name=keeperStride(i);
+ let k;
+ if(m.wind>0||m.attack>0){
+  const last=figures[name].rects.length-1;
+  const hit=i===1?10:i===5?7:Math.round(.5*last);
+  k=m.attack>0?Math.round(mix(hit,last,1-m.attack/.27)):Math.round(hit*(1-m.wind/m.totalWind))
+ }else if(flying)k=playFrame(name,clock);
+ else if(m.moving||m.evade)k=Math.floor(m.stride%1*figures[name].rects.length);
+ else{fitBeast(keeperSheet(i),1,x,y,w,h,m.dir);return}
+ fitBeast(name,k,x,y,w*1.1,h*1.1,m.dir,keeperFeet[i])
 }
 function peakMaterial(i,x,y,w){
  let side=418,im=i<9?imgs.mountrelic0:imgs.mountrelic1;
@@ -94,10 +66,10 @@ function peakWheel(x,y,r,t,c,aspect=1){
 }
 function peakBodyHeight(m){return (m.type===1?183:207)+peakPart(m.peak)*12}
 function drawPeakKeeper(m,p,h,lunge){
- let c=peakArts[m.peak].color,front=!m.alert||m.wind>.05||m.stun||m.bound>0;
+ let c=peakArts[m.peak].color;
  let phase=Math.sin(clock*2.8+m.peak),wind=m.wind>0?1-m.wind/m.totalWind:0;
- let lift=([4,7,9,11,12,15,17].includes(m.peak)?13+6*phase:0)+lunge*20;
- let y=p.y-lift;
+ let lift=airborneBeast(m.peak)?13+6*phase:m.type===1?0:lunge*12;
+ let y=m.y-lift;
  ellipse(m.x,m.y+4,h*.54,h*.115,'#17120773');
  if(m.alert||m.wind>0){
   peakWheel(m.x,m.y,125+wind*40,clock+(m.wind>0?wind*8:0),m.wind>0?'#ff9753':'#ffdc80',.39)
@@ -107,7 +79,7 @@ function drawPeakKeeper(m,p,h,lunge){
   ctx.save();ctx.globalAlpha*=.33*f.t/.32;keeperPortrait(m.peak,f.x,f.y,h*1.28,h*.88,true,f.dir);ctx.restore()
  }
  let size=1+phase*.012-wind*.08+lunge*.061;
- keeperPortrait(m.peak,p.x,y,h*1.32,h*size,!front,m.dir);
+ keeperInBattle(m.peak,m,p.x,y,h*1.38,h*size);
  if(m.enraged||m.wind>0)for(let j=0;j<13;j++){
   let u=(clock*.8+j*.319)%1;
   starLight(p.x+Math.sin(j*8+u)*h*.53,y-h*u,2+5*Math.sin(u*PI),c)

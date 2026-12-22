@@ -194,10 +194,5 @@ function beastArt(m,body,h,lunge){
  let w=h*1.62;
  ellipse(body.x,body.y,w*.39,15,'#1e161354');
  halo(body.x,body.y-76,130,['#ff684242','#edc97748','#ff9e4248','#5ee5ff78'][m.beast]);
- if(m.beast===1){
-  let pose=m.attack?3:m.guard||m.wind>0?2:Math.floor(m.step*.52)%2;
-  let height=w*poses.crawlbeast[pose][3]/poses.crawlbeast[pose][2];
-  spiritSprite('crawlbeast',pose,body.x,body.y-height/2,w,-m.dir);return
- }
- spiritSprite('bestiary',m.beast,body.x,body.y-h*.56-lunge*27,w,-m.dir,m.dir*(.08*Math.sin(m.step)-.19*lunge))
+ keeperInBattle([3,1,0,5][m.beast],m,body.x,m.y-(m.type===1?0:lunge*12),w,h*1.07)
 }

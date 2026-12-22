@@ -373,7 +373,7 @@ function flowEcho(f,b,age){
    for(let k=0;k<4;k++){
     let w=(k+1)/5,q=flowMix(from,p,w);
     ctx.save();ctx.globalAlpha*=.09+.23*w;
-    flowFighter(flowForms[i===10?3:0],i===10?3:k%2?2:0,q.x,q.y-Math.sin(w*PI)*28,dir);
+    martialCel(i===10?shenMoves.punch:shenMoves.kick,i===10?5:k%2?7:1,q.x,q.y-Math.sin(w*PI)*28,dir,141);
     ctx.restore()
    }
   }
@@ -474,7 +474,7 @@ function flowEcho(f,b,age){
    let side=n%2?-dir:dir;
    let x=q.x-side*(55+(1-flowOut(u*4))*80),y=hit.y-(finish?110*(1-flowOut(u*5)):n%2*26);
    ctx.save();ctx.globalAlpha*=.78;
-   flowFighter(flowForms[finish?2:3],finish?4:5,x,y,side);ctx.restore();
+   martialCel(finish?shenMoves.leap:shenMoves.punch,finish?10:8,x,y,side,141);ctx.restore();
    if(finish)flowCrack(hit,u,lit,1.31)
   }
   if(i===2||i===7||i===12)flowDust(q,u,13,124,'#96ecff',211,n);
