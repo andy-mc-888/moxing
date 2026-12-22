@@ -1,0 +1,116 @@
+{
+  "guestTea": {
+    "src": "tea.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 296,
+    "small": 86,
+    "take": [
+      0,
+      4
+    ],
+    "silhouettes": true
+  },
+  "guestWeaver": {
+    "src": "weaver.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 296,
+    "small": 86,
+    "take": [
+      0,
+      4
+    ],
+    "silhouettes": true
+  },
+  "guestMedicine": {
+    "src": "medicine.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 296,
+    "small": 86,
+    "take": [
+      0,
+      4
+    ],
+    "silhouettes": true
+  },
+  "guestCaravan": {
+    "src": "caravan.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 296,
+    "small": 86,
+    "take": [
+      0,
+      4
+    ],
+    "silhouettes": true
+  },
+  "guestMystic": {
+    "src": "mystic.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 296,
+    "small": 86,
+    "take": [
+      0,
+      4
+    ],
+    "silhouettes": true
+  },
+  "guestBroker": {
+    "src": "broker.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 296,
+    "small": 86,
+    "take": [
+      0,
+      4
+    ],
+    "silhouettes": true
+  },
+  "guestTeaWalk": {
+    "src": "tea-walk.gif",
+    "max": 186,
+    "small": 92
+  },
+  "guestWeaverWalk": {
+    "src": "weaver-walk.gif",
+    "max": 186,
+    "small": 92
+  },
+  "guestMedicineWalk": {
+    "src": "medicine-walk.gif",
+    "max": 186,
+    "small": 92
+  },
+  "guestCaravanWalk": {
+    "src": "caravan-walk.gif",
+    "max": 186,
+    "small": 92
+  },
+  "guestMysticWalk": {
+    "src": "mystic-walk.gif",
+    "max": 186,
+    "small": 92
+  },
+  "guestBrokerWalk": {
+    "src": "broker-walk.gif",
+    "max": 186,
+    "small": 92
+  }
+}

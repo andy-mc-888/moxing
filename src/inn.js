@@ -4,12 +4,12 @@ const nearStall=()=>outside&&dist(runner,stallPoint)<105;
 const wareNames=[...tradeNames,'青羽扇','绣玉囊','紫晶镜'];
 const wareEffects=['四城货栈也收购','四城货栈也收购','四城货栈也收购','持有时航速 +8%','持有时僚机威力 +24%','持有时锁定距离 +70'];
 const shopPeople=[
- ['临水茶客',5,0,'山里新茶到货了么？我这把扇子可是从海边带来的。'],
- ['织金娘子',10,1,'一寸锦，一寸金。带两匹好绢去灯河，定能换个好价。'],
- ['行脚郎中',4,2,'等我这匣药送到关外，雪也该化了。'],
- ['沙海驼商',7,3,'没想到在这十字口也有人识得南海来的珠子。'],
- ['云游道人',6,1,'我看货，也看缘分。稀罕物件随身留一件就够了。'],
- ['驿路掌柜',1,0,'我要赶黄昏的渡船。开个价，合适咱们就成交。']
+ ['临水茶客','guestTea',0,'山里新茶到货了么？我这把扇子可是从海边带来的。'],
+ ['织金娘子','guestWeaver',1,'一寸锦，一寸金。带两匹好绢去灯河，定能换个好价。'],
+ ['行脚郎中','guestMedicine',2,'等我这匣药送到关外，雪也该化了。'],
+ ['沙海驼商','guestCaravan',3,'没想到在这十字口也有人识得南海来的珠子。'],
+ ['云游道人','guestMystic',1,'我看货，也看缘分。稀罕物件随身留一件就够了。'],
+ ['驿路掌柜','guestBroker',0,'我要赶黄昏的渡船。开个价，合适咱们就成交。']
 ];
 const shopState={line:[],leaving:[],spawn:0,msg:''};
 function countWare(i){return i<3?guild.goods[i]:guild.wares[i-3]}
@@ -67,8 +67,10 @@ function tickStore(dt){
  }
  for(let [i,a] of t.line.entries()){
   let x=stallPoint.x+119+i*121,dx=a.x-x;
-  if(dx>.5){
-   a.x-=Math.min(dx,dt*195);a.step+=dt*10;
+  a.walking=dx>.5;
+  if(a.walking){
+   const step=Math.min(dx,dt*195);
+   a.x-=step;a.step+=step/117;
    a.y=roadFoot(point(a.x,871)).q.y
   }
   if(!i&&dx<=.5&&!a.served){
@@ -77,7 +79,7 @@ function tickStore(dt){
   }
  }
  for(let a of t.leaving){
-  a.x-=dt*240;a.step+=dt*13;a.y=roadFoot(point(a.x,871)).q.y+23
+  a.walking=true;a.x-=dt*240;a.step+=dt*240/117;a.y=roadFoot(point(a.x,871)).q.y+23
  }
  t.leaving=t.leaving.filter(a=>a.x>920)
 }
@@ -86,7 +88,7 @@ function showStall(){
  let s='<section class="stallSheet"><header><h2>江南商行 · 十字驿</h2><span>成交 '+guild.trades+' 笔　　银铢 '+ship.money+'</span></header>';
  if(ready){
   let name=a.actor[0],i=a.offer,k=a.want;
-  s+='<div class="seller"><b>'+name+'</b>「'+a.actor[3]+'」'+sideButton('passer','下一客')+'</div><div class="offerGrid">';
+  s+='<div class="seller">'+guildIcon(a.actor[1],1,77,71)+'<b>'+name+'</b>「'+a.actor[3]+'」'+sideButton('passer','下一客')+'</div><div class="offerGrid">';
   s+='<div class="bid">'+guildIcon('shopWares',i,83,87)+'<div><strong>'+wareNames[i]+'</strong><small>'+wareEffects[i]+'</small></div>'+sideButton('take','买入 '+a.cost+' 银',ship.money<a.cost)+'</div>';
   let warn=k>=3&&countWare(k)===1?'最后一件，卖出失效':'持有 '+countWare(k)+' 件';
   s+='<div class="bid">'+guildIcon('shopWares',k,83,87)+'<div><strong>求购'+wareNames[k]+'</strong><small>'+warn+'</small></div>'+sideButton('give','卖出 '+a.bid+' 银',!countWare(k))+'</div></div>'
@@ -120,8 +122,12 @@ function drawStall(){
  sign(x,p.y-246,guild.shop?'江南商行':'十字驿 · 开店',225,true);
  if(!guild.shop)return;
  for(let a of [...t.line,...t.leaving]){
-  let lift=Math.abs(Math.sin(a.step))*(a.served&&t.line.includes(a)?0:5);
-  groundPerson({x:a.x,y:a.y-lift},a.actor[1],-1,84);
+  const base=a.actor[1],walk=base+'Walk';
+  ellipse(a.x,a.y-3,28,7,'#3826113c');
+  if(a.walking){
+   const frame=Math.floor(a.step%1*figures[walk].rects.length);
+   drawFigure(walk,frame,a.x,a.y,91,-1,.5,.956)
+  }else drawFigure(base,0,a.x,a.y,84,-1);
   if(a.served&&t.line[0]===a)sign(a.x,a.y-122,a.actor[0],163)
  }
  if(overlay==='stall'){
