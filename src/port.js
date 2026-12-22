@@ -14,89 +14,31 @@ const towns=[
  {name:'雁回关',art:'pass',hint:'西炉铁坊　北城守军　东驿马厩',stops:[[385,578],[1160,554],[737,373]]},
  {name:'灯河城',art:'lantern',hint:'西市灯棚　北街戏台　东岸水署',stops:[[467,462],[1180,564],[805,375]]}
 ];
-// 云津港按可进入区域拆分。每个区域使用独立高细节背景，运行时对象和碰撞仍由游戏逻辑控制。
-const yunjinZones={
- central:{name:'中央广场',art:'zoneYunjinCentral',spawn:[800,558],bounds:[62,1538,84,820]},
- north:{name:'北门城墙',art:'zoneYunjinNorth',spawn:[800,786],bounds:[62,1538,84,820]},
- market:{name:'西市街巷',art:'zoneYunjinMarket',spawn:[1455,456],bounds:[62,1538,84,820]},
- dock:{name:'东岸码头',art:'zoneYunjinDock',spawn:[145,456],bounds:[62,1538,84,820]},
- south:{name:'南市街巷',art:'zoneYunjinSouth',spawn:[800,135],bounds:[62,1538,84,820]}
-};
-const yunjinPortals={
- central:[{x:800,y:76,target:'north',label:'北门 · 城墙'},{x:1520,y:456,target:'dock',label:'东岸 · 码头'},{x:80,y:456,target:'market',label:'西市 · 街巷'},{x:800,y:820,target:'south',label:'南市 · 街巷'}],
- north:[{x:800,y:824,target:'central',label:'回中央广场'}],
- market:[{x:1520,y:456,target:'central',label:'回中央广场'}],
- dock:[{x:80,y:456,target:'central',label:'回中央广场'}],
- south:[{x:800,y:76,target:'central',label:'回中央广场'}]
-};
 const stops=towns.flatMap(t=>t.stops.map(([x,y])=>point(x,y)));
 stops.push(...towns.map(()=>point(615,676)));
 const townFor=i=>i<12?Math.floor(i/3):i>=19?i-19:guildFlight(i)?city:i-12;
 const totalDone=()=>jobs.slice(0,storyCount).filter((j,i)=>jobDone(i)).length+' / '+storyCount;
 const stateKey='moxingTown1';
 const gate=point(800,779),runner={x:800,y:558,dir:1,step:0,dest:null};
-let townZone='central';
 let city=0,outside=false,selectedTown=0,errand=null,routeTo=null,markers=[],camera={x:0,y:0,z:1};
-let townCache=null,townCacheKey='';
 try{city=clamp(parseInt(localStorage.getItem(stateKey),10)||0,0,towns.length-1)}catch{}
 const indices=t=>[3*t,3*t+1,3*t+2,12+t];
 const completed=t=>indices(t).filter(jobDone).length;
 const nearby=()=>outside||errand?-1:indices(city).find(i=>dist(runner,stops[i])<125)??-1;
 const nearTown=()=>entranceTown[entrances.findIndex(p=>dist(runner,p)<100)]??-1;
 const nearGate=()=>!outside&&dist(runner,gate)<112;
-const inYunjinZone=()=>!outside&&city===0&&!!yunjinZones[townZone];
-const activeYunjinZone=()=>inYunjinZone()?yunjinZones[townZone]:null;
-function nearZonePortal(){
- if(!inYunjinZone()||errand)return null;
- return yunjinPortals[townZone].find(p=>dist(runner,p)<108)||null
-}
-function enterYunjinZone(target){
- if(!yunjinZones[target]||target===townZone)return;
- townZone=target;townCacheKey='';clearRoute();
- let zone=yunjinZones[target];runner.x=zone.spawn[0];runner.y=zone.spawn[1];runner.step=0;runner.dest=null;
- townBackground();flashGround('云津港 · '+zone.name,1.35);tone(392,.22);tone(587,.34,.05,587,'sine',.1)
-}
-function zoneWalkPoint(p){
- let b=activeYunjinZone()?.bounds||[62,1538,84,820];
- return point(clamp(p.x,b[0],b[1]),clamp(p.y,b[2],b[3]))
-}
-function zoneClick(p){
- if(!inYunjinZone()||errand)return false;
- let q=zoneWalkPoint(fromScreen(p));runner.dest={x:q.x,y:q.y,action:'zone'};return true
-}
-function walkYunjinZone(dt){
- let a=runner,v=motion(),speed=260*(keys.ShiftLeft||keys.ShiftRight?1.78:1),length=speed*dt;
- if(a.dest){
-  let d=a.dest,q=zoneWalkPoint(d),r=dist(a,q);
-  if(r<=length){a.x=q.x;a.y=q.y;a.dest=null}else{let u=unit(a,q);a.x+=u.x*length;a.y+=u.y*length}
- }else if(v.x||v.y){let q=zoneWalkPoint(point(a.x+v.x*length,a.y+v.y*length));a.x=q.x;a.y=q.y}
- if(Math.abs(v.x)>.1)a.dir=Math.sign(v.x);a.step+=(v.x||v.y||a.dest)?dt*11:0;
- let portal=nearZonePortal();if(portal&&keys.KeyF){enterYunjinZone(portal.target);keys.KeyF=false}
-}
 const toScreen=p=>point((p.x-camera.x)*camera.z,(p.y-camera.y)*camera.z);
 const fromScreen=p=>point(p.x/camera.z+camera.x,p.y/camera.z+camera.y);
 function townBackground(){
  if(!outside&&!errand){
   let p=clearOfPost(runner);runner.x=p.x;runner.y=p.y
  }
- let art=outside?'realm':(inYunjinZone()?activeYunjinZone().art:towns[city].art);
- townCacheKey='';
- $('back').className='dim';$('back').style.backgroundImage='url('+imgs[art].src+')';
+ $('back').className='dim';$('back').style.backgroundImage='url('+imgs[outside?'realm':towns[city].art].src+')';
  $('travel').textContent=outside?'进城':'出城';
  $('portNav').classList.toggle('busy',!!errand);
  $('jianghu').hidden=false;$('jianghu').textContent=outside?'商铺 N':'江湖 N';
  $('travel').hidden=!!errand;$('dojo').hidden=!!errand||outside;
  $('book').textContent=errand?'任务详情':'委托簿'
-}
-function townBackgroundCache(){
- let art=outside?'realm':(inYunjinZone()?activeYunjinZone().art:towns[city].art);
- let key=art+'|'+city+'|'+townZone+'|'+outside;
- if(townCache&&townCacheKey===key)return townCache;
- let canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
- let layer=canvas.getContext('2d');
- layer.imageSmoothingEnabled=true;layer.imageSmoothingQuality='high';
- layer.drawImage(imgs[art],0,0,W,H);
- townCache=canvas;townCacheKey=key;return townCache;
 }
 function positionAt(p){
  wayFlash=null;
@@ -106,7 +48,7 @@ function positionAt(p){
 function goPort(reset=false){
  voyage=null;sky=null;
  closePanel();mode='port';routeTo=null;runner.dest=null;runner.step=0;
- if(reset){outside=false;errand=null;townZone='central';townCacheKey='';positionAt(point(800,559));resumePrep();restoreWaymarks()}
+ if(reset){outside=false;errand=null;positionAt(point(800,559));resumePrep();restoreWaymarks()}
  $('menu').hidden=$('pause').hidden=$('talk').hidden=true;
  $('portNav').hidden=false;$('world').style.cursor='pointer';
  townBackground();updateWallet();paintPort();
@@ -117,7 +59,7 @@ function leaveTown(){
  positionAt(nodes[city]);tone(330,.28)
 }
 function enterTown(i,arrival=point(800,651)){
- city=i;outside=false;townZone=i===0?'central':townZone;townCacheKey='';
+ city=i;outside=false;
  try{localStorage.setItem(stateKey,city)}catch{}
  positionAt(arrival);tone(523,.4);lightWaymark(roadMarks[i])
 }
@@ -130,7 +72,6 @@ function aimFor(p,action='stop',n=-1){
 function travelButton(){
  if(errand)return;
  clearRoute();
- if(inYunjinZone()&&townZone!=='central'){enterYunjinZone('central');return}
  if(outside){
   let n=nearTown();
   if(n>=0)enterTown(n);else book()
@@ -188,8 +129,6 @@ function arrive(d){
 function interact(){
  if(beatNear()){hitBeat();return}
  if(errand?.kind==='duel'){startDuel();return}
- let zonePortal=nearZonePortal();
- if(zonePortal){enterYunjinZone(zonePortal.target);return}
  if(hangarNear()){clearRoute();garage();return}
  if(errand){if(ready())visitGarage();return}
  clearRoute();
@@ -200,8 +139,7 @@ function interact(){
  else if(nearby()>=0)offer(nearby())
 }
 function groundClick(p){
- if(p.y>795&&p.x>360&&p.x<1240&&((outside&&nearTown()>=0)||(!outside&&(nearGate()||nearby()>=0||nearZonePortal()))||nearBoard()||nearStall()||ready()||hangarNear()||beatNear()||errand?.kind==="duel")){interact();return}
- if(inYunjinZone()&&zoneClick(p))return;
+ if(p.y>795&&p.x>360&&p.x<1240&&((outside&&nearTown()>=0)||(!outside&&(nearGate()||nearby()>=0))||nearBoard()||nearStall()||ready()||hangarNear()||beatNear()||errand?.kind==="duel")){interact();return}
  clearRoute();
  let dest=fromScreen(p);
  if(outside){
@@ -228,7 +166,6 @@ function groundClick(p){
  aimFor(dest)
 }
 function walk(dt){
- if(inYunjinZone()){walkYunjinZone(dt);return}
  let a=runner,v=motion();
  if(v.x||v.y){marketRoute=null;a.dest=null;routeTo=null;seekGarage=false}
  let speed=(outside?425:260)*(keys.ShiftLeft||keys.ShiftRight||routeTo!=null||marketRoute!=null?1.78:1);
@@ -327,14 +264,7 @@ function dust(){
 }
 function drawTown(){
  if(duel?.trip){ctx.drawImage(imgs.peaks,0,0,W,H);duelScene();return}
- let zoneScene=inYunjinZone()&&townZone!=='central';
- ctx.drawImage(townBackgroundCache(),0,0);
- if(zoneScene){
-  drawYunjinZonePortals();
-  if(runner.dest)ellipse(runner.dest.x,runner.dest.y,19,7,'#963120',2);
-  ellipse(runner.x,runner.y,40,10,'#b02518',3);groundPerson(runner,0,runner.dir,110);townEffects();return
- }
- dust();drawDepot();
+ ctx.drawImage(imgs[towns[city].art],0,0,W,H);dust();drawDepot();
  if(duel){duelScene();return}
  if(!errand)drawWaymark(roadMarks[city],.82);
  let ids=indices(city),near=nearby();
@@ -368,14 +298,6 @@ function drawTown(){
   ctx.globalAlpha=1;
   textAt(j.name,x,y-8,26,jobOpen(i)?cream:'#e0d4bd');
   textAt(j.team+(jobDone(i)?' · 已完成':jobOpen(i)?' · 主线':' · 未解锁'),x,y+15,16,'#ffd486','center','serif')
- }
-}
-function drawYunjinZonePortals(){
- for(const p of yunjinPortals[townZone]){
-  let active=dist(runner,p)<120;
-  ellipse(p.x,p.y,56,16,active?'#ffe9a59e':'#f7d27759');
-  ellipse(p.x,p.y,56,16,active?'#fffbcd':'#ad621a',2);
-  sign(p.x,clamp(p.y-58,64,782),p.label,220,active)
  }
 }
 function drawWorld(){
@@ -424,16 +346,14 @@ function paintPort(){
   let action=nearTown()>=0?'进城':'选城';
   if($('travel').textContent!==action)$('travel').textContent=action
  }
- let t=towns[city],n=nearby(),at=nearTown(),zone=activeYunjinZone();
+ let t=towns[city],n=nearby(),at=nearTown();
  ctx.drawImage(black,-48,6,447,128);
- textAt(outside?'四境驿道':zone&&city===0?'云津港 · '+zone.name:t.name,55,58,outside?40:45,cream,'left');
+ textAt(outside?'四境驿道':t.name,55,58,outside?40:45,cream,'left');
  textAt(outside?'全境 '+totalDone():'主线 '+completed(city)+'/4',245,61,22,'#e9c17b','left','serif');
  textAt(outside?'路口转向　点击城名可自动进城':sagas[city].name+'　·　'+(nextJob(city)==null?'全卷完成':jobs[nextJob(city)].name),53,97,18,'#eddabc','left','serif');
  let msg='',active=false;
  if(errand){
   prepHud();msg=groundHint();active=ready()||beatNear()||errand.kind==='duel';
- }else if(zone&&townZone!=='central'){
-  let portal=nearZonePortal();msg=portal?'F  '+portal.label+'　·　进入分区':'W A S D  探索当前区域　·　走到边界传送';active=!!portal
  }else if(hangarNear()){
   msg='F  进入机库　·　整备战机';active=true
  }else if(nearBoard()){msg='F  揭榜 · 山海悬赏录 / 世界难题榜';active=true

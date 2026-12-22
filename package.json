@@ -6,9 +6,7 @@
   },
   "scripts": {
     "build": "node scripts/build.js",
-    "build:preview": "node scripts/build.js dist/墨行·统一画质预览.html",
     "check": "find src scripts -name \"*.js\" -print0 | xargs -0 -n 1 node --check",
-    "art:normalize": "node scripts/normalize-alpha-assets.js",
     "build:web": "node scripts/build.js --web"
   },
   "dependencies": {

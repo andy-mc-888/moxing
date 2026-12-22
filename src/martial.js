@@ -210,7 +210,7 @@ function duelScene(){
    else if(d.pose&&d.move<4)avatarAttack(d,a);
    else if(d.pose)fighterArt(2,a,124,a.dir);
    else groundPerson(a,0,a.dir,128);
-   if(d.guard){ellipse(a.x,a.y-55,82,81,'#7bffe1',3);halo(a.x,a.y-51,72,'#42f6ff66')}
+   if(d.guard){ellipse(a.x,a.y-55,82,81,'#7bffe1',4);halo(a.x,a.y-51,107,'#42f6ffa0')}
    ellipse(a.x,a.y,45,11,'#0a7858',4)
   }else if(a.hp||a.dead){
    if(a.lift)ctx.translate(0,-a.lift);opponentArt(a);

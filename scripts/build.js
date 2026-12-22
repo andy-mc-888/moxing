@@ -50,15 +50,12 @@ const images = [
   "tianFlap", "starDeck", "wingFlight", "shopWares", "teaSky",
   "ironSky", "mountsoul0", "mountsoul1", "mountsoul2", "mountpounce0",
   "mountpounce1", "mountpounce2", "mountzen", "mountgaze", "mountblow",
-  "mountcasket", "mountaltar", "mountrelic0", "mountrelic1", "zone-yunjin-central",
-  "zone-yunjin-north", "zone-yunjin-market", "zone-yunjin-dock", "zone-yunjin-south",
+  "mountcasket", "mountaltar", "mountrelic0", "mountrelic1",
 ]
 
-// 只设置低成本的默认抗锯齿。高质量采样只在静态缓存生成时使用，避免主循环每帧放大整张背景。
-const qualityBootstrap=`(()=>{if(HTMLCanvasElement.prototype.__moxingQuality)return;const originalGetContext=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){const context=originalGetContext.call(this,type,...args);if(type==='2d'&&context){context.imageSmoothingEnabled=true;context.imageSmoothingQuality='medium'}return context};Object.defineProperty(HTMLCanvasElement.prototype,'__moxingQuality',{value:true});})();\n`;
 let page = read("src/index.html")
   .replace("/*GUILD-STYLE*/", () => read("src/guild.css"))
-  .replace("/*GAME*/", () => qualityBootstrap + scripts.map(file => read("src/" + file)).join("\n"))
+  .replace("/*GAME*/", () => scripts.map(file => read("src/" + file)).join("\n"))
 
 const temp = fs.mkdtempSync(path.join(path.dirname(output), ".fonts-"))
 try {

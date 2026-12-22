@@ -2,8 +2,6 @@
 let visions=[];
 const spiritSheets=['firebird','whitetiger','tide'];
 const spiritNames=['朱雀焚川','白虎惊蛰','青龙回澜'];
-// 四帧图集内的口腔开口像素坐标，原点是各 768×512 精灵格的左上角。
-const phoenixMouthSource=[[224,186],[233,153],[224,174],[244,176]];
 const poses={
  crags:[[0,0,766,503],[779,0,757,513],[0,520,762,504],[779,524,757,500]],
  wildprops:[[0,0,507,490],[520,0,494,488],[1031,0,505,494],[0,495,512,529],[516,490,501,534],[1032,520,504,504]],
@@ -11,9 +9,9 @@ const poses={
  herbcrawl:[[76,39,404,357],[581,38,561,356],[1165,0,608,396],[0,442,677,400],[680,442,468,412],[1153,414,621,450]],
  crawlbeast:[[0,0,754,454],[776,0,760,454],[51,531,651,417],[712,531,804,417]],
  kungstrike:[[0,0,450,490],[511,0,472,490],[1011,0,525,490],[0,586,450,430],[475,527,526,490],[1008,520,524,496]],
- firebird:[[0,0,768,512],[768,0,768,512],[0,512,768,512],[768,512,768,512]],
- whitetiger:[[0,0,768,512],[768,0,768,512],[0,512,768,512],[768,512,768,512]],
- tide:[[0,0,768,512],[768,0,768,512],[0,512,768,512],[768,512,768,512]],
+ firebird:[[0,0,704,505],[765,0,771,506],[0,510,709,514],[751,508,785,516]],
+ whitetiger:[[0,0,711,481],[770,0,766,481],[0,539,793,485],[795,541,741,483]],
+ tide:[[1,0,630,606],[656,0,656,600],[0,607,616,592],[639,605,673,594]],
  bestiary:[[0,0,740,483],[785,0,751,457],[0,483,797,541],[797,460,739,564]]
 };
 const sat=x=>clamp(x,0,1);
@@ -119,14 +117,14 @@ function flameJet(a,b,t){
   ctx.quadraticCurveTo(x-42,y+Math.sin(i+t*16)*27*u,x-138*u,y*.63);
   ctx.lineWidth=2+i%6;ctx.strokeStyle=['#fff4aacc','#ff9518cf','#f84d0abb'][i%3];ctx.stroke()
  }
- for(let i=0;i<48;i++){
+ for(let i=0;i<88;i++){
   let u=(i*.618+t*1.46)%1,y=(Math.sin(i*143)*u*145+Math.cos(12*u+i)*19)*spread;
-  let w=1.2+(1-u)*(i%4+1);path([point(u*len-w*4,y),point(u*len+w*3,y-(1-u)*9)],i%3===0?'#fa4411':i%3===1?'#ffbf1c':'#fff7af',w)
+  ellipse(u*len,y,3+u*(i%29),1+i%6,i%3===0?'#fa4411':i%3===1?'#ffbf1c':'#fff7af')
  }
- ctx.restore();halo(a.x,a.y,54,'#ffdb6678');
+ ctx.restore();halo(a.x,a.y,79,'#ffdb66f0');
  if(spread>.8){
-  halo(b.x,b.y,188,'#ff701778');
-  for(let j=0;j<30;j++){
+  halo(b.x,b.y,235,'#ff7017bf');
+  for(let j=0;j<42;j++){
    let u=(t*1.56+j*.618)%1,x=b.x+Math.cos(j*27)*(50+u*125),y=b.y-u*183+Math.sin(43*j)*39;
    ctx.save();ctx.translate(x,y);ctx.rotate(.52*Math.cos(j+t*7));
    ctx.scale(1-u,1-u);ctx.beginPath();ctx.moveTo(0,-62);
@@ -140,18 +138,12 @@ function phoenixScene(f,screen){
  let x=269-(1-u)*560,y=296+(1-u)*214+Math.sin(t*7)*8;
  let pose=t<.54?[1,0,1,0][Math.floor(t/.135)]:t<.76?2:t<1.96?3:0;
  let w=[462,498,407,516][pose];
- let goal=screen(f.at);if(!f.air)goal.y-=55;
- // 原图头部朝左。根据目标所在方向翻转图像，火焰始终从朝向目标一侧的嘴部发出。
- let faceDir=Math.sign(goal.x-x)||1;
- halo(x,y,260,'#ff661968');
+ halo(x,y,316,'#ff661999');
  if(t>.52&&t<.78)halo(x+87,y-108,85*sat((t-.52)*5),'#ffff90ee');
- spiritSprite('firebird',pose,x,y,w,-faceDir);
+ spiritSprite('firebird',pose,x,y,w);
  if(pose===3){
-  let source=phoenixMouthSource[pose],scale=w/poses.firebird[pose][2];
-  let localX=(source[0]-poses.firebird[pose][2]/2)*scale,localY=(source[1]-poses.firebird[pose][3]/2)*scale;
-  let mouth=point(x-faceDir*localX,y+localY);
-  halo(mouth.x,mouth.y,22,'#fff0a366');
-  flameJet(mouth,goal,t)
+  let goal=screen(f.at);if(!f.air)goal.y-=55;
+  flameJet(point(x+w*.46,y+8),goal,t)
  }
  let fall=sat((t-1.91)*2.2);
  for(let i=0;i<49;i++){
@@ -164,7 +156,7 @@ function tigerScene(f,screen){
  let t=f.age,start=screen(f.origin),a=point(start.x,start.y-82),p=point(a.x-93,a.y);
  let size=sat(t*3.8)*sat((1.47-t)*2.4);
  ctx.save();ctx.translate(p.x,p.y);ctx.scale(.66,1);
- halo(0,0,190*size,'#5b13c978');
+ halo(0,0,245*size,'#5b13c9ea');
  for(let i=0;i<4;i++){
   ctx.rotate((i+1)*t);ctx.beginPath();ctx.arc(0,0,(134+10*i)*size,i,i+4.85);
   ctx.lineWidth=i%2?3:10;ctx.strokeStyle=i%2?'#fffbd2':'#be91ff';ctx.stroke()
@@ -180,7 +172,7 @@ function tigerScene(f,screen){
   if(t-b.t<.4){
    let pts=Array.from({length:16},(_,j)=>point(mix(a.x,x,j/15),mix(a.y,y,j/15)+Math.sin(j*93+Math.floor(t*23))*22*Math.sin(j*PI/15)));
    ctx.save();ctx.globalAlpha*=sat(1-(t-b.t)/.4);
-   path(pts,'#602ba472',20);path(pts,'#b77cff',9);path(pts,'#f9f8ffcc',2.6);ctx.restore()
+   path(pts,'#602ba493',25);path(pts,'#b77cff',12);path(pts,'#f9f8ff',4);ctx.restore()
   }
   if(u<1){
    let w=425*sat((t-.23)*6);
@@ -195,7 +187,7 @@ function tigerScene(f,screen){
  for(let mark of f.marks){
   let s=(t-mark.t)/.37;if(s>=1)continue;
   let {x,y}=screen(mark);if(!f.air)y-=60;
-  halo(x,y,132*(1-s),'#e1bcff9c');
+  halo(x,y,182*(1-s),'#e1bcffff');
   for(let j=-1;j<=1;j++){
    let dx=x+j*32;
    path([point(dx+77,y-104),point(dx-7,y-7),point(dx-87,y+114),point(dx+11,y+8)],'#fef6ff',2,true,true)
@@ -218,10 +210,10 @@ function breaker(x,y,t,dir,scale){
   ctx.quadraticCurveTo(156-z*88,-329+z*96,108-z*88,-220+z*58);
   ctx.lineWidth=i<3?7:1+i%3;ctx.strokeStyle=i%4?'#d6fffca1':'#03547ab0';ctx.stroke()
  }
- for(let i=0;i<54;i++){
+ for(let i=0;i<117;i++){
   let u=(i*.618+t*1.7)%1,v=Math.sin(i*43.5),dx=v*140+u*118;
   let dy=-296+v*v*69-(1-v*v)*57+u*u*240-u*(172+Math.cos(i)*164);
-  path([point(dx,dy),point(dx-8*(1-u),dy-18*(1-u))],i%4?'#ecffffb5':'#84eef6',1.4+(1-u)*2)
+  ellipse(dx,dy,2+i%9,2+i%8,i%4?'#ecffff':'#84eef6')
  }
  ctx.restore()
 }
@@ -295,10 +287,10 @@ function clashArt(f,t){
   path([point(x-23,0),point(x,3),point(x+14,0),point(x,-3)],f.color,0,true,true)
  }else{
   ctx.translate(0,58);ctx.scale(1,.46);
-  for(let j=0;j<7;j++){
+  for(let j=0;j<11;j++){
    ctx.rotate(2.4);let r=164*Math.sqrt(t);
-   path([point(0,0),point(r*.36,6),point(r*.53,-6),point(r,4)],ink,3);
-   ellipse(r,-Math.sin(t*PI)*77,6,10,'#825939')
+   path([point(0,0),point(r*.36,6),point(r*.53,-6),point(r,4)],ink,4);
+   ellipse(r,-Math.sin(t*PI)*77,8,13,'#825939')
   }
  }
  ctx.restore()

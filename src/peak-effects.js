@@ -31,7 +31,7 @@ function flowDust(p,t,count,reach,col,gravity=148,seed=0){
   let v=.3*t+.7*(1-(1-t)**2),dx=Math.cos(a)*r,dy=.65*Math.sin(a)*r-gravity*.64;
   let x=p.x+v*dx,y=p.y+v*dy+gravity*t*t;
   let w=1+(1-t)*(j%4+1);
-  if(j%7===0)starLight(x,y,w*2.1,'#fff4b088');
+  if(j%5===0)starLight(x,y,w*2.9,'#fff4b0');
   else path([point(x,y),point(x-dx*.087*(1-t),y-dy*.067*(1-t)-gravity*.09*t)],j%3?col:'#fff3cd',w)
  }
  ctx.restore()
@@ -43,7 +43,7 @@ function flowMist(p,r,c,t,flat=.4){
  for(let k=0;k<3;k++){
   let a=t*2.4+k*2.09;
   flowArc(p,size,a,1.91,flat,c,9*(1-t)+1);
-  flowArc(p,size+7,a-.14,1.35,flat,'#fffaed9a',1.6);
+  flowArc(p,size+7,a-.14,1.35,flat,'#fffaed',2.3);
   flowArc(p,size*.92,a+.14,1.48,flat,c+'a2',2.3)
  }
  ctx.restore()
@@ -72,7 +72,7 @@ function flowFlame(p,t,w,h,c='#ffbb48'){
  let fill=ctx.createLinearGradient(0,h*.08,0,-h*1.1);
  fill.addColorStop(0,'#ff955500');fill.addColorStop(.14,'#ffaa32d9');
  fill.addColorStop(.52,c);fill.addColorStop(.89,'#e52c20a3');fill.addColorStop(1,'#bd202000');
- halo(0,-h*.29,wide*1.65,'#ef36285c');
+ halo(0,-h*.29,wide*2.3,'#ef362895');
  ellipse(0,0,1.18*w,.29*w,'#fe6c3545');
  // 内焰先聚后扬，左右两瓣因风势错开。
  for(let j=-2;j<=2;j++){
@@ -95,7 +95,7 @@ function flowFlame(p,t,w,h,c='#ffbb48'){
   ctx.bezierCurveTo(a+dx-w*.14,-v*.54,a+w*.93,-v*.23,a,-1);
   ctx.fillStyle=core;ctx.fill()
  }
- for(let j=0;j<8;j++){
+ for(let j=0;j<12;j++){
   let u=(t*(1.34+j%5*.267)+j*.618)%1;
   let x=wide*(1.3*Math.sin(j*15+u*.76)+.36*Math.cos(u*6+t*4));
   let y=-h*(u+.049),r=(1-u)*(1+j%3);
@@ -119,8 +119,8 @@ function flowThunder(p,age,n,c){
    path(fork,'#915bfdc9',5);path(fork,c,1.8)
   }
  }
- path(pts,'#452a9650',24);path(pts,'#8652efb0',11);path(pts,c,5);path(pts,'#ffffffcc',2.4);
- halo(p.x,p.y,92,'#aa91ff72');starLight(p.x,p.y,52*(1-t),'#fff6ccaa');
+ path(pts,'#452a9655',32);path(pts,'#8652efcb',15);path(pts,c,7);path(pts,'#ffffff',3.6);
+ halo(p.x,p.y,143,'#aa91ffc9');starLight(p.x,p.y,75*(1-t));
  ctx.restore()
 }
 function flowSnow(p,t,range,size,spin=0){

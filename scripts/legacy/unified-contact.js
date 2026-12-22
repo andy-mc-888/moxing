@@ -1,6 +1,0 @@
-(async()=>{const sharp=require('sharp');const path=require('path');
-const files=['unified-style-horse-v1.png','unified-style-hero-v1.png','unified-style-beast-v1.png'];
-const buffers=[];for(const f of files)buffers.push(await sharp(f).resize(84,98,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}}).png().toBuffer());
-const svg=Buffer.from(`<svg width="900" height="340" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="340" fill="#181613"/><text x="450" y="42" fill="#ffe9bb" font-size="28" text-anchor="middle">统一风格提示词试制 · 游戏缩略图 84 × 98</text><rect x="110" y="90" width="150" height="170" fill="#30302f"/><rect x="375" y="90" width="150" height="170" fill="#30302f"/><rect x="640" y="90" width="150" height="170" fill="#30302f"/><text x="185" y="300" fill="#e7d6b0" font-size="22" text-anchor="middle">马</text><text x="450" y="300" fill="#e7d6b0" font-size="22" text-anchor="middle">主角</text><text x="715" y="300" fill="#e7d6b0" font-size="22" text-anchor="middle">神兽</text></svg>`);
-await sharp({create:{width:900,height:340,channels:4,background:'#181613'}}).composite([{input:svg},{input:buffers[0],left:143,top:126},{input:buffers[1],left:408,top:126},{input:buffers[2],left:673,top:126}]).png().toFile('unified-style-contact.png');
-})()

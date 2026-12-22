@@ -213,12 +213,10 @@ function nextLine(skip=false){
 $('talk').onclick=e=>nextLine(!!e.target.closest('#skip'))
 function announce(s,t=1.7){banner=s;bannerTime=t}
 
-const vfxNoise=(i,t=clock)=>.5+.5*Math.sin(i*12.9898+t*7.31+Math.sin(i*3.17+t*1.73));
 function particle(x,y,c,n=12,speed=200,r=5){
- const seed=Math.round((clock*1000+x*3+y*5+fx.length*17)%100000);
  for(let i=0;i<n;i++){
-  let a=TAU*vfxNoise(seed+i,clock*.71),v=20+speed*vfxNoise(seed+i+31,clock*.43),life=.22+.44*vfxNoise(seed+i+61,clock*.37);
-  fx.push({type:'dot',x,y,vx:v*Math.cos(a),vy:v*Math.sin(a)-speed*.22,r:1+(r-1)*vfxNoise(seed+i+91,clock*.19),c,t:life,life,stroke:i%3===0})
+  let a=rand(0,TAU),v=rand(20,speed),life=rand(.22,.66);
+  fx.push({type:'dot',x,y,vx:v*Math.cos(a),vy:v*Math.sin(a)-speed*.22,r:rand(1,r),c,t:life,life})
  }
 }
 function effect(type,x,y,c,life=.45,r=90,str=''){
@@ -227,8 +225,8 @@ function effect(type,x,y,c,life=.45,r=90,str=''){
 function lightning(a,b){
  let chain=effect('arc',a.x,a.y,tones[1],.32);chain.nodes=[];
  for(let i=0;i<=12;i++){
-  let j=i===0||i===12?0:30,seed=Math.round(a.x+b.y+i*17);
-  chain.nodes.push(point(mix(a.x,b.x,i/12)+(vfxNoise(seed,clock*.4)-.5)*2*j,mix(a.y,b.y,i/12)+(vfxNoise(seed+9,clock*.4)-.5)*2*j))
+  let j=i===0||i===12?0:30;
+  chain.nodes.push(point(mix(a.x,b.x,i/12)+rand(-j,j),mix(a.y,b.y,i/12)+rand(-j,j)))
  }
 }
 function popup(o,s,c){effect('text',o.x+rand(-18,18),o.y-50,c,.78,29,s)}
@@ -301,7 +299,7 @@ function flood(){
  hero.power=0;drawing=null;bannerTime=0;
  invokeSpirit(hero.element,nearest(mouse),true);
  ult={age:0,step:1,x:hero.x,y:hero.y,dir:hero.dir,strokes:[]};
- for(let i=0;i<44;i++){
+ for(let i=0;i<58;i++){
   ult.strokes.push({a:rand(-1.9,1.9),off:rand(0,TAU),w:rand(4,32),len:rand(.72,1.34),lag:rand(0,.32),color:i<33?'#121518':[tones[i%3],'#ffeb99','#f9ac2a',ink][i%4]})
  }
  tone(50,1.6,.16,135,'triangle');tone(330,2,.06,165)
@@ -714,12 +712,11 @@ function wallArt(s,preview=false){
 function drawBolt(b){
  let c=b.orb!=null?flightBeastColors[b.orb]:b.enemy?'#cd5eff':tones[b.k],r=b.enemy?15:b.heavy?18:11;
  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));
- halo(0,0,r*1.75,c+'78');
+ halo(0,0,r*2.3,c+'c5');
  for(let i=0;i<7;i++){
-  let h=(i-3)*r*.25,jitter=.72+.58*vfxNoise(i+(b.k||0)*17,clock*1.7);
-  path([point(0,h),point(-r*(2+jitter),h*1.5)],i%3?ink:c,r*.34)
+  let h=(i-3)*r*.25;path([point(0,h),point(-r*(2+Math.sin(i*24)+Math.random()),h*1.5)],i%3?ink:c,r*.4)
  }
- ellipse(0,0,r*1.22,r*.92,ink);ellipse(3,0,r*.86,r*.58,c);ellipse(6,0,r*.43,r*.2,cream);ctx.restore()
+ ellipse(0,0,r*1.28,r,ink);ellipse(3,0,r,r*.66,c);ellipse(6,0,r*.5,r*.23,cream);ctx.restore()
 }
 function effects(dt){
  for(let e of fx){
@@ -727,13 +724,12 @@ function effects(dt){
   ctx.save();ctx.globalAlpha=clamp(t*1.6,0,1);
   if(e.type==='dot'){
    e.x+=e.vx*dt;e.y+=e.vy*dt;e.vy+=dt*596;
-   if(e.stroke){let k=Math.hypot(e.vx,e.vy)||1;path([point(e.x-e.vx/k*e.r*2,e.y-e.vy/k*e.r*2),point(e.x,e.y)],e.c,Math.max(.8,e.r*t))}
-   else ellipse(e.x,e.y,e.r*t,e.r*t*.72,e.c)
+   ellipse(e.x,e.y,e.r*t,e.r*t,e.c)
   }else if(e.type==='text')textAt(e.str,e.x,e.y-(1-t)*44,e.r,e.c);
   else if(e.type==='ring'){
-   let u=1-t,r=e.r*(1-t*t);ellipse(e.x,e.y,r,r*.67,e.c,Math.max(2,t*10));ellipse(e.x,e.y,r*.92,r*.61,'#fff3c9b5',1.4);ctx.globalAlpha*=u*.55;ellipse(e.x,e.y,r*.48,r*.34,e.c,3)
+   let r=e.r*(1-t*t);ellipse(e.x,e.y,r,r*.67,e.c,t*13+1);ellipse(e.x,e.y,r*.92,r*.61,e.c,2)
   }else if(e.type==='arc'){
-   path(e.nodes,'#25153caa',Math.max(6,12*t+2));path(e.nodes,'#a35cff',8*t+1.5);path(e.nodes,'#fff4ff',Math.max(1.5,3*t))
+   ctx.shadowBlur=20;ctx.shadowColor='#9944ff';path(e.nodes,'#a35cff',12*t+2);path(e.nodes,'#fffcfd',5*t+1)
   }else if(e.type==='ghost'){ctx.globalAlpha=t*.34;sprite(0,e.x,e.y,181,e.str)}
   ctx.restore();e.t-=dt
  }
@@ -747,7 +743,7 @@ function splash(){
  ctx.fillStyle='rgba(8,12,21,'+Math.min(.58,t*1.8)+')';ctx.fillRect(0,0,W,H);
  ctx.translate(x,y);ctx.scale(dir,1);
  let fade=ctx.globalAlpha;
- ctx.globalAlpha=fade*.62;
+ ctx.globalAlpha=fade*.72;
  for(let s of strokes){
   let f=(t-s.lag)*1.05;if(f<=0||f>1.65)continue;
   let start=Math.max(0,(f-.56)*1.02),end=Math.min(f*1.27,1.16);
@@ -778,16 +774,16 @@ function splash(){
  grad.addColorStop(0,'#000');grad.addColorStop(1,'#0000');wash.fillStyle=grad;
  wash.fillRect(0,0,1600,900);wash.globalCompositeOperation='source-over';
  ctx.drawImage(surge,offset,-500);
- for(let i=0;i<88;i++){
+ for(let i=0;i<142;i++){
   let l=(((i*773)%1537)+t*1338)%1550;
   if(l>front)continue;
   let a=i*1.28,r=Math.sin(a*l*.00024+t*3),py=(Math.sin(a)*.38-.12)*l+r*23;
-  path([point(l,py),point(l-r*32,py-5*r)],i%2?'#ffcc65':tones[i%3],1.6+i%3)
+  path([point(l,py),point(l-r*32,py-5*r)],i%2?'#ffcc65':tones[i%3],2+i%3)
  }
  ctx.restore();ctx.save();
  ctx.globalAlpha=clamp(Math.min(t*5,(2.38-t)*3),0,1);
  ctx.translate(793,281);ctx.rotate(-.1);let f=.85+Math.min(t*.46,.3);ctx.scale(f,f);
- ctx.shadowColor=ink;ctx.shadowBlur=8;textAt('泼墨',0,0,184,cream,'center','wild');ctx.shadowBlur=0;
+ ctx.shadowColor=ink;ctx.shadowBlur=17;textAt('泼墨',0,0,184,cream,'center','wild');ctx.shadowBlur=0;
  ctx.fillStyle=red;ctx.fillRect(169,-58,50,106);textAt('三',194,-28,42);textAt('灵',194,17,42);
  ctx.restore()
 }
