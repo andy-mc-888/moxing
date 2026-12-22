@@ -1,0 +1,102 @@
+{
+  "shopWares": {
+    "src": "wares.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 235,
+    "small": 76,
+    "silhouettes": true
+  },
+  "flora": {
+    "src": "plants.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 173,
+    "small": 86,
+    "silhouettes": true
+  },
+  "bizprops": {
+    "src": "civics.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 358,
+    "small": 137,
+    "silhouettes": true
+  },
+  "mountcasket": {
+    "src": "chest.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 456,
+    "small": 109,
+    "silhouettes": true
+  },
+  "mountrelic0": {
+    "src": "relic1.png",
+    "grid": [
+      3,
+      3
+    ],
+    "max": 315,
+    "small": 64,
+    "silhouettes": true
+  },
+  "mountrelic1": {
+    "src": "relic2.png",
+    "grid": [
+      3,
+      3
+    ],
+    "max": 315,
+    "small": 64,
+    "silhouettes": true
+  },
+  "toolsBag": {
+    "src": "supplies.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 208,
+    "small": 62,
+    "silhouettes": true
+  },
+  "floraMove0": {
+    "src": "redroot.gif",
+    "max": 145,
+    "small": 83
+  },
+  "floraMove1": {
+    "src": "purple.gif",
+    "max": 145,
+    "small": 83
+  },
+  "floraMove2": {
+    "src": "golden.gif",
+    "max": 145,
+    "small": 83
+  },
+  "floraMove3": {
+    "src": "moonleaf.gif",
+    "max": 145,
+    "small": 83
+  },
+  "floraMove4": {
+    "src": "snow.gif",
+    "max": 145,
+    "small": 83
+  },
+  "floraMove5": {
+    "src": "blush.gif",
+    "max": 145,
+    "small": 83
+  }
+}

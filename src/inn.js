@@ -119,8 +119,8 @@ function drawStall(){
  let p=stallPoint,x=p.x-125,y=p.y-118,t=shopState;
  ellipse(x,p.y-19,137,22,'#41261566');
  guildPicture(ctx,'bizprops',0,x,y,293,221);
- sign(x,p.y-246,guild.shop?'江南商行':'十字驿 · 开店',225,true);
- if(!guild.shop)return;
+ textAt(guild.shop?'江南商行':'十字驿',x,y-23,21,'#822710');
+ if(!guild.shop){sign(x,p.y-246,'十字驿 · 开店',225,true);return}
  for(let a of [...t.line,...t.leaving]){
   const base=a.actor[1],walk=base+'Walk';
   ellipse(a.x,a.y-3,28,7,'#3826113c');

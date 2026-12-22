@@ -14,7 +14,7 @@ const coreOffers=[
  [5,'四灵异宝','四种淬炼材料各 2 件']
 ];
 function coreDesk(msg=''){
- let s='<div class="dispatch">持有 '+guild.cores+' 枚机芯　·　炉心印 '+Math.min(3,guild.vaultRounds)+' / 3</div>';
+ let s='<div class="dispatch">'+guildIcon('toolsBag',5,68,65)+'持有 '+guild.cores+' 枚机芯　·　炉心印 '+Math.min(3,guild.vaultRounds)+' / 3</div>';
  s+=coreOffers.map(([n,title,desc],i)=>'<div class="sideRow"><div><b>'+title+'</b><small>'+desc+'</small></div>'+sideButton('relic '+i,'兑换 · '+n+' 机芯',guild.cores<n,'redBtn')+'</div>').join('');
  sidePanel(s+'<footer>'+(msg||'炉心印每重提升战机耐久 20 点、地面招式伤害 6%。前三层各得一印。')+'</footer>',5,'天机坊 · 换宝')
 }

@@ -18,8 +18,7 @@ function apothecary(message=''){
  }).join('');
  sidePanel('<div class="plantShelf">'+plants+'</div>'+list+'<footer>'+(message||'在十八山靠近行走的参、爬行的藤即可采集。炼成后自动服用，效果永久叠加。')+'</footer>',3,'山珍丹房');
  document.querySelectorAll('.plant canvas').forEach((cv,i)=>{
-  let [sheet,r]=plantPose(i,5),g=cv.getContext('2d'),w=Math.min(148,124*r[2]/r[3]),h=w*r[3]/r[2];
-  g.filter=plantFilter(i);g.drawImage(imgs[sheet],...r,78-w/2,65-h/2,w,h)
+  guildPicture(cv.getContext('2d'),'flora',i,78,65,148,124)
  })
 }
 function refinePlant(op,n){
@@ -33,11 +32,6 @@ function refinePlant(op,n){
  apothecary('服下'+recipes[n][0]+'　·　'+recipes[n][1]);
  document.querySelectorAll('.guild .sideRow')[n].animate([{background:'#ebaf4288',transform:'scale(.95)'},{background:'#ffffff00'}],780);
  tone(392,.48,.06,670);tone(830,.56,.06,1220,'sine',.16)
-}
-const plantFilter=i=>['none','none','hue-rotate(43deg)','hue-rotate(-57deg)','saturate(.33) brightness(1.32)','hue-rotate(106deg)'][i];
-function plantPose(n,i){
- let sheet=n%2?'herbcrawl':'herbwalk';
- return [sheet,poses[sheet][i]]
 }
 const herbDriftX=112*.68,herbDriftY=48,herbReach=72;
 function forage(d,dt){
@@ -58,14 +52,14 @@ function forage(d,dt){
   tone(592,.24,.045,784);tone(988,.43,.055,1397,'sine',.09)
  }
 }
+const floraFeet=[.938,.949,.952,.955,.935,.912];
 function showPlant(a){
  if(a.bloom>=.82)return;
- let vine=a.n%2,color=rareColors[a.n],u=a.t*10;
- let pose=a.t<.46?Math.floor(a.t*4.34):vine?[2,3,4,3][Math.floor(u*.82)%4]:[2,3,4,3][Math.floor(u)%4];
- let bloom=a.bloom||0;
- if(a.taken)pose=5;
- let [sheet,r]=plantPose(a.n,pose),w=vine?97:Math.min(92,88*r[2]/r[3]),h=w*r[3]/r[2];
- let x=a.x,y=a.y-(!vine&&a.t>.46?Math.abs(Math.sin(PI*u*.5))*9:0)-92*bloom;
+ const vine=a.n%2,color=rareColors[a.n],u=a.t*10;
+ const bloom=a.bloom||0,x=a.x,y=a.y-92*bloom;
+ const sheet=a.taken?'flora':'floraMove'+a.n;
+ const pose=a.taken?a.n:playFrame(sheet,a.t);
+ const h=vine?96:90;
  ctx.save();
  ctx.globalAlpha=sat((.82-bloom)*2);
  ellipse(a.x,a.y,39,9,'#291c184d');
@@ -77,9 +71,8 @@ function showPlant(a){
   let k=(.65+.35*Math.sin(u+j))*(1+4*bloom);
   ellipse(px,py,k*1.6,k*6,cream);ellipse(px,py,k*5,k*1.3,color)
  }
- ctx.save();ctx.filter=plantFilter(a.n);
- spiritSprite(sheet,pose,x,y-h/2,w*(1+Math.sin(bloom*PI/.82)*.68),a.dir);
- ctx.restore();
+ const size=h*(1+Math.sin(bloom*PI/.82)*.68);
+ fitFigure(sheet,pose,x,y,size,size,a.dir,a.taken?1:floraFeet[a.n]);
  if(!a.taken){
   ctx.drawImage(black,x-62,y-h-34,124,39);
   textAt(rareNames[a.n],x,y-h-15,20,color)

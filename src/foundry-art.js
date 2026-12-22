@@ -16,7 +16,7 @@ function skyTicks(x,y,r,n,c,turn=0,major=3){
  ctx.strokeStyle=c;ctx.lineWidth=1.9;ctx.stroke();ctx.restore()
 }
 function skyWheel(x,y,r,angle,alpha=1){
- ctx.save();ctx.globalAlpha*=alpha;spiritSprite('workshop',5,x,y,r*2,1,angle);ctx.restore()
+ ctx.save();ctx.globalAlpha*=alpha;ctx.translate(x,y);ctx.rotate(angle);guildPicture(ctx,'bizprops',5,0,0,r*2,r*2);ctx.restore()
 }
 function skyStrip(x,y,w,h,str,size=23,c=cream,font='serif',selected=false){
  ctx.drawImage(selected?portRed:black,x-w/2,y-h/2,w,h);
@@ -114,7 +114,8 @@ function skyHoard(h){
  skyWheel(x,y+11,110,sky.time*.28,done?.42:.8);
  ctx.save();ctx.translate(x,y);ctx.rotate(-.07);
  ellipse(0,0,64,64,'#291f1df7');ellipse(0,0,60,60,done?skyJade:skyGold,4);
- textAt(done?'空':'匣',0,2,67,done?skyJade:skyGold);
+ if(done)textAt('空',0,2,67,skyJade);
+ else guildPicture(ctx,'bizprops',4,0,0,110,106);
  ctx.restore();
  if(!done){
   for(let j=0;j<11;j++){

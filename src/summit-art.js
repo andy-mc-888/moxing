@@ -194,7 +194,7 @@ function ridgeLandmarks(d){
   if(inRange(s.tip,1150,795)&&!(guild.chests&(1<<i))){
    let p=s.tip;
    halo(p.x,p.y-39,110+12*Math.sin(clock*5),'#ffd55edb');
-   spiritSprite('wildprops',5,p.x,p.y-45,121);
+   peakTreasure(0,p.x,p.y+2,121);
    for(let j=0;j<7;j++)ellipse(p.x+47*Math.sin(j*6.9),p.y-120*((clock*.54+j*.143)%1),3,5,'#fffbb7')
   }
  }

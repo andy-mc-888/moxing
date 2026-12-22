@@ -43,14 +43,14 @@ const images = [
   "boat", "realm", "bamboo", "pass", "lantern",
   "elite", "depot", "apron",
   "peaks",
-  "herbwalk", "herbcrawl", "crags",
+  "crags",
   "soil", "wildprops", "shancloud", "jadeWall", "redWall",
   "snowWall", "rocksFall", "verges", "paving",
-  "bizprops", "workshop", "tianCloud", "tianPalaces",
-  "starDeck", "shopWares", "teaSky",
+  "tianCloud", "tianPalaces",
+  "starDeck", "teaSky",
   "ironSky",
 
-  "mountcasket", "mountaltar", "mountrelic0", "mountrelic1",
+  "mountaltar",
 ]
 
 let page = read("src/index.html")

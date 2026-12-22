@@ -156,7 +156,7 @@ function drawTrial(){
   halo(p.x,p.y,r*1.5,c+'95');airRing(p,r,c);
   if(t.kind==='guard')jet(1,p.x,p.y,159,1,.05*Math.cos(clock),'','#ffb342');
   if(t.kind==='light')drawLamp(p.x,p.y);
-  if(voyage&&job===valleyJob&&t.kind==='gates')spiritSprite('herbwalk',Math.floor(clock*7)%3+2,p.x,p.y,105);
+  if(voyage&&job===valleyJob&&t.kind==='gates')guildPicture(ctx,'floraMove0',playFrame('floraMove0',clock),p.x,p.y,111,111);
   if(t.kind==='salvage'){
    if(!t.carrying){
     drawCrate(p.x,p.y+22);

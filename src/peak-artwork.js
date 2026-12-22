@@ -1,13 +1,9 @@
 // 白虎既是令丘山守峰者，也是白虎惊蛰的召唤兽。两处共用同一份原画和动作。
 const keeperSheet=i=>i===14?'tiger':'keeper'+i;
 const keeperStride=i=>i===14?'tigerRun':'stride'+i;
-function fitBeast(sheet,k,x,y,w,h,dir=1,base=1){
- const [,,iw,ih]=figures[sheet].rects[k];
- drawFigure(sheet,k,x,y,Math.min(w*ih/iw,h),dir,.5,base)
-}
 function keeperPortrait(i,x,y,w,h,attack=false,dir=1){
  const frame=attack?3:w<=110?4:0;
- fitBeast(keeperSheet(i),frame,x,y,w,h,dir)
+ fitFigure(keeperSheet(i),frame,x,y,w,h,dir)
 }
 const airborneBeast=i=>[4,7,9,11,12,15,17].includes(i);
 // 取整段动画触地时的蹄爪高度。每一帧沿用同一落点，保留腾跃和振翅的高度变化。
@@ -15,7 +11,7 @@ const keeperFeet=[.916,.9,.925,.855,.95,.92,.953,.88,.78,.94,.8,.98,.98,.95,.78,
 function keeperInBattle(i,m,x,y,w,h){
  const flying=airborneBeast(i);
  if((!m.alert&&m.peakBoss)||!m.hp||m.stun||m.bound>0||m.guard>0){
-  fitBeast(keeperSheet(i),0,x,y,w,h,m.dir);return
+  fitFigure(keeperSheet(i),0,x,y,w,h,m.dir);return
  }
  const name=keeperStride(i);
  let k;
@@ -25,15 +21,14 @@ function keeperInBattle(i,m,x,y,w,h){
   k=m.attack>0?Math.round(mix(hit,last,1-m.attack/.27)):Math.round(hit*(1-m.wind/m.totalWind))
  }else if(flying)k=playFrame(name,clock);
  else if(m.moving||m.evade)k=Math.floor(m.stride%1*figures[name].rects.length);
- else{fitBeast(keeperSheet(i),1,x,y,w,h,m.dir);return}
- fitBeast(name,k,x,y,w*1.1,h*1.1,m.dir,keeperFeet[i])
+ else{fitFigure(keeperSheet(i),1,x,y,w,h,m.dir);return}
+ fitFigure(name,k,x,y,w*1.1,h*1.1,m.dir,keeperFeet[i])
 }
 function peakMaterial(i,x,y,w){
- let side=418,im=i<9?imgs.mountrelic0:imgs.mountrelic1;
- ctx.drawImage(im,i%3*side,Math.floor(i%9/3)*side,side,side,x-w/2,y-w/2,w,w)
+ guildPicture(ctx,i<9?'mountrelic0':'mountrelic1',i%9,x,y,w,w)
 }
 function peakTreasure(n,x,y,w){
- ctx.drawImage(imgs.mountcasket,(n%3)*512,Math.floor(n/3)*512,512,512,x-w*.5,y-w,w,w)
+ fitFigure('mountcasket',n,x,y,w,w)
 }
 function starLight(x,y,r,c='#fff7cd'){
  ctx.save();ctx.translate(x,y);

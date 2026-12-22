@@ -62,7 +62,7 @@ function flowFrame(id,time,x,y,size,dir){
   else if(!next)k=Math.round(time*7/hits[0]);
   else k=(7+Math.round(12*flowBeat(time,hits[next-1],hits[next])))%12
  }
- fitBeast(name,k,x,y,1.53*size,1.25*size,dir,.5)
+ fitFigure(name,k,x,y,1.53*size,1.25*size,dir,.5)
 }
 function spiritPath(f,view){
  let {i,age:t,dir,origin:o}=f,track=flowTracks[i],k=0;

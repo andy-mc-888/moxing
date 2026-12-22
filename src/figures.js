@@ -21,6 +21,10 @@ function drawFigure(name,i,x,y,height,dir=1,footX=.5,footY=1,g=ctx){
  }
  g.restore()
 }
+function fitFigure(sheet,k,x,y,w,h,dir=1,base=1,g=ctx){
+ const [,,iw,ih]=figures[sheet].rects[k];
+ drawFigure(sheet,k,x,y,Math.min(w*ih/iw,h),dir,.5,base,g)
+}
 function playFrame(name,seconds,loop=true){
  const times=figures[name].ms;
  let t=seconds*1000;
@@ -98,7 +102,7 @@ function drawMartialHero(d,a){
  martialCel(move,k,x,y,dir)
 }
 
-// 任务的 actor 编号也用于商铺。南埠的四份委托各有一套职业动作。
+// 南埠四份委托沿用同一人物的另一套职业动作。
 const townsfolk=[null,'townLu','townJiang','townLin','townSu','townFang','townJing',
  'townTie','townXu','townBai','townGu','townYan','townYun'];
 // 各自做完一次小动作后停在起始姿势，间隔随人物错开。

@@ -1,26 +1,17 @@
-// 小图范围单独描出，避免相邻帧的羽尖、檐角进入画面。
-Object.assign(poses,{
- bizprops:[[6,35,559,437],[594,74,452,387],[1098,0,438,481],[9,558,538,365],[574,560,402,398],[984,535,552,438]],
- workshop:[[16,0,467,482],[529,0,479,481],[1037,0,499,485],[0,508,505,472],[514,493,488,531],[1025,509,511,486]],
- shopWares:[[0,0,480,446],[495,0,521,458],[1026,0,510,453],[0,457,496,567],[508,462,510,537],[1044,456,492,568]]
-});
 // 毕方、九尾狐与山中相同。机关四灵有独立的铰接翼与铜甲。
 const airGuardians=[11,'skyBaize','skyEagle','skySnake',3,'skyKite'];
 const forgeGuardians=['skyFrost','skySerpentine','skyFangs','skyScarlet','skyKing','skyCicada'];
 function skyFlight(id,seconds,width){
  const name=typeof id==='number'?keeperStride(id):id+'Flight';
  const k=playFrame(name,seconds);
- fitBeast(name,k,0,0,width,width,-1,.5)
+ fitFigure(name,k,0,0,width,width,-1,.5)
 }
 function guildPicture(g,sheet,n,x,y,w,h,flip=1){
  if(sheet==='celestial'||sheet==='tianBeasts'){
   const id=(sheet==='celestial'?airGuardians:forgeGuardians)[n];
   sheet=typeof id==='number'?keeperSheet(id):id;n=0
  }
- if(figures[sheet]){
-  const [,,iw,ih]=figures[sheet].rects[n];
-  drawFigure(sheet,n,x,y,Math.min(h,w*ih/iw),flip,.5,.5,g);return
- }
+ if(figures[sheet])return fitFigure(sheet,n,x,y,w,h,flip,.5,g);
  let r=poses[sheet][n],ratio=Math.min(w/r[2],h/r[3]);
  g.save();g.translate(x,y);g.scale(flip,1);
  g.drawImage(imgs[sheet],...r,-r[2]*ratio*.5,-r[3]*ratio*.5,r[2]*ratio,r[3]*ratio);
@@ -46,7 +37,7 @@ function flyingCreature(k,x,y,w,dir,age,angle=0,hit=0){
  if(hit>.07)ctx.filter='brightness(1.67)';
  if(k===5){
   ctx.save();ctx.translate(22,1);ctx.rotate(age*2.6);
-  spiritSprite('workshop',5,0,0,w*.77);ctx.restore()
+  guildPicture(ctx,'bizprops',5,0,0,w*.77,w*.77);ctx.restore()
  }
  skyFlight(airGuardians[k],age,w*1.09);
  ctx.restore()
@@ -86,8 +77,8 @@ function voyageSky(){
  for(let f of v.bloom)if(f.age>=0){
   ctx.save();ctx.globalAlpha=sat(f.age*4)*sat(f.life-f.age);
   halo(f.x,f.y,109,'#31ce8bc9');airRing(f,66,'#f9e282');
-  let p=plantPose(f.n*2,[2,3,4,3][Math.floor(f.age*8)%4]);
-  let r=p[1];ctx.drawImage(imgs[p[0]],...r,f.x-43,f.y-42,86,81);
+  const sheet='floraMove'+f.n*2;
+  guildPicture(ctx,sheet,playFrame(sheet,f.age),f.x,f.y,94,91);
   ctx.restore()
  }
 }

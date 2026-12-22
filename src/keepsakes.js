@@ -1,10 +1,10 @@
 // 每支队伍按本行所长备一份谢礼。顺序和旧委托编号一致。
 const goods=[
- ['回春丸','武场','R','恢复 65 点气血','#a12b1b'],
- ['醒神茶','武场','T','立即恢复踏风、震雷、回春','#297566'],
- ['修缮匣','空战','R','修复战机 85 点耐久','#934922'],
- ['护航符','空战','T','修复护送目标 70 点耐久','#205e87'],
- ['松烟墨','空战','G','补充 55 点墨意','#543777']
+ ['回春丸','武场','R','恢复 65 点气血'],
+ ['醒神茶','武场','T','立即恢复踏风、震雷、回春'],
+ ['修缮匣','空战','R','修复战机 85 点耐久'],
+ ['护航符','空战','T','修复护送目标 70 点耐久'],
+ ['松烟墨','空战','G','补充 55 点墨意']
 ];
 const gifts=[
  [[0,1],[2,1]],[[3,2]],[[4,2]],[[0,3]],[[1,3]],[[4,2],[1,1]],
@@ -49,7 +49,8 @@ function supplyHud(){
  for(let [k,i] of range.entries()){
   let x=duel?84:99,y=duel?771+k*70:651+k*51;
   ctx.drawImage(black,x-86,y-30,172,60);
-  textAt(goods[i][2]+' '+goods[i][0]+' ×'+stock[i],x,y,18,stock[i]&&supplyCD<=0?'#ffdf98':'#cab9a7','center','serif')
+  guildPicture(ctx,'toolsBag',i,x-56,y,31,31);
+  textAt(goods[i][2]+' '+goods[i][0]+' ×'+stock[i],x+14,y,18,stock[i]&&supplyCD<=0?'#ffdf98':'#cab9a7','center','serif')
  }
 }
 function supplyClick(p){
@@ -74,8 +75,8 @@ function satchel(page=0){
   let done=completed(i)>=3;
   return '<article><b>'+towns[i].name+' · '+who+'</b><p>'+(done?epilogue:'完成本城三回主线，解开'+who+'的往事。')+'</p></article>'
  }).join('')+ (jobs.slice(0,storyCount).every((j,i)=>jobDone(i))?'<footer>四境终章　·　来年春，第一斗新稻送到了桥边的茶棚。有人问该谢谁。沈砚把茶钱压在碗底，笑着说，谢下一位帮你扶住门的人吧。</footer>':'<footer>四城主线全部完成后，揭晓终章。</footer>'):
- goods.map(([name,where,key,note,color],i)=>'<div class="good"><i style="background:'+color+'">'+name[0]+'</i><b>'+name+' × '+stock[i]+'</b><span>'+where+'　<kbd>'+key+'</kbd></span><small>'+note+'</small></div>').join('')+'<footer>战斗时按快捷键或点击左下角道具。共用 2.5 秒冷却，满值时不消耗。</footer>';
+ goods.map(([name,where,key,note],i)=>'<div class="good">'+guildIcon('toolsBag',i,60,57)+'<b>'+name+' × '+stock[i]+'</b><span>'+where+'　<kbd>'+key+'</kbd></span><small>'+note+'</small></div>').join('')+'<footer>战斗时按快捷键或点击左下角道具。共用 2.5 秒冷却，满值时不消耗。</footer>';
  $('panel').innerHTML='<div class="places bagTabs">'+tabs+'</div><div class="inventory">'+body+'</div><button id="close" class="icon" aria-label="关闭">'+icon('M5 5 19 19 M5 19 19 5')+'</button>';
- $('shade').hidden=false
+ guildThumbnails();$('shade').hidden=false
 }
 $('bag').onclick=()=>{tap();satchel()}
