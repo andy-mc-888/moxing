@@ -14,7 +14,7 @@ function apothecary(message=''){
  const plants=rareNames.map((name,i)=>'<div class="plant"><canvas width="156" height="130"></canvas><b>'+name+' × '+guild.rare[i]+'</b>'+sideButton('herbsale '+i,'售一株 · '+rarePrice[i]+' 银',!guild.rare[i])+'</div>').join('');
  const list=recipes.map(([name,effect],i)=>{
   let n=guild.tonics[i],need=n+1;
-  return '<div class="sideRow"><div><b>'+name+'　'+n+' / 3</b><small>'+effect+'</small></div>'+sideButton('tonic '+i,n===3?'已圆满':rareNames[i*2]+'、'+rareNames[i*2+1]+' 各 '+need+' 株',n===3||guild.rare[i*2]<need||guild.rare[i*2+1]<need,'redBtn')+'</div>'
+  return '<div class="sideRow">'+guildIcon('tonic',i+3,54,52)+'<div><b>'+name+'　'+n+' / 3</b><small>'+effect+'</small></div>'+sideButton('tonic '+i,n===3?'已圆满':rareNames[i*2]+'、'+rareNames[i*2+1]+' 各 '+need+' 株',n===3||guild.rare[i*2]<need||guild.rare[i*2+1]<need,'redBtn')+'</div>'
  }).join('');
  sidePanel('<div class="plantShelf">'+plants+'</div>'+list+'<footer>'+(message||'在十八山靠近行走的参、爬行的藤即可采集。炼成后自动服用，效果永久叠加。')+'</footer>',3,'山珍丹房');
  document.querySelectorAll('.plant canvas').forEach((cv,i)=>{

@@ -87,7 +87,7 @@ function wholesale(message=''){
 function runeDesk(message=''){
  let s='<div class="runeList">'+runeNames.map((title,i)=>{
    let n=guild.runes[i],cost=35+25*n,need=n+1;
-   return '<div class="sideRow"><div><b>'+title+'　'+n+' / 5</b><small>'+runeEffects[i]+'　·　'+myths[i][1]+' × '+guild.ore[i]+'</small></div>'+sideButton('forge '+i,n===5?'已圆满':'淬炼　'+need+' 件 + '+cost+' 银',n===5||guild.ore[i]<need||ship.money<cost,'redBtn')+'</div>'
+   return '<div class="sideRow">'+guildIcon('rareOre',i,59,60)+'<div><b>'+title+'　'+n+' / 5</b><small>'+runeEffects[i]+'　·　'+myths[i][1]+' × '+guild.ore[i]+'</small></div>'+sideButton('forge '+i,n===5?'已圆满':'淬炼　'+need+' 件 + '+cost+' 银',n===5||guild.ore[i]<need||ship.money<cost,'redBtn')+'</div>'
   }).join('')+'</div>';
  sidePanel(s+'<footer>'+(message||'击败山海异兽、完成悬赏和探索天机坊可得异宝。点天机坊返回地图入口。')+'</footer>',5,'天机坊 · 淬炼')
 }

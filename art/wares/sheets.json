@@ -98,5 +98,25 @@
     "src": "blush.gif",
     "max": 145,
     "small": 83
+  },
+  "rareOre": {
+    "src": "ore.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 150,
+    "small": 64,
+    "silhouettes": true
+  },
+  "tonic": {
+    "src": "alchemy.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 142,
+    "small": 64,
+    "silhouettes": true
   }
 }

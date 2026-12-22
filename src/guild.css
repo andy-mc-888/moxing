@@ -13,6 +13,9 @@
 .guild button:disabled{pointer-events:none;opacity:.46}
 .guild .smallCount{font:21px brush;color:#855021}
 .guild .craftLine{display:flex;align-items:center;justify-content:space-around;padding:14px;border-bottom:1px solid #84552d4a}
+.guild .sideRow>canvas+div{flex:1;margin-left:19px}
+.guild .ingredients canvas{vertical-align:middle;margin-right:6px}
+.guild .craftLine>canvas{margin-right:15px}
 .guild .craftLine b{font:29px brush;color:#862912}
 .guild .craftLine span{flex:1;text-align:left;margin-left:25px;font-size:21px}
 .guild .craftLine button{width:275px;font-size:23px}
