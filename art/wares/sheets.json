@@ -30,14 +30,9 @@
     "silhouettes": true
   },
   "mountcasket": {
-    "src": "chest.png",
-    "grid": [
-      3,
-      2
-    ],
-    "max": 456,
-    "small": 109,
-    "silhouettes": true
+    "src": "opening.gif",
+    "max": 440,
+    "small": 137
   },
   "mountrelic0": {
     "src": "relic1.png",

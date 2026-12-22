@@ -1,6 +1,6 @@
 // 传承按击败、出拳、开匣三个事件落档。回看只读，跳过与自然播放经过同样的事件。
 let peakMovie=null;
-const peakFistAt=7.02,peakOpenAt=9.56,peakReadAt=11.18;
+const peakFistAt=7.02,peakLatchAt=9.31,peakOpenAt=9.56,peakReadAt=11.18;
 const riteMottos=[
  '风过不留痕，落足已在千山外。','山不拒雨，甲不拒锋。','心中有月，双泉自来。','九焰随心，莫使心随焰走。',
  '羽落荒山处，明春又一林。','听雷之前，先听自己的心跳。','一拳有四影，四影归一心。','逐浪须知，潮去还有潮来。',
@@ -69,7 +69,7 @@ function seekRite(f,time,skip=false){
   tone(866,.94,.043,197,'sine',.14);tone(base,1.37,.04,base*.99,'sine',.4)
  }
  if(crossed(8.92))tone(262,.35,.062,82,'triangle');
- if(crossed(9.31))tone(659,.24,.051,1175);
+ if(crossed(peakLatchAt))tone(659,.24,.051,1175);
  if(crossed(peakOpenAt)){
   for(let [j,freq] of [392,587.33,783.99,1174.66,1568].entries())tone(freq,1.8,.048,freq*1.004,'sine',.103*j);
   tone(130.8,2,.068,196)
@@ -378,7 +378,9 @@ function treasureRite(f){
   sunRays(x,y-size*.49,852,t,strength,'#ffce6d');
   peakWheel(x,y-size*.516,248+8*Math.cos(t*2),t,'#ffcb70')
  }
- peakTreasure(o>=0?2:v>.73?1:0,x,y,size);
+ // 听到锁扣声时进入第二帧。掀盖后停在末帧，珍材与奖励沿用原时点。
+ const lid=clamp(1+Math.floor((t-peakLatchAt)/.09),0,7);
+ peakTreasure(lid,x,y,size);
  if(o>=0){
   halo(x,y-size*.51,154,'#ffce3cc4');
   for(let j=0;j<63;j++){

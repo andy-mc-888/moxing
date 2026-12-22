@@ -28,7 +28,8 @@ function peakMaterial(i,x,y,w){
  guildPicture(ctx,i<9?'mountrelic0':'mountrelic1',i%9,x,y,w,w)
 }
 function peakTreasure(n,x,y,w){
- fitFigure('mountcasket',n,x,y,w,w)
+ // 原动画在第五帧给翻开的盖子腾出上方空间。两段都用匣底作落点。
+ drawFigure('mountcasket',n,x,y,w*440/392,1,.5,(n<4?372:409)/440)
 }
 function starLight(x,y,r,c='#fff7cd'){
  ctx.save();ctx.translate(x,y);
