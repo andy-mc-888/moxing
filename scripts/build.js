@@ -28,7 +28,7 @@ function resource(file) {
 
 // 游戏脚本共享全局作用域，按依赖顺序拼接，最后运行 init.js。
 const scripts = [
-  "game.js", "tasks.js", "roads.js",
+  "game.js", "figures.js", "tasks.js", "roads.js",
   "port.js", "ground.js", "martial.js", "guild.js", "air-contracts.js",
   "air-voyage.js", "outposts.js", "inn.js", "elixirs.js", "herbs.js",
   "summit-layout.js", "trails.js", "summit-chart.js", "summit-art.js", "waypoints.js",
@@ -39,7 +39,7 @@ const scripts = [
   "foundry-combat.js", "foundry-art.js", "foundry-rune-art.js", "foundry-chart.js", "init.js",
 ]
 const images = [
-  "port", "villagers", "runner", "planes", "river",
+  "port", "villagers", "planes", "river",
   "boat", "realm", "bamboo", "pass", "lantern",
   "extras", "elite", "depot", "apron", "kungfu",
   "firebird", "whitetiger", "tide", "bestiary", "peaks",
@@ -88,7 +88,12 @@ const copyright = read("assets/fonts/OFLz.txt").split("\n")[0]
 const license = read("assets/fonts/OFL.txt").replaceAll("--", "—")
 page = page.replace("<!--LICENSE-->", () => "<!--\n" + copyright + "\n" + license + "\n-->")
 
+const art = {}
+for (const file of fs.readdirSync("assets/actors").filter(file => file.endsWith(".json")).sort()) {
+  Object.assign(art, JSON.parse(read("assets/actors/" + file)))
+}
 const flows = { flowCourt: resource("assets/motion-art/court.webp") }
+for (const key of Object.keys(art)) flows[key] = resource("assets/actors/" + key + ".webp")
 const flowCells = []
 for (let k = 0; k < 21; k++) {
   const prefix = "assets/motion-art/flow" + k
@@ -96,7 +101,8 @@ for (let k = 0; k < 21; k++) {
   flowCells.push(JSON.parse(read(prefix + "-bounds.json")).bounds)
 }
 page = page.replace("/*MOTION*/", () =>
-  "Object.assign(assets," + JSON.stringify(flows) + ");\nconst flowFrames=" + JSON.stringify(flowCells) + ";")
+  "Object.assign(assets," + JSON.stringify(flows) + ");\nconst flowFrames=" + JSON.stringify(flowCells) +
+    ";\nconst figures=" + JSON.stringify(art) + ";")
 if (web) {
   page = page.replace(/<style>([\s\S]*?)<\/style>/, (_, css) =>
     '<link rel="stylesheet" href="' + emit("game.css", css) + '">')

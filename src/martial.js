@@ -151,8 +151,10 @@ function tickDuel(dt){
    let slope=d.trail.grade;
    speed*=1-.2*(slope.x*v.x+slope.y*v.y)
   }
+  const x0=runner.x,y0=runner.y;
   pushMartial(runner,v,dt*speed);
-  if(v.x&&!d.pose)runner.dir=Math.sign(v.x);runner.step+=dt*11
+  if(v.x&&!d.pose)runner.dir=Math.sign(v.x);
+  runnerStride(runner.x-x0,runner.y-y0,dt,128)
  }else runner.step=0;
  if(d.pressed>=0||keys.KeyJ)martialAction(d.pressed>=0?d.pressed:0);
  if(d.palm&&(d.palm.t-=dt)<=0)palmContact(d);

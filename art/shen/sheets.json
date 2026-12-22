@@ -1,0 +1,53 @@
+{
+  "shen": {
+    "src": "anchor.png",
+    "max": 512,
+    "small": 136
+  },
+  "shenIdle": {
+    "src": "idle.gif",
+    "max": 248,
+    "small": 132
+  },
+  "shenTurn": {
+    "src": "turn.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 320,
+    "small": 128
+  },
+  "shenFaces": {
+    "src": "faces.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 384
+  },
+  "shenRun": {
+    "src": "dash.gif",
+    "max": 235,
+    "small": 124
+  },
+  "shenFist": {
+    "src": "fist.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 500,
+    "small": 158
+  },
+  "shenAway": {
+    "src": "away.gif",
+    "max": 235,
+    "small": 130
+  },
+  "shenToward": {
+    "src": "toward.gif",
+    "max": 235,
+    "small": 130
+  }
+}

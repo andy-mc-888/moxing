@@ -4,7 +4,6 @@ folks.push(
  [142,402,186,407],[494,401,233,408],[890,400,248,410],
  [78,813,280,435],[511,813,210,435],[890,813,252,435]
 );
-const runFrames=[[4,6,555,461],[517,11,455,470],[1018,20,448,478],[0,511,579,430],[500,517,480,500],[1017,527,461,488]];
 const boatCrop=[0,0,510,340];
 const worldW=3200,worldH=1800;
 // 外出时切换到可步行的驿道；城内与驿道分别使用各自的地图坐标。
@@ -19,7 +18,7 @@ stops.push(...towns.map(()=>point(615,676)));
 const townFor=i=>i<12?Math.floor(i/3):i>=19?i-19:guildFlight(i)?city:i-12;
 const totalDone=()=>jobs.slice(0,storyCount).filter((j,i)=>jobDone(i)).length+' / '+storyCount;
 const stateKey='moxingTown1';
-const gate=point(800,779),runner={x:800,y:558,dir:1,step:0,dest:null};
+const gate=point(800,779),runner={x:800,y:558,dir:1,view:0,step:0,dest:null};
 let city=0,outside=false,selectedTown=0,errand=null,routeTo=null,markers=[],camera={x:0,y:0,z:1};
 try{city=clamp(parseInt(localStorage.getItem(stateKey),10)||0,0,towns.length-1)}catch{}
 const indices=t=>[3*t,3*t+1,3*t+2,12+t];
@@ -42,7 +41,7 @@ function townBackground(){
 }
 function positionAt(p){
  wayFlash=null;
- runner.x=p.x;runner.y=p.y;runner.step=0;runner.dest=null;runner.dir=1;
+ runner.x=p.x;runner.y=p.y;runner.step=0;runner.dest=null;runner.dir=1;runner.view=0;
  townBackground()
 }
 function goPort(reset=false){
@@ -199,7 +198,7 @@ function walk(dt){
  }
  if(dist(a,next)<.001){a.step=0;return}
  if(Math.abs(next.x-a.x)>.1)a.dir=Math.sign(next.x-a.x);
- a.step+=dt*(speed>420?14:11);
+ runnerStride(next.x-a.x,next.y-a.y,dt,outside?67:110);
  a.x=next.x;a.y=next.y;
  if(outside)checkWaymarks(roadMarks);
  if(errand)collect()
@@ -209,20 +208,12 @@ function book(){
  selectedTown=city;panel('map')
 }
 function groundPerson(o,id,facing,height){
- let moving=o===runner&&o.step>0,frame=Math.floor(o.step||0)%6;
- let r=moving?runFrames[frame]:folks[id];
- let h=moving?height*[.87,.89,.93,.85,.95,.92][frame]:height;
- let w=h*r[2]/r[3];
- let y=moving?o.y-4*Math.sin(frame*Math.PI/3)**2:o.y+Math.sin(clock*2.4+id)*1.4;
  ellipse(o.x,o.y-3,height*.34,height*.083,'#3826113c');
  ellipse(o.x,o.y-3,height*.21,height*.046,'#21170f38');
- ctx.save();ctx.translate(o.x,y);ctx.scale(facing,1);
- if(moving){
-  ctx.translate(-w*.57,-h);
-  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(frame%3===0?w*.86:w,0);ctx.lineTo(frame%3===0?w*.86:w,h*.56);ctx.lineTo(w,h*.74);ctx.lineTo(w,h);
-  ctx.lineTo(frame%3===1?w*.19:0,h);if(frame%3===1)ctx.lineTo(w*.19,h*.63);ctx.lineTo(0,h*.56);ctx.closePath();ctx.clip();
-  ctx.drawImage(imgs.runner,...r,0,0,w,h)
- }else ctx.drawImage(actorSheet(id),...r,-w*.54,-h,w,h);
+ if(o===runner){drawShen(o,facing,height);return}
+ const r=folks[id],w=height*r[2]/r[3];
+ ctx.save();ctx.translate(o.x,o.y);ctx.scale(facing,1);
+ ctx.drawImage(actorSheet(id),...r,-w*.54,-height,w,height);
  ctx.restore()
 }
 function actorSheet(id){return id>=4?imgs.extras:imgs.villagers}
