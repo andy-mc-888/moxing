@@ -176,17 +176,17 @@ function natural(on) {
 function paint(n) {
   if(!ready)return
   frame=(n+page.ms.length)%page.ms.length
-  const r=(small?page.small:page.rects)[frame]
-  if(canvas.width!==r[2]||canvas.height!==r[3]){
-    canvas.width=r[2]
-    canvas.height=r[3]
+  const [x,y,w,h,dx=0,dy=0,width=w,height=h]=(small?page.small:page.rects)[frame]
+  if(canvas.width!==width||canvas.height!==height){
+    canvas.width=width
+    canvas.height=height
   }
-  ctx.clearRect(0,0,r[2],r[3])
-  ctx.drawImage(atlas,...r,0,0,r[2],r[3])
+  ctx.clearRect(0,0,width,height)
+  ctx.drawImage(atlas,x,y,w,h,dx,dy,w,h)
   el('scrub').value=frame
   el('number').textContent=(frame+1)+' / '+page.ms.length
   const seconds=page.ms.reduce((a,b)=>a+b,0)/1000
-  el('meta').textContent=r[2]+' × '+r[3]+'　·　'+seconds.toFixed(2)+' 秒'
+  el('meta').textContent=width+' × '+height+'　·　'+seconds.toFixed(2)+' 秒'
 }
 function advance(time) {
   const ms=page.ms

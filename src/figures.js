@@ -1,28 +1,30 @@
-// 角色原画独立于场景。小图在构建时从原稿直接缩制，保留透明边缘。
-function figureCell(name,i,height){
- const page=figures[name];
- return (page.small&&height<=page.small[i][3]*1.08?page.small:page.rects)[i]
+// 前四项是图集中的矩形。裁过透明边的动作另存原帧内的偏移和画布尺寸，落点始终按原帧算。
+function paintFrame(g,image,rect,x,y,w,h){
+ const [sx,sy,sw,sh,dx=0,dy=0,fw=sw,fh=sh]=rect;
+ g.drawImage(image,sx,sy,sw,sh,x+dx*w/fw,y+dy*h/fh,sw*w/fw,sh*h/fh)
 }
 function drawFigure(name,i,x,y,height,dir=1,footX=.5,footY=1,g=ctx){
  // 根据镜头缩放后的像素高度选图。城镇镜头为 1.1 倍，常用姿势可以逐像素贴图。
  const {a,b,c,d,e,f}=g.getTransform(),px=height*Math.hypot(c,d);
- const r=figureCell(name,i,px);
+ const page=figures[name],small=page.small?.[i];
+ const r=small&&px<=(small[7]??small[3])*1.08?small:page.rects[i];
+ const fw=r[6]??r[2],fh=r[7]??r[3];
  g.save();
- if(!b&&!c&&d>0&&Math.abs(px-r[3])<.5){
+ if(!b&&!c&&d>0&&Math.abs(px-fh)<.5){
   const flip=dir*Math.sign(a);
-  g.setTransform(flip,0,0,1,Math.round(a*x+e-flip*r[2]*footX),Math.round(d*y+f-r[3]*footY));
-  g.drawImage(imgs[name],...r,0,0,r[2],r[3])
+  g.setTransform(flip,0,0,1,Math.round(a*x+e-flip*fw*footX),Math.round(d*y+f-fh*footY));
+  paintFrame(g,imgs[name],r,0,0,fw,fh)
  }else{
-  const width=height*r[2]/r[3];
+  const width=height*fw/fh;
   g.translate(x,y);g.scale(dir,1);
   g.imageSmoothingEnabled=true;
   g.imageSmoothingQuality='medium';
-  g.drawImage(imgs[name],...r,-width*footX,-height*footY,width,height)
+  paintFrame(g,imgs[name],r,-width*footX,-height*footY,width,height)
  }
  g.restore()
 }
 function fitFigure(sheet,k,x,y,w,h,dir=1,base=1,g=ctx){
- const [,,iw,ih]=figures[sheet].rects[k];
+ const r=figures[sheet].rects[k],iw=r[6]??r[2],ih=r[7]??r[3];
  drawFigure(sheet,k,x,y,Math.min(w*ih/iw,h),dir,.5,base,g)
 }
 function playFrame(name,seconds,loop=true){

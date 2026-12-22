@@ -23,6 +23,18 @@ function cuts(length, n, ink) {
   }
   return [...marks, length]
 }
+// 动作帧缩到游戏尺寸后再去掉全透明外边，包含所有非零透明度的像素。
+function bounds(rgba,stride,x0,y0,x1,y1,threshold) {
+  let l=x1,r=x0,t=y1,b=y0
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+    if(rgba[4*(y*stride+x)+3]<threshold)continue
+    l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=y
+  }
+  if (l>r) return null
+  l=Math.max(x0,l-2); r=Math.min(x1,r+3)
+  t=Math.max(y0,t-2); b=Math.min(y1,b+3)
+  return [l,t,r-l,b-t]
+}
 function slices(rgba, width, height, spec) {
   if (spec.rects) return spec.rects
   const [columns,rows]=spec.grid||[1,spec.rowCounts?.length||1]
@@ -39,15 +51,9 @@ function slices(rgba, width, height, spec) {
     }
     const xs=cuts(width,cols,colInk)
     for(let i=0;i<cols;i++){
-      let l=xs[i+1],r=xs[i],t=ys[j+1],b=ys[j]
-      for(let y=ys[j];y<ys[j+1];y++)for(let x=xs[i];x<xs[i+1];x++){
-        if(rgba[4*(y*width+x)+3]<48)continue
-        l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)
-      }
-      if (l>r) throw new Error('空画格 '+spec.src+' '+i+','+j)
-      l=Math.max(xs[i],l-2); r=Math.min(xs[i+1],r+3)
-      t=Math.max(ys[j],t-2); b=Math.min(ys[j+1],b+3)
-      cells.push([l,t,r-l,b-t])
+      const rect=bounds(rgba,width,xs[i],ys[j],xs[i+1],ys[j+1],48)
+      if (!rect) throw new Error('空画格 '+spec.src+' '+i+','+j)
+      cells.push(rect)
     }
   }
   return cells
@@ -111,35 +117,54 @@ async function originals(dir,spec) {
   })
   return {frames}
 }
-async function pack(dir,name,spec) {
-  const parts=spec.parts||[spec], frames=[], times=[]
-  for (const part of parts) {
-    const source=await originals(dir,part)
-    frames.push(...source.frames)
-    if (source.ms)times.push(...source.ms)
+// 大小图共用图集。按高度排放，小图填入大图旁边的空位，播放顺序仍以清单为准。
+function arrange(tiles) {
+  const side=Math.sqrt(tiles.reduce((sum,t)=>sum+t.w*t.h,0))
+  const widest=Math.max(...tiles.map(t=>t.w))
+  const limit=Math.ceil(side/widest)*widest
+  const rows=[],buffers=[]
+  let width=0,height=0
+  for(const {w,h,rect,input,raw} of tiles.sort((a,b)=>b.h-a.h||b.w-a.w)){
+    let row=rows.find(r=>r.used+w<=limit)
+    if(!row){
+      row={used:0,y:height}
+      rows.push(row)
+      height+=h
+    }
+    rect[0]=row.used+pad
+    rect[1]=row.y+pad
+    buffers.push({input,raw,left:rect[0],top:rect[1]})
+    row.used+=w
+    width=Math.max(width,row.used)
   }
-  const cols=spec.cols||Math.ceil(Math.sqrt(frames.length))
-  const result={}, buffers=[]
-  let w=0,h=0
+  return {width,height,buffers}
+}
+async function pack(dir,name,spec) {
+  const {frames,ms}=await originals(dir,spec)
+  const result={},tiles=[]
   for(const [level,max] of [['rects',spec.max],['small',spec.small]]){
     if(!max)continue
     const list=result[level]=[]
-    for(let i=0;i<frames.length;i+=cols) {
-      let x=pad,rowHeight=0
-      for(const frame of frames.slice(i,i+cols)){
-        // 设定表里的头像、战斗姿势和传承大图按各自的最大显示尺寸出图。
-        const bound=Array.isArray(max)?max[list.length]:max
-        const {data,info}=await frame.clone().resize(bound,bound,{fit:'inside',withoutEnlargement:true,kernel:'lanczos3'}).png().toBuffer({resolveWithObject:true})
-        list.push([x,h+pad,info.width,info.height])
-        buffers.push({input:data,left:x,top:h+pad})
-        rowHeight=Math.max(rowHeight,info.height)
-        x+=info.width+pad*2
+    for(const frame of frames){
+      const bound=Array.isArray(max)?max[list.length]:max
+      const {data,info}=await frame.clone().resize(bound,bound,{fit:'inside',withoutEnlargement:true,kernel:'lanczos3'})
+        .ensureAlpha().raw().toBuffer({resolveWithObject:true})
+      const {width,height}=info
+      const cut=ms&&bounds(data,width,0,0,width,height,1)
+      const [left,top,w,h]=cut||[0,0,width,height]
+      const rect=[0,0,w,h]
+      let input=data
+      if(w!==width||h!==height){
+        rect.push(left,top,width,height)
+        input=await sharp(data,{raw:info}).extract({left,top,width:w,height:h}).raw().toBuffer()
       }
-      w=Math.max(w,x);h+=rowHeight+pad*2
+      list.push(rect)
+      tiles.push({input,raw:{width:w,height:h,channels:4},rect,w:w+2*pad,h:h+2*pad})
     }
   }
-  if(times.length)result.ms=times
-  await sharp({create:{width:w,height:h,channels:4,background:'#00000000'}})
+  if(ms)result.ms=ms
+  const {width,height,buffers}=arrange(tiles)
+  await sharp({create:{width,height,channels:4,background:'#00000000'}})
     .composite(buffers).webp({quality:94,alphaQuality:100,smartSubsample:true,effort:5}).toFile(out+'/'+name+'.webp')
   return result
 }

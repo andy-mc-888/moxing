@@ -94,7 +94,7 @@ function flameJet(a,b,t){
  const k=Math.floor(((t-.76)*3%1)*12);
  ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));
  const span=len*1.14,h=Math.min(span*.77,347);
- ctx.drawImage(imgs.birdFlame,...figures.birdFlame.rects[k],-span*6/352,-h*191/352,span,h);
+ paintFrame(ctx,imgs.birdFlame,figures.birdFlame.rects[k],-span*6/352,-h*191/352,span,h);
  ctx.restore();
  halo(a.x,a.y,29,'#ffdb66c2');
  halo(b.x,b.y,(105+50*pulse)*spread,'#ff972c82')
