@@ -1,4 +1,3 @@
-const variants=[rects[0],[110,6,1038,393],[105,409,1068,393],[14,810,1226,441],[22,4,1209,407],[32,415,1197,377],[0,795,1254,459]];
 const models=['飞墨','赤霄','青鸾','金凰','玉麟','紫蛟','天枢'];
 const mods=['推进','闪避','锁定','机甲','飞墨','灵术','回气','僚机','护航'];
 const benefits=['航速 +5%','冲刺冷却 −0.12秒','瞄准距离 +22','战机耐久 +16','飞墨威力 +6%','技能效果 +8%','招式冷却 −0.1秒','僚机威力 +12%','护送耐久 +18'];
@@ -26,9 +25,10 @@ function flightStats(level=rank(),t=ship.tune){
 }
 let craft=flightStats();
 function modelArt(g,stage,x,y,width,direction=1){
- let r=variants[stage],h=width*r[3]/r[2];
- g.save();g.translate(x,y);g.scale(direction,1);
- g.drawImage(stage>3?imgs.elite:stage?imgs.planes:imgs.cast,...r,-width/2,-h/2,width,h);g.restore()
+ const sheet=stage>3?'fleetElite':stage?'fleetRanks':'fleet';
+ const k=stage?(stage-1)%3:0;
+ const [,,w,h]=figures[sheet].rects[k];
+ drawFigure(sheet,k,x,y,width*h/w,direction,.5,.5,g)
 }
 function updateWallet(){
  $('garage').innerHTML='机库　Lv.'+rank()+'　<span>◈ '+ship.money+'</span>';

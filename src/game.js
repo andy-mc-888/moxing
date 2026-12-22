@@ -562,16 +562,15 @@ function path(pts,c,w=2,close=false,fill=false,g=ctx){
 function halo(x,y,r,c){
  let s=ctx.createRadialGradient(x,y,1,x,y,r);s.addColorStop(0,c);s.addColorStop(1,c.slice(0,7)+'00');ellipse(x,y,r,r,s)
 }
-const rects=[[14,149,487,252],[511,123,524,255],[1074,185,446,195],[19,628,435,265],[519,592,454,353],[1006,607,513,285]];
 function sprite(i,x,y,w,dir=1,hit=false){
- let r=rects[i],h=w*r[3]/r[2];
- if(i===0&&tier()){
-  ctx.save();if(hit)ctx.filter='brightness(1.9)';
-  modelArt(ctx,tier(),x,y,w,dir);ctx.restore();return
+ ctx.save();
+ if(hit)ctx.filter=i?'brightness(1.9) sepia(.45)':'brightness(1.9)';
+ if(i===0)modelArt(ctx,tier(),x,y,w,dir);
+ else{
+  const [,,iw,ih]=figures.fleet.rects[i];
+  drawFigure('fleet',i,x,y,w*ih/iw,dir,.5,.5)
  }
- ctx.save();ctx.translate(x,y);ctx.scale(dir,1);
- if(hit)ctx.filter='brightness(1.9) sepia(.45)';
- ctx.drawImage(imgs.cast,...r,-w/2,-h/2,w,h);ctx.restore()
+ ctx.restore()
 }
 function jet(i,x,y,w,facing,pitch,hit,c,boost=1){
  ctx.save();ctx.translate(x,y);ctx.rotate(pitch*facing);ctx.scale(facing,1);

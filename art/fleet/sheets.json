@@ -1,0 +1,42 @@
+{
+  "fleet": {
+    "src": "skycast.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 542,
+    "small": 195,
+    "silhouettes": true
+  },
+  "fleetRanks": {
+    "src": "planes.png",
+    "grid": [
+      1,
+      3
+    ],
+    "max": 790,
+    "small": 192,
+    "silhouettes": true
+  },
+  "fleetElite": {
+    "src": "elite.png",
+    "grid": [
+      1,
+      3
+    ],
+    "max": 790,
+    "small": 192,
+    "silhouettes": true
+  },
+  "fleetBoat": {
+    "src": "boat.png",
+    "grid": [
+      1,
+      1
+    ],
+    "max": 368,
+    "small": 164,
+    "silhouettes": true
+  }
+}

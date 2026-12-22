@@ -151,7 +151,8 @@ function resultCard(id){
 }
 function drawBoats(){
  for(let a of [secondPlane(),cart]){
-  let w=a===cart?213:148,h=w*boatCrop[3]/boatCrop[2],water=a.y+h*.37;
+  const [,,iw,ih]=figures.fleetBoat.rects[0];
+  const w=a===cart?213:148,h=w*ih/iw,water=a.y+h*.37;
   ctx.save();ctx.translate(a.x,water);
   for(let i=0;i<15;i++){
    let t=(i/15+clock*.58)%1;
@@ -159,6 +160,6 @@ function drawBoats(){
   }
   ctx.rotate(Math.sin(clock*2.65+a.x*.01)*.022);
   if(cart.ifr>.16)ctx.filter='brightness(1.55)';
-  ctx.drawImage(imgs.boat,...boatCrop,-w/2,-h+3,w,h);ctx.restore()
+  drawFigure('fleetBoat',0,0,3,h);ctx.restore()
  }
 }

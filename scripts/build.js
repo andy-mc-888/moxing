@@ -39,9 +39,9 @@ const scripts = [
   "foundry-combat.js", "foundry-art.js", "foundry-rune-art.js", "foundry-chart.js", "init.js",
 ]
 const images = [
-  "port", "planes", "river",
-  "boat", "realm", "bamboo", "pass", "lantern",
-  "elite", "depot", "apron",
+  "port", "river",
+  "realm", "bamboo", "pass", "lantern",
+  "depot", "apron",
   "peaks",
   "crags",
   "soil", "wildprops", "shancloud", "jadeWall", "redWall",
@@ -74,7 +74,7 @@ try {
 }
 
 let coverURL
-for (const key of ["cover", "field", "cast", "night", "town", "burst"]) {
+for (const key of ["cover", "field", "night", "town", "burst"]) {
   const file = key === "burst" ? key : "sky" + key
   const url = resource("assets/" + file + ".webp")
   if (key === "cover") coverURL = url

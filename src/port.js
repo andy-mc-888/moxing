@@ -1,4 +1,3 @@
-const boatCrop=[0,0,510,340];
 const worldW=3200,worldH=1800;
 // 外出时切换到可步行的驿道；城内与驿道分别使用各自的地图坐标。
 const towns=[
