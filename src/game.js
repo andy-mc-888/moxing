@@ -890,13 +890,13 @@ function render(dt){
  if(sky)paintSkyForge();else backdrop();
  if(voyage)voyageSky();for(let m of mobs)telegraph(m);
  wallArt(wall);
- if(mode==="fight")drawTrial();
+ if(mode==="fight"){drawTrial();showApparitions()}
  let people=sky?[...mobs,hero]:[cart,...mobs,hero];
  for(let m of people)if(m===hero)drawHero();else if(m===cart)caravan();else enemyArt(m);
  if(mode==="fight")drawRaid();
  for(let b of bolts)drawBolt(b);
  if(ult){splash();ctx.save();ctx.globalAlpha=.66;for(let m of mobs)enemyArt(m);ctx.restore()}
- effects(dt);if(mode==="fight")showApparitions();ctx.restore();
+ effects(dt);ctx.restore();
  if(hurt>0){ctx.strokeStyle='rgba(170,27,10,'+hurt+')';ctx.lineWidth=32;ctx.strokeRect(0,0,W,H)}
  if(mode==='talk'){
   ctx.drawImage(black,488,21,624,137);

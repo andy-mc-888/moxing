@@ -52,6 +52,42 @@ function slices(rgba, width, height, spec) {
   }
   return cells
 }
+// 翅膀、龙须和尾巴可以伸入相邻格的留白。按连续的透明轮廓分离，保留整根羽翎。
+function silhouettes(data,info,spec) {
+  const {width:w,height:h}=info,[cols,rows]=spec.grid
+  const labels=new Int32Array(w*h),queue=new Int32Array(w*h)
+  const bounds=Array.from({length:cols*rows},()=>[w,h,0,0])
+  for(let start=0;start<w*h;start++){
+    if(labels[start]||data[start*4+3]<8)continue
+    queue[0]=start;labels[start]=-1
+    let n=1, x0=w, y0=h, x1=0, y1=0
+    for(let k=0;k<n;k++){
+      const p=queue[k],x=p%w,y=Math.floor(p/w)
+      x0=Math.min(x,x0);y0=Math.min(y,y0);x1=Math.max(x,x1);y1=Math.max(y,y1)
+      for(let j=Math.max(y-1,0);j<=Math.min(h-1,y+1);j++)
+      for(let i=Math.max(x-1,0);i<=Math.min(w-1,x+1);i++){
+        const q=j*w+i
+        if(!labels[q]&&data[q*4+3]>=8){labels[q]=-1;queue[n++]=q}
+      }
+    }
+    if(n<10)continue
+    const id=Math.floor((x0+x1)*cols/(2*w))+cols*Math.floor((y0+y1)*rows/(2*h))
+    const b=bounds[id]
+    b[0]=Math.min(b[0],x0);b[1]=Math.min(b[1],y0)
+    b[2]=Math.max(b[2],x1);b[3]=Math.max(b[3],y1)
+    for(let k=0;k<n;k++)labels[queue[k]]=id+1
+  }
+  return (spec.take||bounds.map((_,i)=>i)).map(id=>{
+    const [x,y,r,b]=bounds[id],width=r-x+1,height=b-y+1
+    if(width<=0||height<=0)throw Error(spec.src+' 中有连在一起的角色，请核对第 '+(id+1)+' 格')
+    const frame=Buffer.alloc(width*height*4)
+    for(let j=0;j<height;j++)for(let i=0;i<width;i++){
+      const p=(y+j)*w+x+i
+      if(labels[p]===id+1)frame.writeUInt32LE(data.readUInt32LE(p*4),4*(j*width+i))
+    }
+    return sharp(frame,{raw:{width,height,channels:4}})
+  })
+}
 async function originals(dir,spec) {
   const file=path.join(dir,spec.src)
   const meta=await sharp(file).metadata()
@@ -61,6 +97,7 @@ async function originals(dir,spec) {
     return {frames,ms:meta.delay}
   }
   const {data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  if(spec.silhouettes)return {frames:silhouettes(data,info,spec)}
   const cells=slices(data,info.width,info.height,spec)
   const frames=(spec.take||cells.map((_,i)=>i)).map(i=>{
     const [left,top,width,height]=cells[i]

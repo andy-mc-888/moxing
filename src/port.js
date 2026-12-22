@@ -323,7 +323,7 @@ function paintPort(){
  ctx.save();ctx.scale(z,z);ctx.translate(-camera.x,-camera.y);
  if(outside)drawWorld();else drawTown();
  ctx.restore();
- if(duel){showApparitions();duelHud();return}
+ if(duel){duelHud();return}
  if(overlay==='stall')return;
  if(outside){
   drawMarkers();

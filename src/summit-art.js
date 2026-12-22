@@ -237,7 +237,7 @@ function backdropRidge(d){
 function paintRange(d){
  let z=.82;
  camera={z,x:runner.x-800/z,y:runner.y-488/z};
- backdropRidge(d);showApparitions();duelHud();miniRidge(d);
+ backdropRidge(d);duelHud();miniRidge(d);
  ctx.drawImage(black,434,678,732,71);textAt(trailHint(d),800,714,23,'#fcebc4','center','serif');
  paintWayArrival()
 }

@@ -203,6 +203,7 @@ function duelScene(){
  if(!d.trail){ctx.fillStyle='#2f160d26';ctx.fillRect(0,0,W,H)}
  showHelpers(d);
  if(d.peakCast)flowBackdrop(d.peakCast,camera);
+ if(visions.length){ctx.save();ctx.resetTransform();showApparitions();ctx.restore()}
  paintKeeperWarnings(d);
  for(let m of d.foes)if(m.wind>0&&m.hp){
   let a=m.aim,r=m.radius;

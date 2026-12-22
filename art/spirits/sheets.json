@@ -1,0 +1,57 @@
+{
+  "tiger": {
+    "src": "tiger.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 540,
+    "small": 155,
+    "silhouettes": true
+  },
+  "vermillion": {
+    "src": "flame.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 500,
+    "small": 150,
+    "silhouettes": true
+  },
+  "azure": {
+    "src": "wave.png",
+    "grid": [
+      3,
+      2
+    ],
+    "max": 500,
+    "small": 150,
+    "silhouettes": true
+  },
+  "tigerRun": {
+    "src": "tiger-move.gif",
+    "max": 352,
+    "small": 193
+  },
+  "vermilionFlight": {
+    "src": "flame-move.gif",
+    "max": 312
+  },
+  "azureRise": {
+    "src": "wave-move.gif",
+    "max": 312
+  },
+  "riverBreak": {
+    "src": "surf.gif",
+    "max": 312
+  },
+  "birdFlame": {
+    "src": "fire.gif",
+    "max": 352
+  },
+  "tigerWind": {
+    "src": "wind.gif",
+    "max": 352
+  }
+}
