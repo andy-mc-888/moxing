@@ -25,12 +25,13 @@ for (const group of fs.readdirSync('art')) {
 
 async function packPage(page, cover) {
   const key = page.path, original = sharp('art/'+key)
-  const {width,height,pageHeight,pages} = await original.metadata()
+  const {width,height,pageHeight,pages,delay} = await original.metadata()
   const layout = layouts[key]
   Object.assign(page, sources[key], {width, height:pageHeight||height})
   if (pages>1) {
     const {name, rects, ms, small} = layout
-    Object.assign(page, {rects, ms, small, image:webp(fs.readFileSync('assets/actors/'+name+'.webp'))})
+    Object.assign(page, {rects, ms, small, originalMs:delay,
+      image:webp(fs.readFileSync('assets/actors/'+name+'.webp'))})
     return
   }
   if (layout?.matte) {

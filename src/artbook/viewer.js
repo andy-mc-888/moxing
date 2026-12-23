@@ -135,7 +135,7 @@ function display(p) {
     if(page===p&&canvas.hidden)showMotion('game')
   }
   el('sheet').src=el('original').href
-  showMotion(matchMedia('(prefers-reduced-motion: reduce)').matches?'game':'native')
+  showMotion('game')
 }
 // 左边只取这次生成实际使用的参考图。记录窗口列出全部参考文件。
 function pair() {
@@ -162,7 +162,7 @@ function showMotion(mode) {
   el('sheet').hidden=!native
   natural(!native)
   if(native) {
-    el('meta').textContent=page.width+' × '+page.height+'　·　'+page.ms.length+' 帧'
+    el('meta').textContent=page.width+' × '+page.height+'　·　原片 '+page.originalMs.length+' 帧'
   } else if (ready) {
     paint(frame)
     if(wasPlaying&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
@@ -186,11 +186,19 @@ function paint(n) {
   el('scrub').value=frame
   el('number').textContent=(frame+1)+' / '+page.ms.length
   const seconds=page.ms.reduce((a,b)=>a+b,0)/1000
-  el('meta').textContent=width+' × '+height+'　·　'+seconds.toFixed(2)+' 秒'
+  el('meta').textContent=width+' × '+height+'　·　'+seconds.toFixed(2)+' 秒　·　'+(page.once?'单次':'循环')
 }
 function advance(time) {
   const ms=page.ms
-  let left=Math.max(0,time-start)*speed%ms.reduce((a,b)=>a+b,0),n=0
+  const duration=ms.reduce((a,b)=>a+b,0)
+  let left=Math.max(0,time-start)*speed,n=0
+  if(page.once&&left>=duration){
+    paint(ms.length-1)
+    pause()
+    el('play').textContent='重播'
+    return
+  }
+  left%=duration
   while(n<ms.length-1&&left>=ms[n])left-=ms[n++]
   if(n!==frame)paint(n)
   handle=requestAnimationFrame(advance)
@@ -198,6 +206,7 @@ function advance(time) {
 function play(){
   if(!ready)return
   cancelAnimationFrame(handle)
+  if(page.once&&frame===page.ms.length-1)paint(0)
   playing=true
   el('play').textContent='暂停'
   start=performance.now()-page.ms.slice(0,frame).reduce((a,b)=>a+b,0)/speed
@@ -216,7 +225,7 @@ function record(){
   if (playing)pause()
   el('recordTitle').textContent=current.name+' · '+page.label
   el('location').textContent='art/'+page.path+'　·　'+page.width+' × '+page.height+
-    (page.ms?'　·　'+page.ms.length+' 帧，每帧 '+[...new Set(page.ms)].join(' / ')+' 毫秒':'')
+    (page.ms?'　·　原片 '+page.originalMs.length+' 帧，每帧 '+[...new Set(page.originalMs)].join(' / ')+' 毫秒':'')
   el('promptLabel').hidden=!page.prompt
   el('prompt').textContent=page.prompt||''
   el('references').replaceChildren()

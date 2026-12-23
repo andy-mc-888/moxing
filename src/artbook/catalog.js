@@ -1,16 +1,16 @@
 // 各卷只列定稿、设定和游戏采用的动作。源文件和生成记录随 art 目录保存。
 const catalog = []
 function entry(section, name, caption, group, pages) {
-  catalog.push({ section, name, caption, pages: pages.map(([label, file]) =>
-    ({label, path: file.includes('/') ? file : group + '/' + file})) })
+  catalog.push({ section, name, caption, pages: pages.map(([label, file, once=false]) =>
+    ({label, once, path: file.includes('/') ? file : group + '/' + file})) })
 }
 
 entry('人物', '沈砚', '飞墨一号 · 少年侠客', 'shen', [
   ['角色定稿','anchor.png'], ['六面转身','turn.png'], ['喜怒神态','faces.png'],
   ['凝神','zen.png'], ['开眼','gaze.png'], ['起身贯拳','fist.png'],
   ['待机','idle.gif'], ['侧跑','dash.gif'], ['迎面跑','toward.gif'], ['向远处跑','away.gif'],
-  ['出拳','punch.gif'], ['推掌','palm.gif'], ['飞踢','kick.gif'], ['卸势','ward.gif'], ['踏风','leap.gif'],
-  ['传承 · 贯拳','rise.gif']
+  ['出拳','punch.gif',true], ['推掌','palm.gif',true], ['飞踢','kick.gif',true], ['卸势','ward.gif',true], ['踏风','leap.gif',true],
+  ['传承 · 贯拳','rise.gif',true]
 ])
 for (const [id, name, where, other] of [
   ['lu','陆掌柜','云津港 · 商队','义仓'], ['jiang','江船长','云津港 · 船队'], ['lin','林捕头','云津港 · 巡捕队'],
@@ -29,12 +29,14 @@ for (const [group, id, name, move] of [
   ['guardians','ferry','渡头客','云津港 · 连环掌'], ['guardians','spring','听泉客','青竹镇 · 移影掌'],
   ['guardians','bridge','断桥客','雁回关 · 撼山劲'], ['guardians','stage','藏灯客','灯河城 · 移影掌'],
   ['school','qingyi','疾行客','连环掌'], ['school','tiewan','铁臂客','撼山劲'], ['school','ziying','紫衣客','移影掌']
-]) entry('武场',name,move,group,[['架势与神态',id + '.png'],['进步',id + '-walk.gif'],['出招',id + '-hit.gif']])
+]) entry('武场',name,move,group,[['架势与神态',id + '.png'],['进步',id + '-walk.gif'],['出招',id + '-hit.gif',true]])
 
 for (const [id, name, product] of [
   ['tea','临水茶客','云茶'], ['weaver','织金娘子','绢帛'], ['medicine','行脚郎中','药材'],
   ['caravan','沙海驼商','青羽扇'], ['mystic','云游道人','绢帛'], ['broker','驿路掌柜','云茶']
-]) entry('商行',name,'江南商行 · '+product,'market',[['转面与神态',id+'.png'],['进店',id+'-walk.gif']])
+]) entry('商行',name,'江南商行 · '+product,'market',[
+  ['转面与神态',id+'.png'],['进店',id+'-walk.gif'],['停步招呼',id+'-greet.gif',true]
+])
 
 for (const [id, name, title, effect] of [
   ['tiger','白虎','令丘山 · 白虎断雪',['风雷','wind.gif']],
@@ -69,7 +71,7 @@ entry('百物','四城委托','物资 · 引路 · 寻物 · 操作','wares',[
 ])
 entry('百物','行旅','山路 · 四城 · 江南商行','wares',[
   ['行囊随身物','supplies.png'],['货品','wares.png'],['摊位与器物','civics.png'],['宝箱与奖励','chest.png'],
-  ['开启传承宝匣','opening.gif']
+  ['开启传承宝匣','opening.gif',true]
 ])
 entry('机库','护航机群','七阶座机 · 僚机 · 敌机','fleet',[
   ['飞墨与机群','skycast.png'],['赤霄 · 青鸾 · 金凰','planes.png'],['玉麟 · 紫蛟 · 天枢','elite.png']
