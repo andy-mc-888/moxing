@@ -195,7 +195,7 @@ function floodSignature(){
  ctx.restore()
 }
 
-// 召灵的天空与人物分层，命中由 advanceSpirits 的三次吐息、逐敌扑击和潮头决定。
+// 下面三种召灵笔墨只在场景光影关闭时使用。姿势、落点和绘制分流统一在 spectacle.js。
 function phoenixLight(f,beak,goal,x,y,dir){
  const t=f.age,q=inkFX;
  if(!q.begin())return;

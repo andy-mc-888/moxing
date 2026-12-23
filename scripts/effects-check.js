@@ -41,6 +41,16 @@ async function gamePage(browser,url,{fallback=false,manual=true}={}){
       for(let i=0;i<steps;i++)frame(last+t*1000/steps)
     }
     window.check=(ok,reason)=>{if(!ok)throw Error(reason)}
+    // 演招与真正的武场、空战都要看刚绘制的一帧，防止读到上一招留下的统计。
+    window.checkScene=(name,draw,...layers)=>{
+      const before=lightPlay.stats().frames
+      draw()
+      if(disable)return
+      const {frames,ready,failed,effects,dropped}=lightPlay.stats()
+      check(ready&&!failed&&frames>before&&effects.light,name+' 光影中断')
+      for(const layer of layers)check(effects[layer]>0,name+' 缺少 '+layer)
+      check(dropped===0,name+' 的光影有 '+dropped+' 项超过容量')
+    }
   },{disable:fallback,rate:software&&!fallback?16:60})
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:75000})
   await page.waitForFunction(()=>!document.querySelector('#loading'),null,{timeout:30000})
@@ -102,12 +112,10 @@ async function compareLight(page){
     await page.evaluate(([i,age,batch,gpu])=>{
       const s=peakBook.stage
       check(i===peakBook.i&&!s.paused,'演招快捷键 '+i)
-      const before=lightPlay.stats().frames
-      tickFlowStage(age-s.time)
+      checkScene(peakArts[i].name,()=>tickFlowStage(age-s.time),batch,'shadow','particles')
       if(!gpu)return
-      const {effects,failed,ready,calls,frames,dropped}=lightPlay.stats()
-      check(ready&&!failed&&frames>before&&effects[batch]>0&&effects.light&&effects.shadow&&effects.particles,'缺少光照或招式 '+batch)
-      check(!dropped&&calls>5&&calls<=13&&testThree.getError()===testThree.NO_ERROR,'绘制超限或着色器报错 '+i)
+      const {calls}=lightPlay.stats()
+      check(calls>5&&calls<=13&&testThree.getError()===testThree.NO_ERROR,'绘制超限或着色器报错 '+i)
     },[i,age,batch,gpu])
     await toggleLight(page,gpu)
   }
@@ -155,21 +163,14 @@ async function exhibition(page){
   const {count,arts}=await page.evaluate(()=>{
     let count=0
     check(peakArts.length>=18,'已有传承招式缺失')
-    const draw=(dt,name)=>{
-      const before=lightPlay.stats().frames
-      tickFlowStage(dt)
-      if(!window.testThree)return
-      const {frames,dropped,ready,effects}=lightPlay.stats()
-      check(ready&&frames>before&&effects.light,name+' 光影中断')
-      check(dropped===0,name+' 的光影有 '+dropped+' 项超过容量')
-    }
     for(const {i,name} of peakArts){
       startFlowStage(i)
       const s=peakBook.stage,f=s.f
       for(const [n,at] of f.times.entries()){
-        draw(at-s.time+.001,name)
+        checkScene(name,()=>tickFlowStage(at-s.time+.001))
         check(f.bursts.at(-1)?.at===at,name+' 演招击点错位')
-        draw(Math.min(.086,((f.times[n+1]??Infinity)-s.time)/2),name)
+        const dt=Math.min(.086,((f.times[n+1]??Infinity)-s.time)/2)
+        checkScene(name,()=>tickFlowStage(dt))
         count++
       }
       check(f.beat===f.times.length,'漏演 '+i)
@@ -220,8 +221,12 @@ async function martial(page){
       }
       if(i<4)stepGame(.56)
       else{
-        check(visions.at(-1).k===[1,0,2][i-4],'召灵顺序')
-        stepGame(1.64)
+        const f=visions.at(-1)
+        check(f.k===[1,0,2][i-4],'召灵顺序')
+        const time=[1.04,.73,.71][f.k],name=spiritNames[f.k]
+        checkScene(name,()=>stepGame(time),['flame','line','wave'][f.k])
+        check(f.pulses>0,name+' 没有触发首击')
+        stepGame(1.64-time)
       }
     },code)
   }
@@ -251,8 +256,9 @@ async function martial(page){
         advancePeakSkill(d,.002)
         check(f.bursts.length===n+1,'错过击点 '+i)
         check(f.bursts.at(-1).at===at,'实战余光未对齐演招击点 '+i)
-        paintPort()
-        advancePeakSkill(d,Math.min(.072,((f.times[n+1]??Infinity)-f.age)/2));paintPort()
+        checkScene(peakArts[i].name,paintPort)
+        advancePeakSkill(d,Math.min(.072,((f.times[n+1]??Infinity)-f.age)/2))
+        checkScene(peakArts[i].name,paintPort)
         beats++
       }
       for(const m of d.foes)check(m.max-m.hp===(f.numbers?.get(m)?.damage||0),'扣血与数字不一致 '+i)
@@ -309,7 +315,7 @@ async function flight(page){
   await page.keyboard.press('3')
   await page.keyboard.press('e')
   await page.evaluate(()=>{
-    stepGame(.65)
+    checkScene('空战青龙',()=>stepGame(.65),'wave')
     check(ult?.k===2&&hero.power<100,'青龙泼墨')
     stepGame(1.41)
     check(ult.step===3,'泼墨三段')

@@ -1,4 +1,5 @@
-// 特效均使用战场坐标。弧线、溅墨、尘土与碎片按时间直接求位置，暂停时不会跳动。
+// 这里是可复用的笔锋、动作辅助和光影关闭时的画法。传承招式的场景光影从 spell-scene.js 的 peakLights 进入。
+// 弧线、溅墨、尘土与碎片用战场坐标按时间直接求位置，暂停时不会跳动。
 function flowCurve(a,b,c,u){
  let v=1-u;
  return point(v*v*a.x+2*u*v*b.x+u*u*c.x,v*v*a.y+2*u*v*b.y+u*u*c.y)
