@@ -21,7 +21,7 @@ function startRange(d,entry=null){
   let plants=mountainFlora(s.i);
   return s.herbSites.map(({x,y},j)=>({x,y,n:plants[j%2],x0:x,y0:y,phase:j*2.39+s.i,t:0,dir:1,taken:false,peak:s.i}))
  });
- $('back').style.backgroundImage='url('+imgs.shancloud.src+')';
+ sceneEdges('shancloud');
  if(entry&&landOnMountain(d,entry))return;
  Object.assign(runner,point(s.base.x,s.base.y));runner.step=0;
  guild.seen|=1;guild.waymarks[1]|=1;saveGuild();

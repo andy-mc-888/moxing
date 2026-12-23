@@ -2,8 +2,8 @@
 const keeperSheet=i=>i===14?'tiger':'keeper'+i;
 const keeperStride=i=>i===14?'tigerRun':'stride'+i;
 function keeperPortrait(i,x,y,w,h,attack=false,dir=1){
- const frame=attack?2:w<=110?3:0;
- fitFigure(keeperSheet(i),frame,x,y,w,h,dir)
+ if(!attack&&w<=110)return fitFigure('keeperIcons',i,x,y,w,h,dir);
+ fitFigure(keeperSheet(i),attack?2:0,x,y,w,h,dir)
 }
 const airborneBeast=i=>[4,7,9,11,12,15,17].includes(i);
 // 取整段动画触地时的蹄爪高度。每一帧沿用同一落点，保留腾跃和振翅的高度变化。
@@ -114,10 +114,7 @@ function paintPeakControls(d){
  textAt('V  传承谱  '+bits18(guild.peakArts)+'/18',146,158,23,'#ffdb93','center','serif');
  let x=1509,y=818,cd=d.peakWait;
  if(art&&visions.length)cd=Math.max(cd,1.45-visions.at(-1).age);
- ctx.drawImage(cd||!art?black:portRed,x-87,y-64,174,128);
- textAt('5',x,y-22,22,cream,'center','serif');
- textAt(!art?'待传承':cd?cd.toFixed(1)+'s':art.name,x,y+15,26,art?cream:'#d1c4a7');
- path([point(x-52,y+43),point(x-52+104*(1-sat(cd/(d.peakMax||1))),y+43)],art?.color||'#928573',4)
+ skillSeal(d,7,x,art?'art'+art.i:'谱',art?.name||'待传承','5',art?.color||'#68666c',cd,d.peakMax||1)
 }
 function pickPeakControls(p){
  if(!duel.trail&&!guild.peakArts)return false;

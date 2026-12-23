@@ -122,10 +122,10 @@ function offer(i){
   choices='<div class="chapters">'+names.map((name,k)=>'<button data-chapter="'+k+'" '+(k>highest?'disabled':'')+' aria-pressed="'+(k===chosenChapter)+'">'+iz[k]+' · '+name+(k>highest?'（未开）':'')+'</button>').join('')+'</div>'
  }
  $('panel').innerHTML='<div class="brief"><small>'+towns[city].name+'主线　·　'+sagas[city].name+'　 /　第'+iz[chapterNo(i)]+'回'+'</small><h2 class="orn"><i></i>'+j.name+'<i></i></h2>'+
- '<div class="request"><canvas width="200" height="220" id="client"></canvas><div><strong>'+j.npc+' · '+j.team+'</strong><div>'+j.intro+'</div></div></div>'+
+ '<div class="request"><canvas width="366" height="336" id="client"></canvas><div><strong>'+j.npc+' · '+j.team+'</strong><div>'+j.intro+'</div></div></div>'+
  choices+'<div class="goal"><span id="itinerary">'+itinerary()+'</span><br>'+j.goal+'<br><span id="difficulty">'+difficulty(i,chosenChapter)+'</span>　·　酬金 <b id="pay">'+bounty(i,chosenChapter)+'</b> 银铢　·　'+giftText(i)+'</div><button id="accept"  class="stroke">'+'接受委托'+'</button><div><button class="backlink" id="close">稍后再来　Esc</button></div></div>';
  $('shade').hidden=false;
- jobPortrait(i,$('client'))
+ speakerPortrait($('client').getContext('2d'),j.npc,5)
 }
 function accept(){
  if(overlay!=='offer'||nearby()!==job||!jobOpen(job))return;

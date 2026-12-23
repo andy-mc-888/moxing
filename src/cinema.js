@@ -10,7 +10,19 @@ function flightScene(out,skyRoute=null){
  closePanel();clearRoute();mode='cinema';
  $('portNav').hidden=$('pause').hidden=$('talk').hidden=true;
  film={out,t:0,length:out?3.85:2.65,skyRoute};
- $('back').style.backgroundImage='url('+imgs.apron.src+')';
+ // 借起飞的几秒预读下一幕。跳过动画也可以直接用已加载的原图。
+ changeArtScene();
+ const ride=rides[currentRide()].art;
+ warmArt('apron',ride,ride+'Ride','windQingRide','townQing','shenFaces');
+ if(skyRoute){
+  if(out)warmArt('tianCloud','tianPalaces','bizprops');
+  else warmTown()
+ }else{
+  const j=jobs[job];
+  const scene=out?(j.legs?.[errand?.leg||0]?.scene||(!job?scenes[chosenChapter]:j.scene)):missionScene();
+  warmArt(scene,townsfolk[j.actor],'townShan',j.kind==='boat'?'fleetBoat':'windBargeRide')
+ }
+ sceneEdges('apron');
  tone(out?65:255,2.4,.085,out?355:70,'triangle');
  for(let i=0;i<3;i++)tone(out?330+i*110:660-i*130,.34,.048,495,'sine',.14+i*.27)
 }
@@ -24,7 +36,7 @@ function endFilm(){
  }
  if(out)begin(job?1:chosenChapter);
  else{
-  $('back').style.backgroundImage='url('+imgs[missionScene()].src+')';
+  sceneEdges(missionScene());
   if(job?jobs[job].farewell:ch===2)dialogue(true);
   else{mode='result';panel('win')}
  }
@@ -40,7 +52,7 @@ function drawCinema(){
  let base=552;
  let pitch=out?-.32*Math.sin(rise*PI):-.12*rise;
  let y=base-rise*403+Math.sin(t*4)*(1-rise)*9;
- ctx.drawImage(imgs.apron,0,0,W,H);
+ ctx.drawImage(prepared(imgs.apron),0,0,W,H);
  let speed=out?ramp(.17,.81):1-u;
  for(let i=0;i<30;i++){
   let l=100+i%7*95,xx=(i*497+3100*(1-rush))%2130;
@@ -60,6 +72,24 @@ function drawCinema(){
  }
  if(!out||u>.19){
   ctx.save();ctx.globalAlpha=out?ramp(.19,.32):1;
+  if(!inkFX.reduced&&speed>.02&&inkFX.begin()){
+   const q=inkFX,lo=rides[currentRide()].ink;
+   const tip=point(x-w*.27,y+12-w*pitch*.28),trail=873*speed;
+   const mid=point(tip.x-trail*.51,tip.y+(out?114:-63)*rise);
+   const from=point(tip.x-trail,tip.y+(out?382:-122)*rise);
+   q.stroke(from,mid,tip,82*speed,lo,'#ffcb76',.89,t,8,.62);
+   q.stroke(flowPt(from,0,71),flowPt(mid,0,-29),tip,19*speed,'#d98131','#fff9b4',.9,t,11);
+   for(let j=0;j<3;j++){
+    const v=(t*1.83+j/3)%1;
+    q.spray(tip.x,tip.y,v,PI+pitch,.65,trail*.61,3.8,33,17,lo,'#ffecaf',speed,j+15,13)
+   }
+   const launch=out?(u-.51)/.38:(u-.39)/.41;
+   if(launch>0&&launch<1){
+    q.ring(out?829:640,712,416*flowOut(launch),.19,t*2,lo,'#ffe1a1',1-launch);
+    q.spray(out?829:640,713,launch,-1.57,3.09,271,5.1,183,31,'#734223','#ffeac1',1,3)
+   }
+   q.flush()
+  }
   ctx.save();ctx.translate(x,y);ctx.rotate(pitch);
   modelArt(ctx,currentRide(),0,0,w,w*.55);
   ctx.restore();

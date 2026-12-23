@@ -6,6 +6,11 @@ function flowCurve(a,b,c,u){
 // 沿弧线扫过的笔锋，两边逐渐收尖。lo、hi 分别是拖尾和笔尖的位置。
 function flowBrush(a,b,c,width,dark,lit,lo=0,hi=1){
  lo=sat(lo);hi=sat(hi);if(hi-lo<.002)return;
+ if(inkFX.active){
+  inkFX.space();
+  inkFX.stroke(a,b,c,width*1.32,dark,lit,1,lo+hi,17,.95,lo,hi);
+  return
+ }
  let edge=[],inner=[],heart=[],slip=[];
  for(let n=0;n<=16;n++){
   let v=n/16,u=mix(lo,hi,v),p=flowCurve(a,b,c,u);
@@ -25,6 +30,11 @@ function flowArc(p,r,angle,sweep,squash,c,width=3){
 }
 function flowDust(p,t,count,reach,col,gravity=148,seed=0){
  if(t<=0||t>=1)return;
+ if(inkFX.active){
+  inkFX.space();
+  inkFX.spray(p.x,p.y,t,-PI/2,5.91,reach,3.6,gravity*.58,count,'#1a2030',col,1,seed);
+  return
+ }
  ctx.save();ctx.globalAlpha*=1-t*t;
  for(let j=0;j<count;j++){
   let a=2.4*j+seed,s=.34+.66*(.5+.5*Math.sin(j*91+seed)),r=reach*s;
@@ -36,9 +46,14 @@ function flowDust(p,t,count,reach,col,gravity=148,seed=0){
  }
  ctx.restore()
 }
-function flowMist(p,r,c,t,flat=.4){
+function flowMist(p,t,r,c,flat=.4){
  if(t<=0||t>=1)return;
  let size=r*Math.sqrt(t);
+ if(inkFX.active){
+  inkFX.space();inkFX.ring(p.x,p.y,size,flat,t*2.4,'#246877',c,1-t*t,1.1);
+  inkFX.ring(p.x,p.y,size*.87,flat,2-t,c,'#fff4bf',1-t,.45);
+  return
+ }
  ctx.save();ctx.globalAlpha*=1-t*t;
  for(let k=0;k<3;k++){
   let a=t*2.4+k*2.09;
@@ -67,6 +82,13 @@ function flowCrack(p,t,c,z=1){
 // 火舌各自沿弯曲的笔锋生长、卷回，焰底用余烬和淡朱色晕开。
 function flowFlame(p,t,w,h,c='#ffbb48'){
  if(w<.1||h<1)return;
+ if(inkFX.active){
+  inkFX.space();
+  inkFX.glow(p.x,p.y-h*.29,w*2.7,'#fa410c',.63);
+  inkFX.fire(p.x,p.y,w,h,t,c==='#ff556a'||c==='#ff5361'?'#f62243':'#ed3306',1);
+  inkFX.spray(p.x,p.y-4,t%1,-1.57,1.46,h*.85,2.4,-37,13,'#bc2b0b','#ffca3c',.96,5,4);
+  return
+ }
  ctx.save();ctx.translate(p.x,p.y);
  let bend=Math.sin(t*8)*.27,wide=Math.max(w,.11*h);
  let fill=ctx.createLinearGradient(0,h*.08,0,-h*1.1);
@@ -105,6 +127,10 @@ function flowFlame(p,t,w,h,c='#ffbb48'){
 }
 function flowThunder(p,age,n,c){
  let t=sat(age/.37);if(t>=1)return;
+ if(inkFX.active){
+  inkFX.space();inkArc(flowPt(p,105*Math.cos(n*7+p.y),-556),p,t,17+n+p.x*.017,1.27);
+  return
+ }
  let seed=n*4.6+Math.floor(age*17);
  ctx.save();ctx.globalAlpha*=1-t*t;
  let a=flowPt(p,106*Math.cos(seed),-553);
@@ -305,6 +331,7 @@ function flowCharge(f,spirit){
  }
 }
 function flowShell(p,guard){
+ if(lightPlay.active)return;
  let t=2.45-guard;
  ctx.save();ctx.translate(p.x,p.y-69);ctx.globalAlpha*=flowFade(t,2.45,.27,.36);
  let fill=ctx.createRadialGradient(0,0,18,0,0,107);
@@ -319,6 +346,7 @@ function flowShell(p,guard){
  ctx.restore()
 }
 function flowBind(m,t){
+ if(m.ice&&lightPlay.active)return;
  if(m.ice){
   let h=m.peakBoss?186:130;
   ctx.save();ctx.globalAlpha*=.69;
@@ -348,6 +376,15 @@ function flowSpray(p,u,dir,scale=1){
 }
 function flowSurf(p,dir,u,sz){
  let r=flowOut(u*1.54);
+ if(inkFX.active){
+  const x=p.x+dir*r*424*sz,y=p.y+28,scale=sz*(.43+.57*Math.sin(u*PI));
+  inkFX.space();
+  inkFX.wash(x,y-44,414*scale,195*scale,-dir*.26,u,'#092543','#00a7c7',.89,13);
+  inkFX.spray(x,y-111*scale,u,dir>0?-1.08:-2.06,1.87,262,4.6,115,29,'#075986','#c3ffff',1,31);
+  inkFX.stroke(p,flowPt(p,dir*212,75),point(x,y-78),77,'#045693','#93fcff',.96,u,9);
+  breaker(x,y,u*.79,dir,scale*1.16);
+  return
+ }
  ctx.save();ctx.translate(p.x,p.y);ctx.scale(dir,1);ctx.globalAlpha*=.95;
  peakBreaker(0,16,(160+491*r)*sz,216*sz*(.42+.58*Math.sin(u*PI)),'#80eaff',u);
  ctx.restore()
@@ -487,6 +524,8 @@ function flowEcho(f,b,age){
 }
 // 前景只在短暂的接触时间内覆盖目标，落雷与大范围水火始终位于人物后方。
 function flowContact(f){
+ if(lightPlay.active)return;
+ inkFX.begin();
  let {i,dir,age:t}=f,[lit,low]=flowPalettes[i];
  for(let b of f.bursts){
   let age=t-b.at,fin=b.n===f.times.length-1;
@@ -503,7 +542,12 @@ function flowContact(f){
    if(i===17&&fin)flowSlice(p,-.1*dir,u,'#ffdc8c','#fb6228',1,278);
    if(!hit.empty){
     let strength=(1-flowOut(u*1.16))*(fin?1:.73);
-    halo(p.x,p.y,91*strength+2,lit+'ab');
+    if(inkFX.active){
+     inkFX.space();
+     const r=(fin?133:i===3?65:97);
+     inkFX.star(p.x,p.y,r*(1-u),.45*r*(1-u),-.5+n*.73,lit,1-u);
+     inkFX.spray(p.x,p.y,.14+.86*u,Math.atan2(p.y-f.hero.y+76,p.x-f.hero.x),2.84,r*1.54,4.1,98,fin?22:11,low,lit,1,n+1,8)
+    }else halo(p.x,p.y,91*strength+2,lit+'ab');
     starLight(p.x,p.y,46*strength,'#fff7cb');
     flowDust(p,u,fin?18:i===3?5:9,fin?136:92,lit,96,n)
    }
@@ -515,4 +559,5 @@ function flowContact(f){
   }
   ctx.restore()
  }
+ inkFX.flush()
 }

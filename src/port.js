@@ -21,11 +21,22 @@ const nearTown=()=>entranceTown[entrances.findIndex(p=>dist(runner,p)<100)]??-1;
 const nearGate=()=>!outside&&dist(runner,gate)<112;
 const toScreen=p=>point((p.x-camera.x)*camera.z,(p.y-camera.y)*camera.z);
 const fromScreen=p=>point(p.x/camera.z+camera.x,p.y/camera.z+camera.y);
+function townAssets(){
+ const actors=indices(city).map(i=>townsfolk[jobs[i].actor]);
+ return [towns[city].art,'shenIdle','windGate','bizprops',...actors.map((name,i)=>name.replace('town','rest')+(i===3?'Work':''))]
+}
+function warmTown(){warmArt(...townAssets())}
 function townBackground(){
+ changeArtScene();
+ if(!outside){
+  warmTown();
+  warmArt('shenRun','shenToward','shenAway','shenTurn','shenFaces','keeperIcons','mountaltar',
+   keeperSheet(equippedPeak()?.i??0),'mountrelic0','mountrelic1',...indices(city).map(i=>townsfolk[jobs[i].actor]))
+ }else warmArt('realm','shenIdle','shenRun','shenTurn','shenAway','shenToward');
  if(!outside&&!errand){
   let p=clearOfPost(runner);runner.x=p.x;runner.y=p.y
  }
- $('back').className='dim';$('back').style.backgroundImage='url('+imgs[outside?'realm':towns[city].art].src+')';
+ sceneEdges(outside?'realm':towns[city].art);
  $('travel').textContent=outside?'进城':'出城';
  $('portNav').classList.toggle('busy',!!errand);
  $('jianghu').hidden=false;$('jianghu').textContent=outside?'商铺 N':'江湖 N';
@@ -246,7 +257,7 @@ function dust(){
 }
 function drawTown(){
  if(duel?.trip){ctx.drawImage(imgs.peaks,0,0,W,H);duelScene();return}
- ctx.drawImage(imgs[towns[city].art],0,0,W,H);dust();drawDepot();
+ ctx.drawImage(prepared(imgs[towns[city].art]),0,0,W,H);dust();drawDepot();
  if(duel){duelScene();return}
  if(!errand)drawWaymark(roadMarks[city],.82);
  let ids=indices(city),near=nearby();
@@ -283,7 +294,7 @@ function drawTown(){
  }
 }
 function drawWorld(){
- ctx.drawImage(imgs.realm,0,0,worldW,worldH);drawStall();
+ ctx.drawImage(prepared(imgs.realm),0,0,worldW,worldH);drawStall();
  for(let a of roadMarks)if(!a.town&&inRange(a.p,980,614))drawWaymark(a,.77);
  if(runner.dest){
   ctx.save();ctx.setLineDash([6,14]);path([runner,runner.dest,...(runner.dest.via||[])],'#a33120ca',5);ctx.restore()
@@ -315,8 +326,8 @@ function drawMarkers(){
 }
 function paintPort(){
  if(duel?.trail){paintRange(duel);return}
- let z=overlay==='stall'?1.25:outside?1:1.1;
- camera={z,x:clamp(runner.x-W*.5/z,0,(outside?worldW:W)-W/z),y:clamp(runner.y-H*.56/z,outside?0:53,(outside?worldH:H)-H/z)};
+ let z=overlay==='stall'?1.25:outside?1:duel?.zoom||1.1;
+ camera={z,x:clamp(runner.x-W*.5/z,0,(outside?worldW:W)-W/z),y:clamp(duel?.lookY??runner.y-H*.56/z,outside||duel?0:53,(outside?worldH:H)-H/z)};
  if(overlay==='stall')camera={z,x:stallPoint.x-570/z,y:stallPoint.y-354/z};
  ctx.save();ctx.scale(z,z);ctx.translate(-camera.x,-camera.y);
  if(outside)drawWorld();else drawTown();

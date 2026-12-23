@@ -145,7 +145,9 @@ function arrange(tiles) {
   return {width,height,buffers}
 }
 async function pack(dir,name,spec) {
-  const {frames,ms}=await originals(dir,spec)
+  return packFrames(name,spec,await originals(dir,spec))
+}
+async function packFrames(name,spec,{frames,ms}) {
   const result={},tiles=[]
   for(const [level,max] of [['rects',spec.max],['small',spec.small]]){
     if(!max)continue
@@ -176,6 +178,28 @@ async function pack(dir,name,spec) {
     .composite(buffers).webp({quality:94,alphaQuality:100,smartSubsample:true,effort:5}).toFile(out+'/'+name+'.webp')
   return result
 }
+// 整本传承谱同屏用到十八枚头像。直接从原画取同一格，打开时只需解码一张小图。
+async function packIcons(){
+  const peaks=read('art/peaks/sheets.json'),spirits=read('art/spirits/sheets.json')
+  const heads=[],models=[],seals=[]
+  for(let i=0;i<18;i++){
+    const source=i===14?await originals('art/spirits',spirits.tiger):await originals('art/peaks',peaks['keeper'+i])
+    heads.push(source.frames[3])
+  }
+  const wind=read('art/wind/sheets.json'),shen=read('art/shen/sheets.json')
+  for(const key of ['Brush','Sword','Crane','Bird','Kirin','Dragon','Kun']){
+    models.push((await originals('art/wind',wind['wind'+key])).frames[0])
+  }
+  for(const [key,index] of [['shenFist',0],['shenPalm',7],['shenLeap',7],['vermilionFlight',0],['tiger',0],['azureRise',0]]){
+    const src=shen[key]?await originals('art/shen',shen[key]):await originals('art/spirits',spirits[key])
+    seals.push(src.frames[index])
+  }
+  seals.push(models[0],sharp('assets/burst.webp'))
+  const keeperIcons=await packFrames('keeperIcons',{max:122},{frames:heads})
+  const rideIcons=await packFrames('rideIcons',{max:234},{frames:models})
+  const skillIcons=await packFrames('skillIcons',{max:254},{frames:seals})
+  write(out+'/icons.json',{keeperIcons,rideIcons,skillIcons})
+}
 async function main(){
   if(!requested.length||requested.includes('covers')){
     fs.mkdirSync('assets/covers',{recursive:true})
@@ -195,5 +219,6 @@ async function main(){
     }
     write(out+'/'+group+'.json',atlas)
   }
+  if(!requested.length||requested.some(name=>['icons','peaks','spirits','wind','shen'].includes(name)))await packIcons()
 }
 main().catch(err=>{console.error(err);process.exitCode=1})

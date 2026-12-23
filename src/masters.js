@@ -107,6 +107,7 @@ function guardBlow(m,damage,stun,force,c,peak=false){
  }else if(heavy||counter)m.lightHits=0;
  if(m.guard>0&&!heavy&&!counter){
   damage=Math.max(2,Math.round(damage*.22));stun=0;force=2;
+  if(!peak&&inkFX.ready)clash(m,'#efb44d',false,true);
   impact(m,'格挡','#ffdfa2');tone(315,.14,.04,472)
  }else if(m.guard>0&&heavy){
   m.guard=0;m.armor=0;damage+=21;stun=1.04;impact(m,'破架','#ffe66b',110);d.freeze=.075
@@ -125,7 +126,13 @@ function guardBlow(m,damage,stun,force,c,peak=false){
  if(stun||!m.hp){m.wind=0;m.stun=stun;m.wait=.27}
  pushMartial(m,unit(runner,m),force);
  if(peak)flowNumber(m,damage,c);
- else{burstAt(m,c);impact(m,'−'+damage,c)}
+ else{
+  if(!inkFX.ready)burstAt(m,c);
+  const f=impact(m,'−'+damage,c);
+  f.side=Math.sign(m.x-runner.x)||runner.dir;
+  if(m.surge)f.rising=m;
+  f.y-=Math.max(0,opponentHeight(m)-132)
+ }
  d.hits++;d.chain=1.7;d.shock=Math.max(d.shock,force*.105);
  if(m.hp&&m.master&&!m.enraged&&m.hp<=m.max*.58)breakStance(m);
  if(!m.hp){if(d.trip||!d.training&&escortJob(job)){m.alias=m.alias||banditNames[m.type];tripDrop(m)}m.dead=.47;tone(196,.38,.055,55,'triangle')}
@@ -145,15 +152,21 @@ function opponentArt(m){
  }
  if(m.master)halo(m.x,m.y-57,127,'#ffba4794');
  if(m.guard){ellipse(m.x,m.y-61,82,86,'#ffce6c55');ellipse(m.x,m.y-61,82,86,'#ffec9a',4)}
- if(m.hit>0)ctx.filter='brightness(1.65)';
+ if(m.hit>0){
+  if(m.hit>.077)ctx.filter='brightness(1.37)';
+  if(!m.peakBoss&&!m.guard){
+   ctx.save();ctx.translate(m.x,m.y);
+   ctx.rotate(-.18*m.dir*Math.sin(Math.PI*m.hit/.14));ctx.translate(-m.x,-m.y)
+  }
+ }
  let lunge=m.attack?Math.sin(m.attack/.27*PI):0;
  let body=point(m.x+lunge*m.dir*27,m.y-(m.wind?0:Math.sin(m.step)**2*6));
  if(m.peakBoss)drawPeakKeeper(m,body,h,lunge);
  else if(m.machine!=null)machineArt(m,body,h,lunge);
  else if(m.beast!=null)beastArt(m,body,h,lunge);
  else schoolFighter(m,h);
- ctx.filter='none';
- if(!duel.peakCast)opponentBar(m,h)
+ if(m.hit>0&&!m.peakBoss&&!m.guard)ctx.restore();
+ ctx.filter='none'
 }
 function opponentBar(m,h){
  if(m.hp){

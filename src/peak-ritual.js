@@ -84,7 +84,7 @@ function peakTint(c,alpha){
 }
 function altarView(t,scale=1,c='#111e30',shade=.2,backdrop=imgs.mountaltar){
  ctx.save();ctx.translate(800,444);ctx.scale(scale,scale);
- ctx.drawImage(backdrop,-800,-444,1600,900);ctx.restore();
+ ctx.drawImage(prepared(backdrop),-800,-444,1600,900);ctx.restore();
  peakTint(c,shade);
  let v=ctx.createRadialGradient(800,410,203,800,430,915);
  v.addColorStop(0,'#06101d00');v.addColorStop(.75,'#050e223f');v.addColorStop(1,'#030a18d0');

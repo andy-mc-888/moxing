@@ -1,7 +1,7 @@
 // 前四项是图集中的矩形。裁过透明边的动作另存原帧内的偏移和画布尺寸，落点始终按原帧算。
 function paintFrame(g,image,rect,x,y,w,h){
  const [sx,sy,sw,sh,dx=0,dy=0,fw=sw,fh=sh]=rect;
- g.drawImage(image,sx,sy,sw,sh,x+dx*w/fw,y+dy*h/fh,sw*w/fw,sh*h/fh)
+ g.drawImage(prepared(image),sx,sy,sw,sh,x+dx*w/fw,y+dy*h/fh,sw*w/fw,sh*h/fh)
 }
 function drawFigure(name,i,x,y,height,dir=1,footX=.5,footY=1,g=ctx){
  // 根据镜头缩放后的像素高度选图。城镇镜头为 1.1 倍，常用姿势可以逐像素贴图。
@@ -39,11 +39,13 @@ function runnerStride(dx,dy,dt,height){
  const length=Math.hypot(dx,dy);
  if(length<.001){runner.step=0;return}
  runner.view=Math.abs(dy)>Math.abs(dx)*1.65?Math.sign(dy):0;
+ runner.stepX=dx/length;runner.stepY=dy/length;
  runner.step+=Math.min(length/(height*1.62),dt*2.65)
 }
 function drawShen(a,facing,h){
  const {x,y,view,step}=a;
  if(step){
+  if(a===runner&&!duel&&!inkFX.reduced&&inkFX.begin()){stepInk(h);inkFX.flush()}
   let name=view===-1?'shenAway':view===1?'shenToward':'shenRun';
   const k=Math.floor((step%1)*figures[name].rects.length);
   if(view)drawFigure(name,k,x,y,h*1.015,1,.5,.975);
@@ -56,7 +58,7 @@ function drawShen(a,facing,h){
 }
 // 表情顺序与原画对应：招呼、专注、惊讶、忧虑、呼喊、欢笑。
 function shenPortrait(g,expression){
- drawFigure('shenFaces',expression,161,323,318,1,.5,1,g)
+ drawFigure('shenFaces',expression,g.canvas.width/2,g.canvas.height,g.canvas.height-2,1,.5,1,g)
 }
 
 // 普通招式保持原判定，每段动画按蓄力、击中和收势分配姿势。
@@ -122,5 +124,75 @@ function speakerPortrait(g,who,expression){
  // 人物图集前两格是委托立绘，后两格对应原画第 4、5 号表情。
  const frame=(expression??(ending?4:5))-2;
  const [,,w,h]=figures[sheet].rects[frame];
- drawFigure(sheet,frame,161,323,Math.min(317,371*h/w),1,.5,1,g)
+ drawFigure(sheet,frame,g.canvas.width/2,g.canvas.height,Math.min(g.canvas.height-2,g.canvas.width*h/w),1,.5,1,g)
+}
+
+// 图集第一次绘制时再解码容易卡在出手的一帧。只预热即将使用的动作，不延长封面加载。
+// 直接从 img 创建位图仍会在主线程解码。用已经载入的字节异步解码，每次最多两张。
+// 图片元素始终保留给网页背景和兼容路径。这里只限额外的位图缓存，按最近使用顺序淘汰。
+const artFiles=new WeakMap(),preparedArt=new Map(),warming=new Set(),decodeQueue=[];
+// 常用拳脚、两位对手和三只召灵一起约 75 MiB。小内存设备优先保留当前动作。
+const artBudget=(navigator.deviceMemory<=4?64:96)*1024*1024;
+let artBytes=0,decoding=0,artUse=0,scheduled=false;
+function prepared(image){
+ const item=preparedArt.get(image);
+ if(!item)return image;
+ item.used=++artUse;
+ return item.bitmap
+}
+function changeArtScene(){
+ // 快速切页时丢弃尚未开始的上一页预读。正在用和已经解码的图仍可以继续复用。
+ for(const image of decodeQueue)warming.delete(image);
+ decodeQueue.length=0
+}
+function scheduleArt(){
+ if(scheduled||decoding>=2||!decodeQueue.length)return;
+ scheduled=true;
+ const start=()=>{
+  scheduled=false;
+  while(decoding<2&&decodeQueue.length)decodeArt(decodeQueue.shift())
+ };
+ if(window.requestIdleCallback)requestIdleCallback(start,{timeout:70});
+ else setTimeout(start,0)
+}
+function warmArt(...names){
+ if(!window.createImageBitmap)return;
+ for(const name of names){
+  const image=imgs[name];
+  if(!image||warming.has(image))continue;
+  if(preparedArt.has(image)){prepared(image);continue}
+  warming.add(image);
+  decodeQueue.push(image)
+ }
+ scheduleArt()
+}
+async function decodeArt(image){
+ decoding++;
+ try{
+  let bytes=artFiles.get(image);
+  if(!bytes){
+   const src=image.src;
+   if(!src.startsWith('data:'))return;
+   bytes=await (await fetch(src)).blob()
+  }
+  const bitmap=await createImageBitmap(bytes);
+  const size=bitmap.width*bitmap.height*4;
+  if(size>artBudget){bitmap.close();return}
+  while(artBytes+size>artBudget){
+   let oldest;
+   for(const item of preparedArt.values())if(!oldest||item.used<oldest.used)oldest=item;
+   preparedArt.delete(oldest.image);
+   artBytes-=oldest.size;oldest.bitmap.close()
+  }
+  preparedArt.set(image,{bitmap,image,size,used:++artUse});artBytes+=size
+ }catch{
+  // 位图解码不受支持时，drawImage 照常使用原图。
+ }finally{
+  decoding--;warming.delete(image);
+  scheduleArt()
+ }
+}
+function warmSpirits(){
+ warmArt('vermilionFlight','tigerRun','azureRise');
+ if(!lightPlay.ready)warmArt('birdFlame','tigerWind','riverBreak')
 }

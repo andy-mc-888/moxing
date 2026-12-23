@@ -57,10 +57,11 @@ const coverBook=(()=>{
  canvas.addEventListener('webglcontextrestored',()=>{tried=false})
 
  function show(page){
+  const same=current===page&&page.button.hasAttribute('aria-current')
   current.button.removeAttribute('aria-current')
   current=page
   current.button.setAttribute('aria-current','true')
-  document.body.style.setProperty('--cover','url("'+current.url+'")')
+  if(!same)document.body.style.setProperty('--cover','url("'+current.url+'")')
   target=null
   canvas.hidden=true
   elapsed=0

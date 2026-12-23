@@ -14,7 +14,7 @@ function guildPicture(g,sheet,n,x,y,w,h,flip=1){
  if(figures[sheet])return fitFigure(sheet,n,x,y,w,h,flip,.5,g);
  let r=poses[sheet][n],ratio=Math.min(w/r[2],h/r[3]);
  g.save();g.translate(x,y);g.scale(flip,1);
- g.drawImage(imgs[sheet],...r,-r[2]*ratio*.5,-r[3]*ratio*.5,r[2]*ratio,r[3]*ratio);
+ g.drawImage(prepared(imgs[sheet]),...r,-r[2]*ratio*.5,-r[3]*ratio*.5,r[2]*ratio,r[3]*ratio);
  g.restore()
 }
 function guildThumbnails(){

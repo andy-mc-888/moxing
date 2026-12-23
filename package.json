@@ -9,11 +9,16 @@
     "art": "node scripts/pack-art.js",
     "artbook": "node scripts/artbook.js",
     "lexicon": "node scripts/lexicon.js",
-    "check": "find src scripts -name \"*.js\" -print0 | xargs -0 -n 1 node --check",
+    "check": "find src scripts \\( -name \"*.js\" -o -name \"*.mjs\" \\) -print0 | xargs -0 -n 1 node --check",
+    "test:effects": "node scripts/effects-check.js",
     "build:web": "node scripts/build.js --web"
   },
   "dependencies": {
     "playwright-core": "^1.66.0",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

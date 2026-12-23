@@ -13,7 +13,8 @@ let rehearsal=null;
 const currentRide=()=>rehearsal?.index??ship.ride??tier();
 const rideName=i=>rides[i].name+' · '+rides[i].style;
 function modelArt(g,i,x,y,w,h){
- fitFigure(rides[i].art,0,x,y,w,h,1,.5,g)
+ if(w<=220)fitFigure('rideIcons',i,x,y,w,h,1,.5,g);
+ else fitFigure(rides[i].art,0,x,y,w,h,1,.5,g)
 }
 function riderHeight(){return hero.y+Math.sin(clock*3.7)*2}
 function windTip(ally=false){
@@ -66,9 +67,9 @@ $('rides').onclick=e=>{
 }
 function startRehearsal(){
  rehearsal={index:0,job};job=0;
- prepareAircraft(0);trialDone=true;
+ prepareAircraft(0);warmArt('field');trialDone=true;
  mode='fight';$('menu').hidden=true;$('pause').hidden=false;
- $('back').className='dim';$('back').style.backgroundImage='url('+imgs[missionScene()].src+')';
+ sceneEdges(missionScene());
  $('world').style.cursor='crosshair';
  const nav=$('rides');
  nav.replaceChildren();
@@ -79,10 +80,12 @@ function startRehearsal(){
   modelArt(b.firstChild.getContext('2d'),i,102,51,195,96);
   nav.append(b)
  });
- nav.hidden=false;chooseRide(0)
+ nav.hidden=false;chooseRide(0);
+ if(artBudget>64*1024*1024)warmTown()
 }
 function chooseRide(i){
  rehearsal.index=i;
+ warmArt(rides[i].art+'Ride',rides[(i+1)%rides.length].art+'Ride');
  for(const b of $('rides').children)b.setAttribute('aria-pressed',+b.value===i)
 }
 function endRehearsal(){

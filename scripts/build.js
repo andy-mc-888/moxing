@@ -28,7 +28,7 @@ function resource(file) {
 
 // 游戏脚本共享全局作用域，按依赖顺序拼接，最后运行 init.js。
 const scripts = [
-  "game.js", "cover.js", "figures.js", "tasks.js", "roads.js",
+  "game.js", "cover.js", "ink-renderer.js", "spell-scene.js", "combat-art.js", "interface.js", "figures.js", "tasks.js", "roads.js",
   "port.js", "ground.js", "martial.js", "guild.js", "air-contracts.js",
   "air-voyage.js", "outposts.js", "inn.js", "elixirs.js", "herbs.js",
   "summit-layout.js", "trails.js", "summit-chart.js", "summit-art.js", "waypoints.js",
@@ -54,6 +54,7 @@ const images = [
 ]
 
 let page = read("src/index.html")
+  .replace("/*MOTION-STYLE*/", () => read("src/interface.css"))
   .replace("/*GUILD-STYLE*/", () => read("src/guild.css"))
   .replace("/*GAME*/", () => scripts.map(file => read("src/" + file)).join("\n"))
 
@@ -80,6 +81,13 @@ const copyright = read("assets/fonts/OFLz.txt").split("\n")[0]
 const license = read("assets/fonts/OFL.txt").replaceAll("--", "—")
 page = page.replace("<!--LICENSE-->", () => "<!--\n" + copyright + "\n" + license + "\n-->")
 
+// 同一份 Three.js 模块、着色器和许可证打进两种成品。单文件版离线打开不需要请求 CDN。
+const lights = require("esbuild").buildSync({
+  entryPoints:["src/light/renderer.mjs"], bundle:true, write:false, format:"iife", globalName:"InkTheatre",
+  platform:"browser", target:"es2020", treeShaking:true, minify:true, legalComments:"inline", loader:{".glsl":"text"},
+  banner:{js:"/*!\n"+read("node_modules/three/LICENSE")+"\n*/"}
+}).outputFiles[0].text
+page = page.replace('"use strict";', () => '"use strict";\n'+lights)
 const art = {}
 for (const file of fs.readdirSync("assets/actors").filter(file => file.endsWith(".json")).sort()) {
   Object.assign(art, JSON.parse(read("assets/actors/" + file)))
@@ -98,7 +106,7 @@ if (web) {
     return '<script src="' + url + '" onerror="loadFailed()"></script>'
   })
 }
-// 让浏览器边读边加载图片。单文件版的图片数据不再参与脚本解析。
+// 单文件版让浏览器直接读取内嵌图片。网页版由加载器取一次文件，显示和异步解码共用。
 const loading = read("src/loading.html")
   .replace("@count@", Object.keys(files).length + 1)
   .replace("@title@", covers[0].title)
@@ -106,7 +114,7 @@ const loading = read("src/loading.html")
 const library = [
   ...covers.slice(1).map(({title,url}) => '<img alt="" data-cover="' + title + '" data-src="' + url + '">'),
   ...Object.entries(files).map(([key, name]) =>
-    '<img alt="" decoding="async" data-asset="' + key + '" src="' + resource("assets/" + name + ".webp") + '">')
+    '<img alt="" decoding="async" data-asset="' + key + '" ' + (web ? "data-file" : "src") + '="' + resource("assets/" + name + ".webp") + '">')
 ]
 page = page.replace("<body>", () => "<body>\n" + loading)
   .replace("<!--LIBRARY-->", () => library.join("\n"))

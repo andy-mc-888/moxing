@@ -88,7 +88,7 @@ function flowSpirit(f,spirit){
  let {age:t,i}=f,{x,y,face,size,strength}=spirit,[lit,low]=flowPalettes[i];
  if(strength<=0)return;
  ctx.save();ctx.globalAlpha*=strength;
- halo(x,y,size*.89,low+'b4');halo(x,y,size*.68,lit+'73');
+ if(!lightPlay.active){halo(x,y,size*.89,low+'b4');halo(x,y,size*.68,lit+'73')}
  // 神兽由墨痕中显形。快招保留两道残影，收招散入彩墨。
  let swift=[0,7,8,10,14,17].includes(i);
  if(swift&&t>.14&&t<f.last+.22){
@@ -105,7 +105,7 @@ function flowSpirit(f,spirit){
   ctx.lineTo(-size,size);ctx.closePath();ctx.clip();ctx.scale(face,1);ctx.translate(-x,-y);
   flowFrame(i,t,x,y,size,face);ctx.restore()
  }else flowFrame(i,t,x,y,size,face);
- for(let j=0;j<25;j++){
+ if(!lightPlay.active)for(let j=0;j<25;j++){
   let v=(j*.618+t*.87)%1,dx=Math.sin(j*13)*size*.6,dy=Math.cos(j*41)*size*.4;
   let px=x+dx-face*v*93,py=y+dy-98*v;
   if(j%4)ellipse(px,py,3+Math.sin(v*PI)*7,1+j%3,j%2?lit+'a7':low+'a3');
@@ -177,21 +177,35 @@ function flowBackdrop(f,view){
  let alpha=flowFade(t,last+.61,.15,.32);
  if(i===16)alpha*=1-.58*peakEase((t-.74)/.69)*peakEase((3.27-t)/.51);
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ if(lightPlay.active){
+  const spirit=spiritPath(f,view);
+  lightPlay.peak(f,spirit);
+  lightPlay.actors(()=>flowSpirit(f,spirit));
+  // 身法、四道拳影和既有的笔锋跟着出招动作。烟雾、火花等由场景光影统一绘制。
+  if([0,4,6,8,10,15].includes(i)){
+   inkFX.begin();
+   if(i===4||i===15)flowCharge(f,spirit);
+   else for(const b of f.bursts)if(t-b.at<.56)flowEcho(f,b,t-b.at);
+   inkFX.flush()
+  }
+  ctx.restore();return
+ }
  let shade=ctx.createRadialGradient(p.x,p.y-92,61,p.x,p.y-92,908/view.z);
  let eclipse=i===17?peakEase(t/.39)*peakEase((1.68-t)/.21):0;
  shade.addColorStop(0,'#0713234a');shade.addColorStop(.7,'#0b122887');shade.addColorStop(1,'#0b1028a8');
  ctx.save();ctx.globalAlpha*=alpha*.91;ctx.fillStyle=shade;ctx.fillRect(view.x-40,view.y-40,W/view.z+80,H/view.z+80);
  if(eclipse){ctx.fillStyle='#02051e';ctx.globalAlpha*=eclipse*.65;ctx.fillRect(view.x-40,view.y-40,W/view.z+80,H/view.z+80)}
  ctx.restore();
- flowGround(f);
- let spirit=spiritPath(f,view);
+ const spirit=spiritPath(f,view);
+ if(inkFX.begin())summonAura(f,spirit);
+ flowGround(f);inkFX.flush();
  flowSpirit(f,spirit);
- flowCharge(f,spirit);
+ inkFX.begin();flowCharge(f,spirit);
  for(let b of f.bursts){
   let age=t-b.at;
   if(age<.62)flowEcho(f,b,age)
  }
- ctx.restore()
+ inkFX.flush();ctx.restore()
 }
 function paintFlowFront(d){
  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
@@ -207,37 +221,63 @@ function flowNumber(m,amount,color){
  let damage=(f.numbers.get(m)?.damage||0)+amount;
  f.numbers.set(m,{damage,at:f.age,color})
 }
+// 血条优先留在角色上方。挑飞到顶栏附近时，沿外侧避开头像、名字与先出现的血条。
+function battleLabel(placed,x,y,half,bar=false){
+ const {x:cx,y:cy,z}=camera,margin=half+18/z;
+ const floor=cy+712/z,ceiling=cy+(bar?171:154)/z;
+ x=clamp(x,cx+margin,cx+W/z-margin);
+ y=clamp(y,ceiling,floor);
+ const gap=bar?49:44;
+ for(let step=0;step<=placed.length+1;step++){
+  for(const ty of step?[y-step*gap,y+step*gap]:[y]){
+   if(ty<ceiling||ty>floor||placed.some(r=>Math.abs(x-r.x)<half+r.half+8&&Math.abs(ty-r.y)<gap-1))continue;
+   const box={x,y:ty,half};placed.push(box);return box
+  }
+ }
+ return {x,y,half}
+}
 function paintFlowBars(d){
- let f=d.peakCast,rows=[];
- for(let m of d.foes){
-  let number=f.numbers?.get(m),dt=number?f.age-number.at:1;
+ const f=d.peakCast,rows=[],placed=[];
+ if(d.banner>0||d.rings.length)placed.push({x:camera.x+800/camera.z,y:camera.y+185/camera.z,half:(d.master?523:d.trip?317:232)/camera.z});
+ if(d.hits>1)placed.push({x:camera.x+1384/camera.z,y:camera.y+(d.trail?293:193)/camera.z,half:137/camera.z});
+ if(visions.some(v=>v.age<1.2))placed.push({x:camera.x+1410/camera.z,y:camera.y+(d.trail?377:292)/camera.z,half:157/camera.z});
+ for(const m of d.foes){
+  const number=f?.numbers?.get(m),dt=number?f.age-number.at:1;
   if(!m.hp&&dt>.58)continue;
-  let h=opponentHeight(m),top=m.y-h-24-(m.lift||0),w=m.master?79:58;
-  rows.push({m,number,dt,h,top,w})
+  const h=opponentHeight(m),bottom=m.y-(m.lift||0);
+  const pos=toScreen(m);
+  if(pos.x<-76||pos.x>W+76||pos.y<83||pos.y>H+camera.z*h)continue;
+  rows.push({m,number,dt,h,top:bottom-h-24,w:m.master?83:58})
  }
  rows.sort((a,b)=>b.top-a.top);
- let placed=[];
- for(let row of rows){
-  let {m,h,w,dt,number}=row;
-  let y=row.top;
-  for(let above of placed){
-   if(Math.abs(above.m.x-m.x)<w+above.w+85)y=Math.min(y,above.y-47)
-  }
-  row.y=y;placed.push(row);
-  ctx.save();ctx.translate(0,y+24+h-m.y);
+ for(const row of rows){
+  const {m,h,w,top}=row;
+  const offset=peakEase((camera.y+171/camera.z-top)/42)*(w+59);
+  const x=m.x+(m.x<runner.x?-1:1)*offset;
+  if(!m.hp)continue;
+  const at=battleLabel(placed,x,top,w,true);
+  ctx.save();ctx.translate(at.x-m.x,at.y+24+h-m.y);
   opponentBar(m,h);
-  if(dt<.58){
-   let side=m.x>camera.x+(W-229)/camera.z?-1:m.x<camera.x+229/camera.z?1:f.dir;
-   let x=m.x+side*(m.hp?w+43:1),ty=m.y-h-30-12*flowOut(dt/.4);
-   let sz=Math.round(26+9*(1-flowOut(dt/.19)));
-   ctx.globalAlpha*=1-peakEase((dt-.37)/.21);
-   ctx.font=sz+'px brush';ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.strokeStyle='#151627';ctx.lineWidth=6;
-   ctx.strokeText('−'+number.damage,x,ty);textAt('−'+number.damage,x,ty,sz,number.color)
-  }
   ctx.restore()
  }
- for(let m of d.foes){
-  if(m.hp&&m.wind>0&&m.wind/m.totalWind<.47)sign(m.aim.x,m.aim.y+47,'E 卸势',143,true)
+ for(const {m,w,number,dt,top} of rows){
+  if(dt>=.58)continue;
+  const side=m.x>camera.x+(W-229)/camera.z?-1:m.x<camera.x+229/camera.z?1:f.dir;
+  const {x,y}=battleLabel(placed,m.x+side*(m.hp?w+49:1),top-14-12*flowOut(dt/.4),40);
+  const size=Math.round(26+9*(1-flowOut(dt/.19)));
+  ctx.save();ctx.globalAlpha*=1-peakEase((dt-.37)/.21);
+  ctx.font=size+'px brush';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.strokeStyle='#151627';ctx.lineWidth=6;
+  ctx.strokeText('−'+number.damage,x,y);textAt('−'+number.damage,x,y,size,number.color);
+  ctx.restore()
  }
+ const warnings=[];
+ for(const m of d.foes){
+  if(m.hp&&m.wind>0&&m.wind/m.totalWind<.47&&!warnings.some(p=>dist(p,m.aim)<117)){
+   const y=Math.min(camera.y+701/camera.z,m.aim.y+47);
+   sign(m.aim.x,y,'E 卸势',143,true);
+   warnings.push(m.aim);placed.push({x:m.aim.x,y,half:73})
+  }
+ }
+ return placed
 }

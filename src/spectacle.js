@@ -104,28 +104,38 @@ function phoenixScene(f,screen){
  const dir=f.fireSide??=(screen(f.at).x<W*.43?-1:1);
  const x=(dir>0?275:W-275)-dir*(1-u)*521,y=326+(1-u)*179+Math.sin(t*6)*8;
  const k=playFrame('vermilionFlight',t),w=442+44*u;
- const beak=point(x+dir*w*.444,y-w*(.166+.014*Math.cos(k*PI/8)));
+ const beak=point(x+dir*w*.424,y+w*([100,100,101,102,106,107,108,109,111,110,109,108,107,104,103,101][k]/312-.5));
+ const goal=screen(f.at);if(!f.air)goal.y-=55;
+ if(lightPlay.active){
+  lightPlay.phoenix(f,beak,goal,x,y,dir);
+  lightPlay.actors(()=>drawFigure('vermilionFlight',k,x,y,w,dir,.5,.5));
+  return
+ }
+ phoenixLight(f,beak,goal,x,y,dir);
  halo(x,y,281,'#ff66196b');
  drawFigure('vermilionFlight',k,x,y,w,dir,.5,.5);
  if(t>.52&&t<.78)halo(beak.x,beak.y,49*sat((t-.52)*5),'#fffbaada');
  if(t>=.76&&t<1.96){
-  const goal=screen(f.at);if(!f.air)goal.y-=55;
   flameJet(beak,goal,t)
  }
 }
 function tigerScene(f,screen){
  let t=f.age,start=screen(f.origin),a=point(start.x,start.y-82),p=point(a.x-93,a.y);
  let size=sat(t*3.8)*sat((1.47-t)*2.4);
- halo(p.x,p.y,155*size,'#643f895e');
- drawFigure('tigerWind',playFrame('tigerWind',t),p.x,p.y,268*size,1,.5,.5);
- let line=[{...p,t:.25},...f.list.map((m,i)=>{let q=screen(m);return {x:q.x,y:q.y-(f.air?0:61),t:.65+.82*i/Math.max(1,f.list.length-1)}})];
+ if(!lightPlay.active){
+  halo(p.x,p.y,155*size,'#643f895e');
+  drawFigure('tigerWind',playFrame('tigerWind',t),p.x,p.y,268*size,1,.5,.5)
+ }
+ let line=[{...p,t:.25},...f.list.map((m,i)=>{let q=screen(f.marks[i]||m);return {x:q.x,y:q.y-(f.air?0:opponentHeight(m)*.48),t:.65+.82*i/Math.max(1,f.list.length-1)}})];
  let end=line.at(-1);
  line.push({x:end.x+(end.x>800?514:-514),y:end.y-118,t:end.t+.45});
+ if(lightPlay.active)lightPlay.tiger(f,line);
+ else thunderPounce(f,line);
  for(let i=1;i<line.length;i++){
   let b=line[i],a=line[i-1];if(t<a.t)break;
   let u=sat((t-a.t)/(b.t-a.t)),v=unit(a,b),dir=v.x>=0?1:-1;
-  let x=mix(a.x,b.x,u),y=mix(a.y,b.y,u)-102*Math.sin(PI*u);
-  if(t-b.t<.4){
+  let x=mix(a.x,b.x,u),y=mix(a.y,b.y,u)-408*u*(1-u);
+  if(!inkFX.ready&&t-b.t<.4){
    ctx.save();ctx.globalAlpha*=sat(1-(t-b.t)/.4);
    ctx.beginPath();ctx.moveTo(a.x,a.y);
    ctx.quadraticCurveTo((a.x+x)*.5,(a.y+y)*.5-91,x,y);
@@ -138,12 +148,12 @@ function tigerScene(f,screen){
   if(u<1){
    let w=425*sat((t-.23)*6);
    ctx.save();ctx.translate(x,y);ctx.rotate(v.y*dir*.27);
-   drawFigure('tigerRun',playFrame('tigerRun',t-.25),0,0,w,dir,.5,.53);
+   lightPlay.actors(()=>drawFigure('tigerRun',playFrame('tigerRun',t-.25),0,0,w,dir,.5,.53));
    ctx.restore()
    break
   }
  }
- for(let mark of f.marks){
+ if(!inkFX.ready)for(let mark of f.marks){
   let s=(t-mark.t)/.37;if(s>=1)continue;
   let {x,y}=screen(mark);if(!f.air)y-=60;
   halo(x,y,182*(1-s),'#e1bcffff');
@@ -162,11 +172,13 @@ function dragonScene(f,screen){
  const t=f.age,p=screen(f.origin),u=sat(t/.65),d=(t-.49)*1540;
  const x=clamp(p.x,362,1220),y=544-peakEase(u)*187;
  const dive=peakEase((t-.97)*1.22);
+ if(lightPlay.active)lightPlay.dragon(f,p,x,y,d*(f.air?1:camera.z));
+ else tideLight(f,p,x,y,d);
  ctx.save();ctx.globalAlpha*=sat((1.95-t)*2.6);
  ctx.translate(x+dive*184,y+dive*dive*302);ctx.rotate(-.18*(1-u)+dive*.63);
- drawFigure('azureRise',playFrame('azureRise',t),0,0,(390+112*u)*sat(t*4),1,.5,.5);
+ lightPlay.actors(()=>drawFigure('azureRise',playFrame('azureRise',t),0,0,(390+112*u)*sat(t*4),1,.5,.5));
  ctx.restore();
- for(const dir of [-1,1]){
+ if(!lightPlay.active)for(const dir of [-1,1]){
   if(d>0)breaker(p.x+dir*d,578,t,dir,1.17*sat(d/183));
   if(d>210)breaker(p.x+dir*(d-210),699,t+.18,dir,.73*sat((d-210)/200))
  }
@@ -175,11 +187,19 @@ function showApparitions(){
  for(let f of visions){
   let alpha=sat(Math.min(f.age*7,(f.life-f.age)*3.35));
   ctx.save();ctx.globalAlpha=alpha;
-  ctx.fillStyle=f.grand?'#06182533':'#06182523';ctx.fillRect(0,0,W,H);
+  if(!lightPlay.active&&(!f.air||!ult)){
+   ctx.fillStyle=f.grand?'#06182577':'#0618254f';ctx.fillRect(-32,-32,W+64,H+64)
+  }
   let screen=f.air?p=>point(p.x,p.y):toScreen;
   [phoenixScene,tigerScene,dragonScene][f.k](f,screen);
-  if(f.age<1.2){
-   ctx.globalAlpha*=sat((1.2-f.age)*3);ctx.translate(1421,duel?.trail?352:252);ctx.rotate(-.1);
+  ctx.restore()
+ }
+}
+function spiritTitles(){
+ for(let f of visions){
+  ctx.save();ctx.globalAlpha=sat(f.age*7);
+  if(f.age<1.2&&!(f.air&&ult)){
+   ctx.globalAlpha*=sat((1.2-f.age)*3);ctx.translate(1410+88*(1-flowOut(f.age/.23)),duel?.trail?377:292);ctx.rotate(-.1);
    ctx.drawImage(black,-150,-60,300,120);textAt(spiritNames[f.k],0,0,46,['#ffbe55','#eecfff','#94fbff'][f.k])
   }
   ctx.restore()
@@ -187,6 +207,7 @@ function showApparitions(){
 }
 function counterFlow(m){
  let d=duel;
+ for(const f of d.effects)if(f.label==='卸势')f.label='';
  if(guild.xp>=2){d.hp=Math.min(160,d.hp+12);impact(runner,'回风诀','#91ffb5',116)}
  d.riposte=.67;d.slowTime=.19;d.shock=8;runner.dir=Math.sign(m.x-runner.x)||runner.dir;
  d.effects.push({kind:'wind',x:runner.x,y:runner.y,end:point(m.x,m.y),life:.37,age:0,color:'#ffe38e'})
@@ -209,8 +230,16 @@ function taijiArt(d){
  }
  ctx.restore()
 }
-function clash(m,color,heavy){
+function clash(m,color,heavy,blocked=false){
  let d=duel;
+ if(inkFX.ready){
+  const h=m===runner?72:opponentHeight(m)*.48;
+  const angle=m===runner?(runner.dir>0?0:PI):Math.atan2(m.y-h-runner.y+79,m.x-runner.x);
+  const palette=color==='#5eeeda'||m===runner?qiInk:color===tones[1]?spiritInk[1]:['#53210e',color];
+  d.effects.push({kind:blocked?'block':'contact',x:m.x+(m===runner?43*runner.dir:0),y:m.y-h,floor:m.y,angle,heavy,
+   life:heavy?.42:.31,age:0,size:m===runner?58:heavy?104:68,palette,seed:d.hits+3});
+  return
+ }
  for(let i=0;i<(heavy?17:8);i++){
   d.effects.push({x:m.x,y:m.y,life:rand(.16,.43),age:0,kind:'spark',a:rand(0,TAU),len:rand(45,heavy?199:105),color:i%2?color:'#fff2b2'})
  }

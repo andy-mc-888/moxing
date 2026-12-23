@@ -165,9 +165,20 @@ function paintWayArrival(){
  if(t<1.18){
   let u=t/1.18,r=(jump?186:114)*flowOut(u*1.42);
   ctx.save();ctx.translate(p.x,p.y);ctx.globalAlpha=1-peakEase((u-.43)/.57);
+  if(!inkFX.reduced&&inkFX.begin()){
+   const q=inkFX;
+   q.ring(0,0,r*1.21,.37,t*3,'#075057','#affff3',.93,.7);
+   q.glow(0,-27,139,'#0fb8b4',.73*(1-u));
+   q.spray(0,-9,u,-PI/2,2.66,jump?261:132,3.6,-49,28,'#1a666d','#ffe8a7',1,8,11);
+   if(jump)for(const side of [-1,1]){
+    const tip=point(side*26,-296);
+    q.stroke(point(-side*121,5),point(side*197,-63),tip,42,'#0e6a75','#a8ffee',.94,t,side+5,.94,u*.83,flowOut(u*1.92))
+   }
+   q.flush()
+  }
   peakWheel(0,0,r,t*5,'#affff3',.36);
   halo(0,-52,97+119*u,'#55fbd7a2');
-  for(let j=0;j<(jump?33:16);j++){
+  for(let j=0;j<(inkFX.ready?7:jump?33:16);j++){
    let a=j*2.4+u*3.1,h=(73+8*(j%24))*u;
    let x=Math.cos(a)*r*.83,y=Math.sin(a)*r*.26-h;
    path([point(x,y+22*(1-u)),point(x,y)],j%2?'#9bfde5ad':'#ffe5a6ce',2);

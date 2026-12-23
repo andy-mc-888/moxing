@@ -70,12 +70,6 @@ kbd{font:600 18px system-ui;border:1px solid;border-radius:4px;min-width:32px;pa
 .choice span{margin-left:auto;font:22px 'Songti SC',serif}
 .choice:disabled{cursor:default;filter:grayscale(.89) brightness(.75);transform:none}
 #talk{position:absolute;inset:0;cursor:pointer}
-#box{position:absolute;bottom:45px;left:130px;width:1340px;min-height:222px;padding:36px 110px 50px 235px;animation:appear .25s}
-#face{position:absolute;top:28px;left:43px;width:161px;height:161px;border-radius:50%;border:2px solid #795539;box-shadow:0 0 0 4px #eedfc4,0 0 0 5px #997551}
-#who{font:39px brush;color:#9d301b;letter-spacing:4px;margin-bottom:12px}
-#line{font:bold 29px/1.52 'Songti SC',serif;letter-spacing:1px}
-#next{position:absolute;right:39px;bottom:25px;font:25px brush;color:#8e291b}
-#skip{position:absolute;top:42px;left:46px;padding:10px 18px;color:ivory;background:#231e19c9;font:23px brush;letter-spacing:3px}
 #results{font:bold 28px/1.8 'Songti SC',serif;margin:15px auto 33px}
 #panel .links button{font-size:26px}
 #portrait{display:none}
@@ -152,7 +146,7 @@ button:disabled{opacity:.56;pointer-events:none}
 #upgrade{border:1px solid #96713b;background:#282019;color:#ffe8ab;font:30px brush;width:278px;height:61px;box-shadow:inset 0 0 0 3px #302615,inset 0 0 0 4px #d0ac6c}
 #itinerary{color:#9e361c;font-size:24px}
 .brief .goal{margin:12px 0 8px;line-height:1.36}
-#box:not([hidden]),#panel>.brief,#results,.hangar,.contracts button{animation:inkIn .32s ease-out both}
+#panel>.brief,#results,.hangar,.contracts button{animation:inkIn .32s ease-out both}
 .contracts button:nth-child(2){animation-delay:.055s}
 .contracts button:nth-child(3){animation-delay:.11s}
 @keyframes inkIn{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
@@ -277,6 +271,7 @@ button:disabled{opacity:.56;pointer-events:none}
 .guild .victory p{margin:9px auto;font-size:21px}
 .guild .victory{padding-top:22px}
 /*GUILD-STYLE*/
+/*MOTION-STYLE*/
 </style>
 <body>
 <div id="back"></div>
@@ -287,15 +282,21 @@ button:disabled{opacity:.56;pointer-events:none}
 <canvas id="logo" width="1290" height="622" aria-label="墨行 · 空战"></canvas>
 <div class="tagline"><i></i>长空泼墨　千里护航<i></i></div>
 <button class="stroke" id="start">启程</button>
-<div class="links"><button id="guideBtn"></button><b></b><button id="windBtn">御风试飞</button><b></b><button id="mapBtn"></button></div>
+<div class="links trials"><button id="windBtn" aria-keyshortcuts="F">御风试飞<kbd>F</kbd></button><b></b><button id="artsBtn" aria-keyshortcuts="V" title="演示十八种绝学 (V)">十八式演招<kbd>V</kbd></button></div>
+<div class="links"><button id="guideBtn"></button><b></b><button id="mapBtn"></button></div>
 <nav id="coverNav" aria-label="封面画卷"></nav>
 </section>
 <nav id="rides" aria-label="试飞换式" hidden></nav>
 <section id="talk" hidden>
-<button id="skip">跳过对话  »</button>
+<button id="skip">跳过对话 <span>»</span></button>
+<header id="chapter"></header>
 <div id="box" class="paper">
-<canvas id="face" width="322" height="322"></canvas>
-<div id="who"></div><div id="line"></div><button id="next"></button>
+<div id="bust"><canvas id="face" width="382" height="340" aria-hidden="true"></canvas></div>
+<div id="speech" aria-live="polite">
+<div class="speaker"><span id="who"></span><small id="roleName"></small></div>
+<div id="line"></div>
+</div>
+<div id="leaves" aria-hidden="true"></div><button id="next"></button>
 </div></section>
 <nav id="portNav" hidden><button id="goHome">主界面</button><button id="jianghu">江湖 N</button><button id="dojo">武场 K</button><button id="travel">出城</button><button id="warp">传送 P</button><button id="book">委托簿</button><button id="bag">行囊 B</button><button id="garage">御风阁</button></nav>
 <nav id="tools">

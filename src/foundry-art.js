@@ -25,7 +25,7 @@ function skyStrip(x,y,w,h,str,size=23,c=cream,font='serif',selected=false){
 function paintCloudSea(){
  let t=sky,p=skyWorld(),x=sat((p.x+10800)/21600),y=sat((p.y+9100)/18200);
  let drift=clock*9;
- ctx.drawImage(imgs.tianCloud,-26-x*309+Math.sin(clock*.12)*15,-4-y*191,1976,1112);
+ ctx.drawImage(prepared(imgs.tianCloud),-26-x*309+Math.sin(clock*.12)*15,-4-y*191,1976,1112);
  // 北侧的云影偏冷，南侧的晚霞偏暖。
  let tint=ctx.createLinearGradient(0,0,0,H);
  tint.addColorStop(0,'rgba(0,88,146,'+(.29-y*.28)+')');

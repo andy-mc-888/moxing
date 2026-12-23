@@ -2,10 +2,11 @@
 let peakBook=null;
 function openPeakBook(i=duel?.trail?.here.i??equippedPeak()?.i??0){
  if(!duel)clearRoute();
- peakScreen('peakBook');
+ peakScreen('peakBook');warmArt('flowCourt',keeperStride(i));
  peakBook={i,age:0,shine:0,tip:'',tipTime:0};tickPeakBook(0)
 }
 function bookPick(i){
+ warmArt(keeperStride(i));
  peakBook.i=i;peakBook.shine=0;peakBook.tipTime=0;
  tone(392+i*19,.19,.024);tickPeakBook(0)
 }

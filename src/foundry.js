@@ -51,7 +51,7 @@ function startSkyForge(higher){
  hero.x=474;hero.y=332;hero.wing=point(342,403);
  guild.vaultSeen|=forgeMask(start.i);
  guild.vaultCleared|=forgeMask(entranceForge);saveGuild();
- $('back').className='dim';$('back').style.backgroundImage='url('+imgs.tianCloud.src+')';
+ sceneEdges('tianCloud');
  $('world').style.cursor='default';mode='talk';dlg=0;ending=false;
  lines=first?[
   ['青羽 · 孔雀翎','沈砚，看云上！那座驿站还在发求救信号。天机坊的匠人，明明一百年前就失踪了。'],

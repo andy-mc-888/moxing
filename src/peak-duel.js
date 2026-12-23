@@ -137,14 +137,14 @@ function peakPulse(d,f,n){
  recordPeakBeat(f,n,from,hits);
  if(last)d.shock=Math.max(d.shock,6)
 }
-function recordPeakBeat(f,n,from,hits){
+function recordPeakBeat(f,n,from,hits,silent=false){
  let center=point(f.hero.x,f.hero.y);
  if(!hits.length){
   let p=f.i===11&&n<3?f.marks[n]:point(center.x+f.dir*160,center.y);
   hits.push({...p,start:p,end:p,height:62,empty:true})
  }
  f.bursts.push({n,at:f.age,from,hits,center});
- flowChord(f,n)
+ if(!silent)flowChord(f,n)
 }
 function advancePeakSkill(d,dt){
  d.peakWait=Math.max(0,d.peakWait-dt);

@@ -6,6 +6,13 @@ const moveColors=['#ffe3a0','#ff9945','#60ffec','#97fafa','#ddafff','#72ffae','#
 const threats=['守住稻种','夺回收条','拦下接应的盗伙','护住药材','守住头春茶','守住藏经阁','保卫关桥','夺回家书','击退探子','护住引路灯','捉拿伪令使','掩护戏班','保住借种名册','解救窑工','护住桥碑','救出纤夫','击退茶盗','应对雪夜伏击'];
 function startDuel(training=false,trip=null,entry=null){
  if(outside&&trip?.kind!==0||mode!=='port'||training&&errand)return;
+ changeArtScene();
+ warmArt('fastWalk','ironWalk','shenPunch','shenFaces','shenIdle','shenWard','toolsBag','skillIcons',
+  'shenPalm','shenKick','shenLeap','fastPalm','ironFist','shenRun','shenToward','shenAway');
+ if(!trip)warmArt(towns[city].art,'windGate');
+ if(equippedPeak())warmArt(keeperStride(equippedPeak().i));
+ warmSpirits();
+ if(artBudget>64*1024*1024)warmArt('keeperIcons','mountaltar','flowCourt');
  wayFlash=null;
  if(trip){
   trip.returnPoint??=point(runner.x,runner.y);
@@ -46,7 +53,9 @@ function duelBack(){
  if(active&&errand)flashGround('按 F 重新挑战　·　按 M 查看任务')
 }
 function impact(p,label,color,r=0,life=.58,kind='ring'){
- duel.effects.push({x:p.x,y:p.y,label,color,r,life,age:0,kind,dir:runner.dir})
+ const f={x:p.x,y:p.y,label,color,r,life,age:0,kind,dir:runner.dir,side:p===runner&&label.startsWith('−')?-runner.dir:0};
+ duel.effects.push(f);
+ return f
 }
 function pushMartial(p,v,d){
  if(duel?.trail){trailMove(p,v,d);return}
@@ -64,6 +73,7 @@ function martialAction(i,aim){
  if(!target&&d.trail&&(i===2||i===5))target=runner;
  if(!target||i>=4&&(d.peakCast||visions.some(f=>f.age<1.45)))return;
  if(d.peakCast)d.peakCast.freeHands=true;
+ if(!d.trip&&!d.master)d.banner=0;
  let v=unit(runner,target),c=moveColors[i];
  runner.dir=Math.sign(v.x)||runner.dir;
  d.cd[i]=intervals[i]-(i===3?.2*guild.tonics[1]:0);d.recover=i===0?.22:i===1?.44:.3;d.pose=d.moveTime=d.recover;d.move=i;
@@ -92,8 +102,10 @@ function palmContact(d){
  d.palm=null;d.contactLeft=d.pose;
  let foes=d.foes.filter(m=>m.hp>0),c=moveColors[i];
  let r=[157,213,0,183][i];
- impact(runner,i===3?moves[i]:'',c,r,.33,'arc');
+ const arc=impact(runner,i===3?moves[i]:'',c,r,i===0?.26:.36,'arc');
+ arc.swing=i===3?3:i===1?2:sequence;arc.heavy=i===1;arc.dir=dir;
  for(let m of foes)if(dist(m,runner)<r&&(i===3||(m.x-runner.x)*dir>=-36)){
+  arc.landed=true;
   martialStrike(m,[sequence===0?29:21,45,0,34][i],[0,.57,0,.31][i],i===0?7:39,c)
  }
  tone(i?244:176,.2,.05,68,'triangle')
@@ -132,6 +144,18 @@ function tickDuel(dt){
  for(let f of d.effects)f.age+=dt;
  d.effects=d.effects.filter(f=>f.age<f.life);
  if(d.trail)rangeTick(d,dt);
+ else if(!inkFX.reduced){
+  // 敌人聚近才推镜，边缘仍留出角色与预警的位置。
+  let fit=1.41,top=runner.y-128,bottom=runner.y;
+  for(const m of d.foes)if(m.hp){
+   top=Math.min(top,m.y-opponentHeight(m)-(m.lift||0));bottom=Math.max(bottom,m.y);
+   fit=Math.min(fit,659/(Math.abs(m.x-runner.x)+99))
+  }
+  const z=Math.max(1.1,Math.min(fit,548/(bottom-top)));
+  d.zoom=mix(d.zoom||1.1,z,1-Math.exp(-dt*(z<d.zoom?7:3.8)));
+  const y=Math.max(bottom-716/d.zoom,Math.min(runner.y-504/d.zoom,top-184/d.zoom));
+  d.lookY=mix(d.lookY??y,y,1-Math.exp(-dt*8))
+ }
  if(d.wait>0){
   d.wait-=dt;
   if(d.wait<=0){
@@ -205,40 +229,48 @@ function schoolFighter(m,h){
 }
 function duelScene(){
  let d=duel;
- ctx.save();ctx.translate(d.shock*Math.cos(clock*110),d.shock*Math.sin(clock*95));
+ ctx.save();if(!inkFX.reduced)ctx.translate(d.shock*Math.cos(clock*110),d.shock*Math.sin(clock*95));
  if(!d.trail){ctx.fillStyle='#2f160d26';ctx.fillRect(0,0,W,H)}
  showHelpers(d);
+ if(d.peakCast||visions.length||d.effects.length||d.guard||d.riposte||d.palm){
+  if(lightPlay.begin('ground',clock))lightPlay.melee(d)
+ }
  if(d.peakCast)flowBackdrop(d.peakCast,camera);
  if(visions.length){ctx.save();ctx.resetTransform();showApparitions();ctx.restore()}
+ postureArt(d);
  paintKeeperWarnings(d);
  for(let m of d.foes)if(m.wind>0&&m.hp){
   let a=m.aim,r=m.radius;
-  ellipse(a.x,a.y,r,r*.78,'#c12c1e4a');ellipse(a.x,a.y,r,r*.78,'#a32c14',3);
+  ellipse(a.x,a.y,r,r*.78,'#c12c1e41');ellipse(a.x,a.y,r,r*.78,'#a32c14',inkFX.ready?1.5:3);
   let t=m.wind/m.totalWind;ellipse(a.x,a.y,r*t,r*t*.78,'#ffefae',5);
-  if(t<.47&&!d.peakCast)sign(a.x,a.y+47,'E 卸势',143,true)
  }
  // 守峰神兽体型大，近身时以肩背处作为遮挡分界，始终看得清沈砚出拳与卸势。
- const depth=a=>a.peakBoss?a.y-peakBodyHeight(a)*.8:a===runner&&(d.pose||d.riposte)?a.y+65:a.y;
- for(let a of [...d.foes,runner].sort((a,b)=>depth(a)-depth(b))){
-  ctx.save();
-  if(a===runner){
-   if(d.guard||d.riposte)taijiArt(d);
-   if(d.guard)halo(a.x,a.y-47,77,'#5de2d65a');
-   let form=flowStance(d);
-   if(d.inv&&!form&&Math.sin(clock*37)<0)ctx.globalAlpha=.65;
-   if(d.riposte>.29||!form&&(d.guard||d.pose||!a.step))drawMartialHero(d,a);
-   else if(form)drawFlowHero(d.peakCast,form);
-   else groundPerson(a,0,a.dir,128);
-   if(d.guard)ellipse(a.x,a.y-54,77,79,'#b9f5e1ac',2);
-   ellipse(a.x,a.y,39,8,'#0a7858b0',2)
-  }else if(a.hp||a.dead){
-   if(a.lift)ctx.translate(0,-a.lift);opponentArt(a);
+ lightPlay.composite(()=>{
+  const depth=a=>a.peakBoss?a.y-peakBodyHeight(a)*.8:a===runner&&(d.pose||d.riposte)?a.y+65:a.y;
+  for(let a of [...d.foes,runner].sort((a,b)=>depth(a)-depth(b))){
+   ctx.save();
+   if(a===runner||a.hp)lightPlay.body(a.x,a.y,a===runner?141:opponentHeight(a),undefined,a.lift||0);
+   if(a===runner){
+    if(d.guard||d.riposte)taijiArt(d);
+    if(d.guard)halo(a.x,a.y-47,77,'#5de2d65a');
+    let form=flowStance(d);
+    if(d.inv&&!form&&!visions.length&&!d.riposte&&!inkFX.reduced&&Math.sin(clock*33)<0)ctx.globalAlpha=.78;
+    if(d.riposte>.29||!form&&(d.guard||d.pose||!a.step))drawMartialHero(d,a);
+    else if(form)drawFlowHero(d.peakCast,form);
+    else groundPerson(a,0,a.dir,128);
+    if(d.guard)ellipse(a.x,a.y-54,77,79,'#b9f5e1ac',2);
+    ellipse(a.x,a.y,39,8,'#0a7858b0',2)
+   }else if(a.hp||a.dead){
+    if(a.lift)ctx.translate(0,-a.lift);opponentArt(a);
+   }
+   ctx.restore()
   }
-  ctx.restore()
- }
+ });
  paintFlowFront(d);
+ duelStrikes(d);
  for(let f of d.effects){
   if(f.kind==='spark'||f.kind==='crack'){clashArt(f,f.age/f.life);continue}
+  if(inkFX.ready&&(f.kind!=='arc'||f.swing!=null))continue;
   let t=f.age/f.life,x=f.x,y=f.y-60,r=f.r*Math.sqrt(t);
   ctx.save();ctx.globalAlpha=1-t**2;
   if(f.kind==='wind'){
@@ -275,21 +307,17 @@ function duelScene(){
    ellipse(0,0,r*.58,r*.58,'#ffe5a1',4)
   }else if(r)ellipse(x,y,r,.71*r,f.color,6);
   ctx.restore();
-  if(f.label){
-   let sz=f.r?37:29,top=y-95-t*65;
-   ctx.save();ctx.globalAlpha=1-t*t;ctx.font=sz+'px brush';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=6;ctx.strokeStyle=ink;
-   ctx.strokeText(f.label,x,top);textAt(f.label,x,top,sz,f.color);ctx.restore()
-  }
  }
+ lightPlay.finish();
+ if(visions.length){ctx.save();ctx.resetTransform();spiritTitles();ctx.restore()}
  townEffects();paintRings();
- if(d.peakCast)paintFlowBars(d);
+ const labels=paintFlowBars(d);
+ duelCaptions(d,labels);
  ctx.restore()
 }
 function duelHud(){
  let d=duel;
- ctx.drawImage(black,-22,0,514,150);textAt('沈砚',67,53,38,cream,'left');
- textAt(d.hp+' / 160',328,53,23,cream,'center','serif');
- ctx.fillStyle='#715148';ctx.fillRect(67,89,326,16);ctx.fillStyle='#5bc5a4';ctx.fillRect(67,89,326*d.hp/160,16);
+ martialHealth(d);
  ctx.drawImage(black,518,0,559,134);textAt(d.trail?trailRegion(d.trail.here.i)+' · '+d.title:d.title+'　'+d.wave+' / '+d.total,800,47,34);
  textAt(d.trail?ridgeStatus(d.trail):'WASD 移动　·　红圈收拢时按 E 反击',800,89,20,'#ffdb89','center','serif');
  sign(1250,d.trail?40:61,'Esc 暂停',206);
@@ -300,15 +328,8 @@ function duelHud(){
    textAt(guardians[city][0]+'　'+d.info,800,173,22,cream,'center','serif')
   }else sign(800,192,'第 '+iz[d.wave-1]+' 阵',313,true)
  }
- supplyHud();
- if(d.hits>1)sign(1350,d.trail?314:219,d.hits+' 连击',215,true);
+ martialShelf(d);supplyHud();
+ comboRibbon(d);
  paintPeakControls(d);
  if(d.trail)sign(383,158,'P  传送',170);
- for(let i=0;i<7;i++){
-  let x=252+i*182,cd=d.cd[i],y=818;
-  if(i>=4&&visions.length)cd=Math.max(cd,1.45-visions.at(-1).age);
-  ctx.drawImage(cd?black:portRed,x-92,y-64,184,128);
-  textAt(moveKeys[i],x,y-23,21,cream,'center','serif');textAt(cd?cd.toFixed(1)+'s':moves[i],x,y+15,30,cd?'#e8caa4':'#fff5d5');
-  path([point(x-57,y+43),point(x-57+114*(1-cd/intervals[i]),y+43)],moveColors[i],4)
- }
 }
