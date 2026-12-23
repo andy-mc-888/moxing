@@ -76,15 +76,6 @@ try {
 const covers = Object.entries(JSON.parse(read("art/covers/sources.json"))).map(([file, {title}]) => ({
   title, url: resource("assets/covers/" + path.parse(file).name + ".webp")
 }))
-page = page.replace("/*COVERS*/", () => JSON.stringify(covers))
-for (const key of ["field", "night", "town", "burst"]) {
-  const file = key === "burst" ? key : "sky" + key
-  page = page.replace("@" + key + "@", resource("assets/" + file + ".webp"))
-}
-for (const file of images) {
-  const key = file.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
-  page = page.replace("@" + key + "@", resource("assets/" + file + ".webp"))
-}
 const copyright = read("assets/fonts/OFLz.txt").split("\n")[0]
 const license = read("assets/fonts/OFL.txt").replaceAll("--", "—")
 page = page.replace("<!--LICENSE-->", () => "<!--\n" + copyright + "\n" + license + "\n-->")
@@ -93,10 +84,10 @@ const art = {}
 for (const file of fs.readdirSync("assets/actors").filter(file => file.endsWith(".json")).sort()) {
   Object.assign(art, JSON.parse(read("assets/actors/" + file)))
 }
-const flows = { flowCourt: resource("assets/motion-art/court.webp") }
-for (const key of Object.keys(art)) flows[key] = resource("assets/actors/" + key + ".webp")
-page = page.replace("/*MOTION*/", () =>
-  "Object.assign(assets," + JSON.stringify(flows) + ");\nconst figures=" + JSON.stringify(art) + ";")
+const files = {field: "skyfield", night: "skynight", town: "skytown", burst: "burst", flowCourt: "motion-art/court"}
+for (const name of images) files[name] = name
+for (const key of Object.keys(art)) files[key] = "actors/" + key
+page = page.replace("/*MOTION*/", () => JSON.stringify(art))
 if (web) {
   page = page.replace(/<style>([\s\S]*?)<\/style>/, (_, css) =>
     '<link rel="stylesheet" href="' + emit("game.css", css) + '">')
@@ -106,7 +97,18 @@ if (web) {
     const url = emit("game.js", js)
     return '<script src="' + url + '" onerror="loadFailed()"></script>'
   })
-  page = page.replace("<body>", () => "<body>" + read("src/loading.html").replace("@cover@", covers[0].url))
 }
+// 让浏览器边读边加载图片。单文件版的图片数据不再参与脚本解析。
+const loading = read("src/loading.html")
+  .replace("@count@", Object.keys(files).length + 1)
+  .replace("@title@", covers[0].title)
+  .replace("@cover@", covers[0].url)
+const library = [
+  ...covers.slice(1).map(({title,url}) => '<img alt="" data-cover="' + title + '" data-src="' + url + '">'),
+  ...Object.entries(files).map(([key, name]) =>
+    '<img alt="" decoding="async" data-asset="' + key + '" src="' + resource("assets/" + name + ".webp") + '">')
+]
+page = page.replace("<body>", () => "<body>\n" + loading)
+  .replace("<!--LIBRARY-->", () => library.join("\n"))
 fs.writeFileSync(output, page)
 console.log(output)

@@ -306,9 +306,13 @@ button:disabled{opacity:.56;pointer-events:none}
 <div id="shade" hidden><section class="paper" id="panel"></section></div>
 </main>
 <div id="portrait">横屏体验更佳 · 推荐使用键盘和鼠标</div>
+<div hidden id="library">
+<!--LIBRARY-->
+</div>
 <script>
-const coverPages=/*COVERS*/
-const assets={mountaltar:"@mountaltar@",tianCloud:"@tianCloud@",tianPalaces:"@tianPalaces@",starDeck:"@starDeck@",teaSky:"@teaSky@",ironSky:"@ironSky@",jadeWall:"@jadeWall@",redWall:"@redWall@",snowWall:"@snowWall@",rocksFall:"@rocksFall@",verges:"@verges@",paving:"@paving@",crags:"@crags@",soil:"@soil@",wildprops:"@wildprops@",shancloud:"@shancloud@",peaks:"@peaks@",apron:"@apron@",realm:"@realm@",bamboo:"@bamboo@",pass:"@pass@",lantern:"@lantern@",port:"@port@",river:"@river@",cover:coverPages[0].url,field:"@field@",night:"@night@",town:"@town@",burst:"@burst@"}
-/*MOTION*/
+const coverPages=Array.from(document.querySelectorAll('[data-cover]'),image=>({
+  title:image.dataset.cover,url:image.dataset.src||image.getAttribute('src')
+}))
+const figures=/*MOTION*/;
 /*GAME*/
 </script></body></html>

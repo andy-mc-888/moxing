@@ -1,22 +1,29 @@
 <style>
-#loading{position:fixed;inset:0;z-index:100;background:#f3e6d4 url("@cover@") left center/cover no-repeat;display:grid;align-items:center}
-#loading section{margin-left:7vw;width:32vw;text-align:center;color:#30251c;font:clamp(16px,2vw,32px) Songti SC,STSong,serif;text-shadow:0 1px 5px #fff}
+#loading{position:fixed;inset:0;z-index:100;background:#f3e6d4;display:grid;align-items:center}
+#loading img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+#loading section{position:relative;margin-left:5vw;width:32vw;text-align:center;color:#30251c;font:clamp(16px,2vw,32px) Songti SC,STSong,serif;text-shadow:0 1px 5px #fff}
 #loading strong{display:block;font-size:3em;letter-spacing:.12em;margin-bottom:.35em}
 #loading progress{display:block;margin:.7em auto;width:75%;height:.42em;accent-color:#a62916}
 #loading button{margin-top:.75em;background:#a62916;color:#fff;padding:.4em 1em;border:0;font:inherit;cursor:pointer}
 </style>
 <div id="loading">
+  <img alt="" data-cover="@title@" data-asset="cover" fetchpriority="high" src="@cover@">
   <section>
     <strong>墨行</strong>
     <div id="loadStatus" role="status">正在载入江湖…</div>
-    <progress id="loadProgress" aria-label="游戏资源"></progress>
+    <progress id="loadProgress" value="0" max="@count@" aria-label="游戏资源"></progress>
     <button hidden id="retryLoad" onclick="location.reload()">重新载入</button>
+    <noscript>请用浏览器打开游戏并允许 JavaScript 运行。</noscript>
   </section>
 </div>
 <script>
-function loadFailed() {
-  document.getElementById('loadStatus').textContent = '加载失败，请检查网络'
+function loadFailed(message) {
+  document.getElementById('loadStatus').textContent = message || '游戏脚本未能载入'
   document.getElementById('loadProgress').hidden = true
   document.getElementById('retryLoad').hidden = false
 }
+function countLoaded(event) {
+  if (event.target.dataset?.asset) document.getElementById('loadProgress').value++
+}
+document.addEventListener('load', countLoaded, true)
 </script>
