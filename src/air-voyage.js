@@ -3,7 +3,7 @@ let voyage=null;
 const currentLeg=()=>jobs[job].legs[voyage.leg];
 const flightBeastColors=['#fc5a22','#28b3ce','#625abe','#16a6b7','#e8448a','#da8c25'];
 const routeTrials={
- gates:['穿越云门','风门'],light:['三色引灯','风灯'],guard:['伴飞领航','领航机'],
+ gates:['穿越云门','风门'],light:['三色引灯','风灯'],guard:['伴飞领航','领航舟'],
  salvage:['打捞失物','物资'],lens:['云中取景','真影']
 };
 function voyageEncounter(){
@@ -85,7 +85,7 @@ function voyageStep(dt){
 function settleVoyage(){
  let v=voyage,j=jobs[job],gift='';
  if(escortJob(job)){
-  guild.escortRuns++;gift=job===16?'护航符 × 4　修缮匣 × 3':'修缮匣 × 5　护航符 × 5　松烟墨 × 3';
+  guild.escortRuns++;gift=job===16?'护航符 × 4　回气匣 × 3':'回气匣 × 5　护航符 × 5　松烟墨 × 3';
   stock[2]+=job===16?3:5;stock[3]+=job===16?4:5;
   if(job===17)stock[4]+=3
  }else if(j.valley){
@@ -187,7 +187,7 @@ function spellBolt(b,dt){
   bolts.push({...b,vx:-b.vy,vy:b.vx,life:1.71},{...b,vx:b.vy,vy:-b.vx,life:1.71})
  }
 }
-// 抢回飘散的镖旗，或在交战中替失速的镖机领航。首领波专注于躲避轰击。
+// 抢回飘散的镖旗，或在交战中替落后的镖舟领航。首领波专注于躲避轰击。
 function startConvoyOrder(){
  let v=voyage,guard=v.within===2;
  let count=job===17?4:3;

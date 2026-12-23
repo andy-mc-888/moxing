@@ -211,7 +211,7 @@ function paintRuneBoard(q){
  }
  ctx.restore()
 }
-// 战机飞到阵眼上方时，在机翼前保留一枚小标记，防止镜面和星印被机体挡住。
+// 沈砚飞过阵眼时，在身前补画一枚标记，让玩家看清脚下的镜面和星印。
 function runeFocus(q){
  if(q.done)return;
  let i=nearestRune(q);

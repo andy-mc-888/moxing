@@ -2,7 +2,7 @@
 const stallPoint=point(1590,870);
 const nearStall=()=>outside&&dist(runner,stallPoint)<105;
 const wareNames=[...tradeNames,'青羽扇','绣玉囊','紫晶镜'];
-const wareEffects=['四城货栈也收购','四城货栈也收购','四城货栈也收购','持有时航速 +8%','持有时僚机威力 +24%','持有时锁定距离 +70'];
+const wareEffects=['四城货栈也收购','四城货栈也收购','四城货栈也收购','持有时航速 +8%','持有时青羽威力 +24%','持有时锁定距离 +70'];
 const shopPeople=[
  ['临水茶客','guestTea',0,'山里新茶到货了么？我这把扇子可是从海边带来的。'],
  ['织金娘子','guestWeaver',1,'一寸锦，一寸金。带两匹好绢去灯河，定能换个好价。'],

@@ -26,6 +26,7 @@ async function init(){
   black=paintStrip(600,135,'#161816')
   logo()
   home()
+  if(location.hash==="#wind")startRehearsal()
   if (loading) {
     $('stage').inert = false
     loading.remove()

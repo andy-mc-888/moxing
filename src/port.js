@@ -337,7 +337,7 @@ function paintPort(){
  if(errand){
   prepHud();msg=groundHint();active=ready()||beatNear()||errand.kind==='duel';
  }else if(hangarNear()){
-  msg='F  进入机库　·　整备战机';active=true
+  msg='F  进入御风阁　·　整备起飞';active=true
  }else if(nearBoard()){msg='F  揭榜 · 山海悬赏录 / 世界难题榜';active=true
  }else if(nearStall()){msg='F  '+(guild.shop?'招呼客商':'开张 · 江南商行');active=true
  }else if(routeTo!=null){

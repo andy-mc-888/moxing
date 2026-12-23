@@ -33,7 +33,7 @@ const scripts = [
   "air-voyage.js", "outposts.js", "inn.js", "elixirs.js", "herbs.js",
   "summit-layout.js", "trails.js", "summit-chart.js", "summit-art.js", "waypoints.js",
   "waypoint-map.js", "peak-arts.js", "peak-duel.js", "peak-artwork.js", "peak-motion.js",
-  "peak-effects.js", "peak-ritual.js", "peak-stage.js", "peak-book.js", "garage.js",
+  "peak-effects.js", "peak-ritual.js", "peak-stage.js", "peak-book.js", "wind.js", "garage.js",
   "cinema.js", "journey.js", "patterns.js", "keepsakes.js", "masters.js",
   "spectacle.js", "guild-art.js", "foundry-map.js", "foundry.js", "foundry-puzzles.js",
   "foundry-combat.js", "foundry-art.js", "foundry-rune-art.js", "foundry-chart.js", "init.js",
@@ -41,7 +41,7 @@ const scripts = [
 const images = [
   "port", "river",
   "realm", "bamboo", "pass", "lantern",
-  "depot", "apron",
+  "apron",
   "peaks",
   "crags",
   "soil", "wildprops", "shancloud", "jadeWall", "redWall",
@@ -75,7 +75,7 @@ try {
 
 let coverURL
 for (const key of ["cover", "field", "night", "town", "burst"]) {
-  const file = key === "burst" ? key : "sky" + key
+  const file = key === "cover" ? "skywind" : key === "burst" ? key : "sky" + key
   const url = resource("assets/" + file + ".webp")
   if (key === "cover") coverURL = url
   page = page.replace("@" + key + "@", url)

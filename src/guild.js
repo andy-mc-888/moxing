@@ -25,8 +25,8 @@ const mountainBeasts=[2,1,2,0,1,3,0,2,3,0,1,2,0,1,3,2,0,3];
 const banditNames=['青巾客','铁衣客','飞砂客'];
 const tradeNames=['云茶','绢帛','药材'];
 const tradePrice=[[38,17,28],[14,32,25],[36,37,43],[31,44,16]];
-const runeNames=['朱雀灵印','玄甲机身','踏风翼','奔雷拳谱'];
-const runeEffects=['空战灵术 +8%','机身耐久 +15','飞行速度 +4%','地面伤害 +7%'];
+const runeNames=['朱雀灵印','玄甲护身','踏风翼','奔雷拳谱'];
+const runeEffects=['空战灵术 +8%','空战气血 +15','飞行速度 +4%','地面伤害 +7%'];
 const titles=['连绵十八山','万里镖局','江南商行','百草药谷','山海悬赏录','天机坊'];
 const escortCrew=()=>Math.min(6,guild.escort,guild.crew);
 const escortBonus=i=>escortJob(i)?escortCrew()*16:0;
@@ -61,7 +61,7 @@ function sidePanel(content,section=-1,caption=''){
 function openJianghu(){
  if(duel||outside||mode!=='port')return;
  let counts=[bits18(guild.seen|guild.won)+' / 18 山',guild.escortRuns+' 趟',guild.trades+' 笔',fullSatchel()+' 株',guild.hunts+' 令',guild.vaultRounds+' 次'];
- let details=['采药寻宝，守峰传承','极难空战，长途护镖','驿道开店，客商来往','空中斗兽，采露炼丹','四城揭榜，追凶云上','驾机解阵，空战夺印'];
+ let details=['采药寻宝，守峰传承','极难空战，长途护镖','驿道开店，客商来往','空中斗兽，采露炼丹','四城揭榜，追凶云上','御风解阵，空战夺印'];
  let html='<div class="guildCards">'+titles.map((title,i)=>sideButton('tab '+i,'<i>'+['山','镖','商','药','赏','铸'][i]+'</i><div><b>'+title+'</b><small>'+details[i]+'</small></div><em>'+counts[i]+'</em>')).join('')+'</div>';
  sidePanel(html+'<footer>四城常设　·　可重复挑战　｜　'+(errand?'已保留委托「'+jobs[job].name+'」':'按 N 或 Esc 返回城镇')+'</footer>')
 }

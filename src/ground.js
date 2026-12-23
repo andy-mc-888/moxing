@@ -60,7 +60,7 @@ function burstAt(p,color='#f5b534'){
 }
 function startErrand(stage=0){
  clearRoute();closePanel();
- let [kind,label,title]=plan()[stage]||['ready','机库','整备完毕，前往机库'];
+ let [kind,label,title]=plan()[stage]||['ready','御风阁','整备完毕，前往御风阁'];
  let coords=[[570,411],[1017,575],[686,670]];
  if(kind==='order'){
   coords=[[553,575],[754,448],[965,642]];
@@ -74,7 +74,7 @@ function startErrand(stage=0){
  errand={stage,kind,label,title,time:0,found:0,carrying:false,misses:0,index:1,joined:false,
   items:coords.map(([x,y])=>({x,y,done:false}))};
  if(kind==='chase'||kind==='escort')errand.moving={...errand.items[0]};
- flashGround(ready()?'整备完成　·　前往机库':iz[stage]+'　'+title,2.25);
+ flashGround(ready()?'整备完成　·　前往御风阁':iz[stage]+'　'+title,2.25);
  townBackground();checkpoint();tone(392,.35);tone(587,.42,.05,587,'sine',.15)
 }
 function completeStep(){
@@ -145,7 +145,7 @@ function tickTown(dt){
 }
 function groundHint(){
  let a=errand;
- if(ready())return hangarNear()?'F  进入机库　·　整备起飞':'跑到东北方机库　·　H 引路　·　到门口按 F';
+ if(ready())return hangarNear()?'F  进入御风阁　·　整备起飞':'跑到东北方御风阁　·　H 引路　·　到门口按 F';
  if(a.kind==='duel')return 'F  '+threats[job]+'　·　左键连拳　右键重击　E 卸势';
  if(a.kind==='timing')return beatNear()?'指针进入金色区按 F 或点击　'+a.found+' / 3':'前往中央的「'+a.label+'」　·　靠近后按节拍操作';
  if(a.kind==='haul')return (a.carrying?'送往东侧交货点':'到西侧取货')+'　·　已送达 '+a.found+' / 2';
@@ -158,10 +158,10 @@ function errandInfo(){
  let a=errand;
  if(guildFlight(job)){
   let j=jobs[job],idx=a.leg||0;
-  $('panel').innerHTML='<h2 class="orn"><i></i>'+j.name+'<i></i></h2><div id="results">'+j.legs.map((l,i)=>(i<idx?'✓ ':i===idx?'◆ ':'◇ ')+l.name).join('　')+'<br>机库起飞　·　'+(j.count-flightSegment(j,idx))+' 波待战　·　分段存档<br><em>放弃会清除这次的航段进度。</em></div><button class="stroke" id="keep">前往机库</button><div class="links"><button id="cancelJob">放弃本次委托</button></div>';
+  $('panel').innerHTML='<h2 class="orn"><i></i>'+j.name+'<i></i></h2><div id="results">'+j.legs.map((l,i)=>(i<idx?'✓ ':i===idx?'◆ ':'◇ ')+l.name).join('　')+'<br>御风阁起飞　·　'+(j.count-flightSegment(j,idx))+' 波待战　·　分段存档<br><em>放弃会清除这次的航段进度。</em></div><button class="stroke" id="keep">前往御风阁</button><div class="links"><button id="cancelJob">放弃本次委托</button></div>';
   $('shade').hidden=false;return
  }
- $('panel').innerHTML='<h2 class="orn"><i></i>'+jobs[job].name+'<i></i></h2><div id="results">'+plan().map((p,i)=>(i<a.stage?'✓　':i===a.stage?'◆　':'◇　')+p[2]).join('<br>')+'<br>◇　前往东北方机库，驾驶战机起飞<br><em>'+groundHint()+'</em></div><button class="stroke" id="keep">'+(ready()?'前往机库':'继续任务')+'</button><div class="links"><button id="cancelJob">放弃本次委托</button></div>';
+ $('panel').innerHTML='<h2 class="orn"><i></i>'+jobs[job].name+'<i></i></h2><div id="results">'+plan().map((p,i)=>(i<a.stage?'✓　':i===a.stage?'◆　':'◇　')+p[2]).join('<br>')+'<br>◇　前往东北方御风阁，御风启程<br><em>'+groundHint()+'</em></div><button class="stroke" id="keep">'+(ready()?'前往御风阁':'继续任务')+'</button><div class="links"><button id="cancelJob">放弃本次委托</button></div>';
  $('shade').hidden=false
 }
 function visitGarage(){
@@ -197,10 +197,10 @@ function glowRing(p,r,active){
 function drawDepot(){
  let x=hangarDoor.x,active=ready()||hangarNear()||runner.dest?.action==='garage';
  ellipse(x,324,113,18,'#422e1c52');
- ctx.drawImage(imgs.depot,x-132,193,264,149);
+ fitFigure('windGate',0,x,326,264,132);
  for(let s of [-1,1])halo(x+s*50,281,19+Math.cos(clock*4)*3,'#ff922ad9');
  if(duel)return;
- sign(x,211,ready()?'机库 · 待命':'H　机库',188,active);
+ sign(x,211,ready()?'御风阁 · 待命':'H　御风阁',188,active);
  glowRing(hangarDoor,48,active);
  if(ready()&&!hangarNear()){
   let a=unit(runner,hangarDoor),length=dist(runner,hangarDoor);
@@ -298,6 +298,6 @@ function prepHud(){
 
 function itinerary(){
  let steps=plan();
- return steps[0][1]+'　›　'+steps[1][1]+'　›　地面交手　›　机库起飞'
+ return steps[0][1]+'　›　'+steps[1][1]+'　›　地面交手　›　御风阁起飞'
 }
 for(let p of [...plans,...relays.slice(1)])p.push(['duel','交手','击退拦路的江湖客']);

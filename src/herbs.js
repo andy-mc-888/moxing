@@ -5,7 +5,7 @@ const rarePrice=[15,16,19,22,26,30];
 const recipes=[
  ['长春丹','回春额外恢复 6 点气血'],
  ['御风丹','踏风冷却缩短 0.2 秒'],
- ['归海丹','回澜额外修复战机与护送目标各 5 点']
+ ['归海丹','回澜额外恢复沈砚气血和护送目标的耐久各 5 点']
 ];
 const mountainFlora=i=>[i%3*2,1+2*((i+Math.floor(i/3))%3)];
 const floraLabel=i=>mountainFlora(i).map(n=>rareNames[n]).join('、');

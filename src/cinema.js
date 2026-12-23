@@ -37,15 +37,10 @@ function drawCinema(){
  let rise=out?glide(ramp(.52,.98)):1-glide(ramp(.04,.48));
  let x=out?452+1550*rush:-380+1200*rush;
  let w=out?540-215*rise:350+140*rush;
- let gearHeight=(tier()===0?.295:.229)*w;
- let base=718-gearHeight;
+ let base=552;
  let pitch=out?-.32*Math.sin(rise*PI):-.12*rise;
- let y=base-rise*494+Math.sin(37*t)*(1-rise)*1.4;
+ let y=base-rise*403+Math.sin(t*4)*(1-rise)*9;
  ctx.drawImage(imgs.apron,0,0,W,H);
- for(let i=0;i<31;i++){
-  let px=(i*191+2300*(1-rush))%1700;
-  ellipse(px,772+(i%2)*65,13,4,'#ffe799');halo(px,772+(i%2)*65,25,'#ffa336ad')
- }
  let speed=out?ramp(.17,.81):1-u;
  for(let i=0;i<30;i++){
   let l=100+i%7*95,xx=(i*497+3100*(1-rush))%2130;
@@ -65,18 +60,9 @@ function drawCinema(){
  }
  if(!out||u>.19){
   ctx.save();ctx.globalAlpha=out?ramp(.19,.32):1;
-  let extension=1-glide(clamp(rise/.28,0,1));
-  if(extension>0){
-   ctx.save();ctx.translate(x,y);ctx.rotate(pitch);
-   for(let k of [-.3,.22]){
-    let q=point(k*w-gearHeight*(1-extension)*.52,gearHeight*extension);
-    path([point(k*w,12),q],ink,9);
-    path([point(k*w,12),q],'#cdad73',3);
-    ellipse(q.x,q.y,16,16,ink);ellipse(q.x,q.y,7,7,'#ccaf82')
-   }
-   ctx.restore()
-  }
-  jet(0,x,y,w,1,pitch,false,'#ff9b31',.44+speed*1.8);
+  ctx.save();ctx.translate(x,y);ctx.rotate(pitch);
+  modelArt(ctx,currentRide(),0,0,w,w*.55);
+  ctx.restore();
   ctx.restore();
   for(let i=0;i<45;i++){
    let f=(i*.742+clock*1.3)%1,s=x-140-520*f;
@@ -95,7 +81,7 @@ function drawCinema(){
  }
  ctx.drawImage(black,358,32,884,158);
  textAt((out?'启航':'归航')+'　·　'+(film.skyRoute?'云上天机坊':job?jobs[job].name:names[chosenChapter]),800,91,52);
- textAt(towns[city].name+'机库　　'+models[tier()]+'　Lv.'+rank(),800,144,24,'#ffe2a6','center','serif');
+ textAt(towns[city].name+'御风阁　　'+rideName(currentRide())+'　Lv.'+rank(),800,144,24,'#ffe2a6','center','serif');
  sign(1380,821,'空格 · 跳过',244);
  path([point(0,896),point(1600*u,896)],'#eec264',8)
 }

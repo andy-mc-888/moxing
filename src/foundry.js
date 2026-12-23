@@ -3,20 +3,20 @@ let sky=null;
 function foundryDesk(message=''){
  makeFoundry();
  let camp=forgeCamp().name,layer=guild.vaultRounds+(forgeTaken(heartForge)?0:1);
- let info='<div class="postcard">'+guildIcon('tianPalaces',4,293,250)+'<div><h3>云上天机坊<span class="stamp">第 '+layer+' 层</span></h3><p>二十五座机殿悬在云海之上。驾驶战机击退机关兽，穿行阵眼，解开四方星印，重启天枢炉心。</p><strong>星印 '+sealCount()+' / 4　机殿 '+forgeCount(guild.vaultLoot)+' / 25　暗匣 '+forgeCount(guild.secretLoot,12)+' / 12</strong><small>空中驻点　'+camp+'　·　机芯 '+guild.cores+' 枚</small></div></div>';
- info+='<div class="rowActions">'+sideButton('foundry',guild.vaultSeen?'前往机库 · 续飞':'前往机库 · 启航',false,'redBtn')+sideButton('workbench','异宝淬炼')+sideButton('exchange','机芯换宝')+(forgeTaken(heartForge)?sideButton('descend','下一层'):'')+'</div>';
+ let info='<div class="postcard">'+guildIcon('tianPalaces',4,293,250)+'<div><h3>云上天机坊<span class="stamp">第 '+layer+' 层</span></h3><p>二十五座机殿悬在云海之上。御风击退机关兽，穿行阵眼，解开四方星印，重启天枢炉心。</p><strong>星印 '+sealCount()+' / 4　机殿 '+forgeCount(guild.vaultLoot)+' / 25　暗匣 '+forgeCount(guild.secretLoot,12)+' / 12</strong><small>空中驻点　'+camp+'　·　机芯 '+guild.cores+' 枚</small></div></div>';
+ info+='<div class="rowActions">'+sideButton('foundry',guild.vaultSeen?'前往御风阁 · 续飞':'前往御风阁 · 启航',false,'redBtn')+sideButton('workbench','异宝淬炼')+sideButton('exchange','机芯换宝')+(forgeTaken(heartForge)?sideButton('descend','下一层'):'')+'</div>';
  let note=errand?'已保留当前委托「'+jobs[job].name+'」。探索天机坊后可继续。':'M 空域图　·　Shift 循航　·　飞近机关按 F　·　C 看提示';
  sidePanel(info+'<footer>'+(message||note)+'</footer>',5,'天机坊 · 空战解谜')
 }
 const coreOffers=[
  [2,'应急药箱','回春丸 × 4　醒神茶 × 2'],
- [3,'护航补给','修缮匣 × 4　护航符 × 4　松烟墨 × 2'],
+ [3,'护航补给','回气匣 × 4　护航符 × 4　松烟墨 × 2'],
  [5,'四灵异宝','四种淬炼材料各 2 件']
 ];
 function coreDesk(msg=''){
  let s='<div class="dispatch">'+guildIcon('toolsBag',5,68,65)+'持有 '+guild.cores+' 枚机芯　·　炉心印 '+Math.min(3,guild.vaultRounds)+' / 3</div>';
  s+=coreOffers.map(([n,title,desc],i)=>'<div class="sideRow"><div><b>'+title+'</b><small>'+desc+'</small></div>'+sideButton('relic '+i,'兑换 · '+n+' 机芯',guild.cores<n,'redBtn')+'</div>').join('');
- sidePanel(s+'<footer>'+(msg||'炉心印每重提升战机耐久 20 点、地面招式伤害 6%。前三层各得一印。')+'</footer>',5,'天机坊 · 换宝')
+ sidePanel(s+'<footer>'+(msg||'炉心印每重提升空战气血 20 点、地面招式伤害 6%。前三层各得一印。')+'</footer>',5,'天机坊 · 换宝')
 }
 function exchangeCore(i){
  let [n,title]=coreOffers[i];if(guild.cores<n)return;
@@ -29,7 +29,7 @@ function exchangeCore(i){
 function nextFoundry(confirm){
  if(!forgeTaken(heartForge))return;
  if(confirm){enterFoundry(true);return}
- sidePanel('<div class="victory"><b>前往下一层</b><p>从机库起飞后，本层尚未开启的宝匣不再保留。所得宝物和永久强化照常保留。</p><p>新一层的谜题会变化，飞行机关兽和风暴也会更强。</p></div>'+sideButton('deeper','前往机库',false,'redBtn')+sideButton('tab 5','再探本层'),5)
+ sidePanel('<div class="victory"><b>前往下一层</b><p>从御风阁启程后，本层尚未开启的宝匣不再保留。所得宝物和永久强化照常保留。</p><p>新一层的谜题会变化，飞行机关兽和风暴也会更强。</p></div>'+sideButton('deeper','前往御风阁',false,'redBtn')+sideButton('tab 5','再探本层'),5)
 }
 function enterFoundry(higher=false){
  if(mode!=='port'||outside||duel)return;
@@ -39,7 +39,7 @@ function enterFoundry(higher=false){
 }
 function startSkyForge(higher){
  makeFoundry();
- // 在机库取消整备不消耗上一层。真正起飞才换层。
+ // 在御风阁取消整备不消耗上一层。真正起飞才换层。
  if(higher&&forgeTaken(heartForge)){
   for(let key of ['vaultSeals','vaultLoot','secretLoot','vaultSeen','vaultCleared','vaultCamp'])guild[key]=0
  }
@@ -54,10 +54,10 @@ function startSkyForge(higher){
  $('back').className='dim';$('back').style.backgroundImage='url('+imgs.tianCloud.src+')';
  $('world').style.cursor='default';mode='talk';dlg=0;ending=false;
  lines=first?[
-  ['青羽 · 僚机','沈砚，看云上！那座驿站还在发求救信号。天机坊的匠人，明明一百年前就失踪了。'],
-  ['沈砚 · 飞墨一号','是旧日的引航灯。炉心停了，四方守兽把归航的路封死了。我们去把星印找齐。'],
-  ['青羽 · 僚机','先飞近南门驿的铜镜，按 F 让光照到玉环。解开第一座机殿后，按 M 选航向，按住 Shift 循航。']
- ]:[['青羽 · 僚机','已抵达'+start.name+'。'+(forgeTaken(heartForge)?'天枢已经重明。剩下的云外暗匣还在等我们。':hearthOpen()?'四印已齐。去天枢炉心，把机关城唤醒。':'已取 '+sealCount()+' 枚星印。按 M 看空域图，按住 Shift 飞向标记的机殿。')]];
+  ['青羽 · 孔雀翎','沈砚，看云上！那座驿站还在发求救信号。天机坊的匠人，明明一百年前就失踪了。'],
+  ['沈砚 · 御风少年','是旧日的引航灯。炉心停了，四方守兽把归航的路封死了。我们去把星印找齐。'],
+  ['青羽 · 孔雀翎','先飞近南门驿的铜镜，按 F 让光照到玉环。解开第一座机殿后，按 M 选航向，按住 Shift 循航。']
+ ]:[['青羽 · 孔雀翎','已抵达'+start.name+'。'+(forgeTaken(heartForge)?'天枢已经重明。剩下的云外暗匣还在等我们。':hearthOpen()?'四印已齐。去天枢炉心，把机关城唤醒。':'已取 '+sealCount()+' 枚星印。按 M 看空域图，按住 Shift 飞向标记的机殿。')]];
  $('talk').hidden=false;showLine()
 }
 function enterForgeAirspace(){
@@ -140,10 +140,10 @@ function winSkyRoom(r){
   guild.vaultRounds++;guild.ore=guild.ore.map(q=>q+6);stock[2]+=6;stock[3]+=6;
   t.prize='天枢重明　·　四方归位'
  }else if(start){
-  stock[2]+=3;stock[4]+=2;t.prize='引航灯已亮　·　修缮匣 × 3　松烟墨 × 2'
+  stock[2]+=3;stock[4]+=2;t.prize='引航灯已亮　·　回气匣 × 3　松烟墨 × 2'
  }else{
   guild.ore[r.i%4]++;stock[2]++;
-  t.prize=(r.seal>=0?skySchools[r.seal]+'印　':'')+'银铢 +'+pay+'　机芯 × '+cores+'　'+myths[r.i%4][1]+' × 1　修缮匣 × 1'
+  t.prize=(r.seal>=0?skySchools[r.seal]+'印　':'')+'银铢 +'+pay+'　机芯 × '+cores+'　'+myths[r.i%4][1]+' × 1　回气匣 × 1'
  }
  saveGoods();credit(pay);t.loot+=pay;forgeRefill();
  t.victory=boss?3:2.43;t.noteTime=0;t.puzzle=null;t.alarms=[];bolts=[];bannerTime=0;
@@ -194,7 +194,7 @@ function skyPause(lost=false){
  let main=lost?sideButton('restore','从驻点复飞',false,'redBtn'):sideButton('explore','继续飞行',false,'redBtn');
  let leave=(!lost&&t.room&&!t.victory)?sideButton('undock','退出此阵'):'';
  let title=lost?'迫降 · '+forgeCamp().name:'天机坊 · '+r.name;
- let msg=lost?'战机失去动力。已取得的宝物、星印和击退的守卫均保留。':'WASD 飞行　Shift 循航　F 操作　C 提示　M 空域图';
+ let msg=lost?'沈砚气血耗尽。已取得的宝物、星印和击退的守卫均保留。':'WASD 飞行　Shift 循航　F 操作　C 提示　M 空域图';
  $('panel').innerHTML='<section class="guild"><div class="victory"><b>'+title+'</b><p>星印 '+sealCount()+' / 4　·　机芯 '+guild.cores+'　·　本次所得 '+t.loot+' 银铢</p><p>'+msg+'</p><p>J 连射　右键封印　1 / 2 / 3 换灵　Q 招式　E 泼墨</p><p>驻点　'+forgeCamp().name+'　·　未解开的阵法会在离开后重置</p></div><div class="rowActions">'+main+leave+sideButton('leaveForge','返航')+'</div></section>';
  $('shade').hidden=false
 }
@@ -212,7 +212,7 @@ function skyPanelAction(op){
 }
 function foundryTriumph(){
  resetInputs();overlay='treasury';
- let sign=guild.vaultRounds<=3?'炉心印第 '+guild.vaultRounds+' 重　·　战机耐久 +20　地面伤害 +6%':'炉心印已圆满';
- $('panel').innerHTML='<section class="guild"><div class="victory">'+guildIcon('tianPalaces',4,229,181)+'<b>天枢重明</b><p>四枚星印飞入炉心。百年前匠人留下的引航灯，终于照亮了回家的云路。</p><p>银铢 +2188　机芯 × 12　四灵异宝各 × 6<br>修缮匣 × 6　护航符 × 6</p><p>'+sign+'</p></div><div class="rowActions">'+sideButton('explore','继续探云',false,'redBtn')+sideButton('leaveForge','返航')+'</div></section>';
+ let sign=guild.vaultRounds<=3?'炉心印第 '+guild.vaultRounds+' 重　·　空战气血 +20　地面伤害 +6%':'炉心印已圆满';
+ $('panel').innerHTML='<section class="guild"><div class="victory">'+guildIcon('tianPalaces',4,229,181)+'<b>天枢重明</b><p>四枚星印飞入炉心。百年前匠人留下的引航灯，终于照亮了回家的云路。</p><p>银铢 +2188　机芯 × 12　四灵异宝各 × 6<br>回气匣 × 6　护航符 × 6</p><p>'+sign+'</p></div><div class="rowActions">'+sideButton('explore','继续探云',false,'redBtn')+sideButton('leaveForge','返航')+'</div></section>';
  guildThumbnails();$('shade').hidden=false
 }

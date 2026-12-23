@@ -110,7 +110,7 @@ function forgeHeading(){
  v.boost=steer?1.86:1.42;
  return v
 }
-// 空域坐标和战机画面坐标分开。镜头平移时，墨墙、尾迹和飞墨留在原地。
+// 空域坐标与沈砚的屏幕坐标分开。镜头平移时，墨墙、尾迹和飞墨留在原地。
 function panSky(dx,dy){
  if(!dx&&!dy)return;
  sky.scroll.x+=dx;sky.scroll.y+=dy;

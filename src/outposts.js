@@ -9,9 +9,9 @@ const mathBoardData=[
  {title:'灯河城的灯阵',question:'灯河城要把 5 排灯笼摆成方阵。每排比上一排多 4 盏，第一排 12 盏。五排一共有多少盏？',answer:100,hint:'先写出五排的数量，再求总和。'}
 ];
 const mathRewards=[
- {silver:1200,supplies:[[0,3],[2,2]],ore:2,cores:1,text:'回春丸 × 3　·　修缮匣 × 2　·　灵材 × 2　·　天机芯 × 1'},
+ {silver:1200,supplies:[[0,3],[2,2]],ore:2,cores:1,text:'回春丸 × 3　·　回气匣 × 2　·　灵材 × 2　·　天机芯 × 1'},
  {silver:1500,supplies:[[1,3],[3,2]],ore:3,cores:1,text:'醒神茶 × 3　·　护航符 × 2　·　灵材 × 3　·　天机芯 × 1'},
- {silver:1800,supplies:[[2,3],[4,2]],ore:3,cores:2,text:'修缮匣 × 3　·　松烟墨 × 2　·　灵材 × 3　·　天机芯 × 2'},
+ {silver:1800,supplies:[[2,3],[4,2]],ore:3,cores:2,text:'回气匣 × 3　·　松烟墨 × 2　·　灵材 × 3　·　天机芯 × 2'},
  {silver:2200,supplies:[[0,4],[1,3]],ore:4,cores:3,text:'回春丸 × 4　·　醒神茶 × 3　·　灵材 × 4　·　天机芯 × 3'}
 ];
 const mathSolved=()=>!!guild.mathSolved?.[city];
@@ -114,17 +114,17 @@ function bountyDesk(){
  let s='<div class="travelRow">'+towns.map((t,n)=>sideButton('toPost '+n,t.name+' · '+guild.boards[n]+' 令',n!==city&&!!errand,n===city?'chosen':'')).join('')+'</div>';
  s+='<div class="postcard">'+guildIcon('celestial',k,286,226)+'<div><h3>'+j.name+'<span class="stamp">第 '+(1+guild.boards[city]%3)+' 令</span></h3><p>'+d.issuer+'　·　'+d.opening+'</p><p>'+a[1]+'　·　'+a[2]+'</p><strong>三段空战 · '+j.count+' 波　赏银 '+j.pay+'　异宝 × 3　历练 +1</strong></div></div>';
  s+='<div class="mathBoard teaser"><h3>世界难题榜 <span class="stamp">'+(mathSolved()?'已解':'本城一题')+'</span></h3><p>若能解出这道题，双手奉上极其丰厚的奖励。</p><strong>'+ (mathSolved()?'本城榜题已完成':'五年级思维题 · 需要两到三步推理') +'</strong>'+sideButton('math',mathSolved()?'查看已领取奖励':'尝试解题',false,'redBtn')+'</div>';
- return s+'<div class="rowActions">'+(nearBoard()?sideButton('hunt','揭榜 · 前往机库',!!errand,'redBtn'):sideButton('post','前往城内悬赏榜',!!errand,'redBtn'))+'</div>'
+ return s+'<div class="rowActions">'+(nearBoard()?sideButton('hunt','揭榜 · 前往御风阁',!!errand,'redBtn'):sideButton('post','前往城内悬赏榜',!!errand,'redBtn'))+'</div>'
 }
 function valleyDesk(){
  return '<div class="postcard">'+guildIcon('celestial',0,280,222)+'<div><h3>云上采药<span class="stamp">六波试炼</span></h3><p>药舟要飞过青崖、丹霞和玉泉。避开毕方的火羽，跟随药灯收集云露，最后击退守谷大鹏。</p><p>飞近灵草即可采集。每多收四株，结算多得一瓶云露。</p><strong>赏银 335　·　灵草 6 株起　·　云露 3 瓶起</strong></div></div>'+
- '<div class="rowActions">'+sideButton('valley','入谷 · 前往机库',!!errand,'redBtn')+sideButton('alchemy','云露丹房')+sideButton('shelf','山珍丹房')+'</div><small>现有灵草 '+guild.herb+' 株　·　云露 '+guild.dew+' 瓶　·　十八山药材 '+(fullSatchel()-guild.herb)+' 株</small>'
+ '<div class="rowActions">'+sideButton('valley','入谷 · 前往御风阁',!!errand,'redBtn')+sideButton('alchemy','云露丹房')+sideButton('shelf','山珍丹房')+'</div><small>现有灵草 '+guild.herb+' 株　·　云露 '+guild.dew+' 瓶　·　十八山药材 '+(fullSatchel()-guild.herb)+' 株</small>'
 }
 function flightDesk(k){
  let s=k===1?escortDesk():k===3?valleyDesk():bountyDesk();
  let hint=errand?'正在执行「'+jobs[job].name+'」。保留进度，完成或放弃后再接下一单。':
   k===1?'每段三道镖令须完成两道。每段结束自动存档，失利可从该段重新起飞。':
-  k===3?'通关采药可反复挑战，丹房炼成的丹药能持续强化战机。':
+  k===3?'通关采药可反复挑战，丹房炼成的丹药能持续提升御风术。':
   '每城有三道轮换悬赏。可点城名沿驿道赶路，走到榜前按 F 揭榜。';
  sidePanel(s+'<footer>'+hint+'</footer>',k,k===4?towns[city].name+' · 山海悬赏录':'')
 }

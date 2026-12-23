@@ -156,7 +156,7 @@ function paintSkyChart(msg=''){
  }else what=skyDone(goal)?'已开启':'机芯、异宝与松烟墨';
  textAt(what,x,467,21,skyJade,'center','serif');
  path([point(1203,505),point(1498,505)],'#d8b87589',1.5);
- for(let [i,[color,label]] of [[skyGold,'金框　四方星台'],[skyJade,'青框　机殿已开'],['#ffab83','红标　战机位置'],[cream,'点选机殿或暗匣定向']].entries()){
+ for(let [i,[color,label]] of [[skyGold,'金框　四方星台'],[skyJade,'青框　机殿已开'],['#ffab83','红标　沈砚位置'],[cream,'点选机殿或暗匣定向']].entries()){
   textAt(label,x,548+i*48,22,color,'center','serif')
  }
  skyStrip(997,817,256,67,'取消循航',26,cream,'brush');
@@ -199,7 +199,7 @@ function skyHud(){
  let t=sky,r=t.room||t.nearest,q=t.puzzle;
  ctx.save();
  if(t.victory)paintGateOpening();
- ctx.drawImage(black,-65,-5,593,143);statusBar(42,46,'战机',hero,'#d44c35');
+ ctx.drawImage(black,-65,-5,593,143);statusBar(42,46,'沈砚',hero,'#d44c35');
  textAt('机芯 '+guild.cores+'　　机殿 '+forgeCount(guild.vaultLoot)+' / 25　　暗匣 '+forgeCount(guild.secretLoot,12)+' / 12',42,87,21,skyGold,'left','serif');
  let title=q?(q.kind==='compass'?'天枢兽王':r.name)+' · '+runeNamesSky[q.kind]:'天机坊 · '+r.name;
  let desc=q?runeSchool[q.kind]:t.victory?'引航灯重明':t.interlude?'空中阵眼正在浮现':t.focus?'驶入机殿':

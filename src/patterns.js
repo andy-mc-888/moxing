@@ -1,4 +1,4 @@
-// 末波领机在头几轮落弹时有护盾。落点只在预警开始时取样，留出移动与冲刺时间。
+// 末波领队在头几轮落弹时有护盾。落点只在预警开始时取样，留出移动与冲刺时间。
 function openShield(m){
  let rounds=4+Math.min(2,airGrade());
  raid={leader:m,age:0,drop:0,rounds,remaining:rounds*1.44+1.15,bombs:[]};
@@ -96,9 +96,10 @@ function drawPattern(m){
   for(let j=0;j<v.count;j++)ellipse(m.x+(j-(v.count-1)/2)*14,m.y+49,5,5,j<v.index?'#62474c':'#ffde6c')
  }
 }
-// 高阶战机迎战成组来袭的增援。保留原任务的首领和追捕目标顺序。
+// 御风等级越高，赶来增援的追兵越多。保留原任务的首领和追捕目标顺序。
 function formation(){
- let types=[...(job?jobs[job].waves:waves[ch])[wave]];
+ let lines=rehearsal?['wm','gaw','B']:job?jobs[job].waves:waves[ch];
+ let types=[...lines[wave]];
  if(rank()>=6)types.push(wave===1?'a':'m');
  if(rank()>=12)types.push(wave===0?'g':'a');
  if(rank()>=15&&wave===2)types.push('m','w');
