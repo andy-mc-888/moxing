@@ -177,6 +177,13 @@ async function pack(dir,name,spec) {
   return result
 }
 async function main(){
+  if(!requested.length||requested.includes('covers')){
+    fs.mkdirSync('assets/covers',{recursive:true})
+    for(const file of Object.keys(read('art/covers/sources.json'))){
+      await sharp('art/covers/'+file).webp({quality:94,smartSubsample:true,effort:5})
+        .toFile('assets/covers/'+path.parse(file).name+'.webp')
+    }
+  }
   fs.mkdirSync(out,{recursive:true})
   for(const group of fs.readdirSync('art').sort()){
     const dir=path.join('art',group),layout=path.join(dir,'sheets.json')

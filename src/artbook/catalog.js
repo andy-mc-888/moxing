@@ -84,7 +84,9 @@ for (const [id, name, story, action] of [
   ['crow','机关隼','拦路先锋','掠空'], ['bat','魇蝠','紫翼追兵','振翅'],
   ['tortoise','玄铁兽舟','披甲迎敌','划桨'], ['citadel','玄天号','山君的虎首楼船','破云']
 ]) entry('御风',name,story,'skyway',[['飞行原画',id+'.png'],[action,id+'-move.gif']])
-entry('御风','御笔凌云','封面与城中入口','skyway',[['封面','cover.png'],['御风阁','gate.png']])
+entry('御风','长空画卷','主界面 · 水墨轮播','covers',
+  Object.entries(require('../../art/covers/sources.json')).map(([file,art])=>[art.title,file]))
+entry('御风','御笔凌云','早期封面与城中入口','skyway',[['初稿','cover.png'],['御风阁','gate.png']])
 entry('御风','旧版对照','旧版飞机 · 原画留存','fleet',[
   ['飞墨与机群','skycast.png'],['赤霄 · 青鸾 · 金凰','planes.png'],['玉麟 · 紫蛟 · 天枢','elite.png']
 ])

@@ -10,12 +10,14 @@ const webp = bytes => 'data:image/webp;base64,' + bytes.toString('base64')
 const layouts = {}, sources = { 'shen/anchor.png': load('art/shen/anchor.json') }
 
 for (const group of fs.readdirSync('art')) {
-  if (!fs.existsSync('art/'+group+'/sheets.json')) continue
-  const sheets = load('art/'+group+'/sheets.json')
-  const packed = load('assets/actors/'+group+'.json')
-  for (const [name, spec] of Object.entries(sheets)) {
-    layouts[group+'/'+spec.src] = {...spec, ...packed[name], name}
+  if (fs.existsSync('art/'+group+'/sheets.json')) {
+    const sheets = load('art/'+group+'/sheets.json')
+    const packed = load('assets/actors/'+group+'.json')
+    for (const [name, spec] of Object.entries(sheets)) {
+      layouts[group+'/'+spec.src] = {...spec, ...packed[name], name}
+    }
   }
+  if (!fs.existsSync('art/'+group+'/sources.json')) continue
   for (const [file, record] of Object.entries(load('art/'+group+'/sources.json'))) {
     sources[group+'/'+file] = {
       prompt:record.prompt, refs:record.refs.map(ref => path.posix.join('art',group,ref))
