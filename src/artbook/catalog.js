@@ -73,6 +73,9 @@ entry('百物','行旅','山路 · 四城 · 江南商行','wares',[
   ['行囊随身物','supplies.png'],['货品','wares.png'],['摊位与器物','civics.png'],['宝箱与奖励','chest.png'],
   ['开启传承宝匣','opening.gif',true]
 ])
+entry('御风','水墨战机','沈砚 · 追击、破阵与护航','airframes',[
+  ['玄燕 · 追风','swallow.png'],['白虎 · 破阵','fang.png'],['鲲鹏 · 护航','roc.png']
+])
 for (const [id, name, move, level] of [
   ['brush','飞墨','御笔',1], ['sword','赤霄','御剑',3], ['crane','青鸾','乘鹤',6],
   ['bird','金凰','机关木凤',9], ['kirin','玉麟','麒麟踏云',12], ['dragon','紫蛟','驭龙',15], ['kun','天枢','负星神鲲',18]

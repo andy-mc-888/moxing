@@ -87,9 +87,9 @@
   },
   "gate.png": {
     "refs": [
-      "../../assets/depot.webp"
+      "gate-base.png"
     ],
-    "prompt": "Edit this isolated Chinese building sprite in place. Exact front view, same 16:9 canvas, transparent background, same carved teal tile roof, gilded winged cloud emblem, red lanterns, stair line and proportions. Only change the aircraft in the middle of the dark opening. Remove the machine entirely. Floating just inside the doorway, illuminated like an auspicious artifact in a quiet Daoist temple, place one horizontal giant traditional Chinese calligraphy brush, with black lacquer shaft and two gold rings, elegantly tapered ivory bristles and a sharply pointed black tip aimed to the right. One vermilion tassel is tied to the left end, and a single curling golden cloud supports it. The brush occupies most of the dark doorway and sits completely within it, clear against the background. No text, no wings on brush, no people. Distinctly hand-painted and clean. Preserve all transparency outside the building, including below it."
+    "prompt": "请对这张横版游戏的御风阁建筑透明原画做一处小的局部修改。保留原画全部造型、宽高比例、青瓦、正脊、翘檐、金翅圆徽、灯笼、红柱、旗子、木格窗、金色包边和透明背景。只改中央两根红柱内侧的幽暗展厅。请把展厅内毛笔、底下的云彩和它们的发光完整移走，空出的展厅中后方安装一座精致古朴的青铜鎏金浑天仪的精细圆环支架，带斜放的椭圆轨道，暗铜配少量温暖金色高光，立在低矮的乌木架上。整个浑天仪占空门高度八成，藏在暗处。仪器中央有充足的空白深暗褐色区域，空无一物，后续游戏会在这里叠加会飞的物件。画面完整，屋顶和两侧都留少量透明边。只画一栋楼，没有地面，完全透明背景，无文字无人物。"
   },
   "cover.png": {
     "refs": [
@@ -98,5 +98,11 @@
       "../shen/anchor.png"
     ],
     "prompt": "为孩子创作的中国武侠游戏《墨行》改封面，横画幅 16:9。严格保留第一张的画纸色、墨青山脉和大朵白云、右上朱红日轮、飞白劲健的朱墨两笔、原来的大片留白与构图。完整替换全部飞机，画成第二张里那位少年沈砚驾一支巨型毛笔疾驰护送粮舟的瞬间。参考第二张原画的服饰、发型和动作，主人公是精神奕奕、英气可爱的十三岁中国少年，黑色高马尾束红带，象牙白交领袍、黑腰封、金绣边、黑裤靴，朱红披巾有力地向右上方扬起，飞成一抹潇洒朱砂，眼睛有神含笑。大毛笔的墨黑笔尖朝向左下方（画面宽42%高75%的位置），靠近镜头，柔和象牙白笔毫，黑漆金环长笔杆斜向右上退远，少年右脚落在笔杆、左膝低跪在后，身体重心前倾，近侧手指并拢指向前方，另一手扶笔杆，面朝左下方与画面外的玩家四目相接，立体而漂亮的三分之四正面，强烈的透视动势。少年的脸在画面横坐标65%处、纵坐标30%处，红日映衬清晰剪影。远方云端原有的小飞机改为两艘微小、错落的中国古代金帆云舟。第一张封面那样沉着细腻有提按的墨线刻画人体和结构，大块舒展的白色衣料，朱红大笔随风而去。画心聚在右半幅，画面左边整整40%宽、从顶部到高78%全部留作干净温暖的纸色空白，游戏会自行在左侧绘制标题和按钮。全图无字无印章无标志，无任何现代飞行器和机械部件，单幅完整发行用原画。"
+  },
+  "gate-base.png": {
+    "refs": [
+      "../../assets/depot.webp"
+    ],
+    "prompt": "Edit this isolated Chinese building sprite in place. Exact front view, same 16:9 canvas, transparent background, same carved teal tile roof, gilded winged cloud emblem, red lanterns, stair line and proportions. Only change the aircraft in the middle of the dark opening. Remove the machine entirely. Floating just inside the doorway, illuminated like an auspicious artifact in a quiet Daoist temple, place one horizontal giant traditional Chinese calligraphy brush, with black lacquer shaft and two gold rings, elegantly tapered ivory bristles and a sharply pointed black tip aimed to the right. One vermilion tassel is tied to the left end, and a single curling golden cloud supports it. The brush occupies most of the dark doorway and sits completely within it, clear against the background. No text, no wings on brush, no people. Distinctly hand-painted and clean. Preserve all transparency outside the building, including below it."
   }
 }

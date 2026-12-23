@@ -1,0 +1,20 @@
+{
+  "swallow.png": {
+    "refs": [
+      "../covers/dive.png"
+    ],
+    "prompt": "请为原创中国神话横版飞行射击游戏《墨行》绘制一架可直接使用的战机精灵。参考图是本游戏已定封面，仅参考机体设计语言与笔法。重画为横长约 2.35:1，透明底，单一主体。飞行方向正右方，机尖在画面最右侧。镜头从正侧上方约 24 度俯看，能看见流线的机背和两翼上表面，机体中轴严格水平，机尾在左，长机头在右，远翼向左上后掠，近翼向左下后掠。画面四边有少量透明余量，机体从喷口到机尖完整入画。战斗图在屏幕上只有约 200 像素宽，轮廓和明暗要利落。用传统彩色连环画般严谨有轻重的线、开阔的淡墨分染和温润的中间色，优雅，锋锐，真实可信。暗墨色的座舱罩里只有极小的黑发红巾少年侧影，驾驶舱长度占整机长度约六分之一。喷口只留一点温暖亮色，飞行尾迹由游戏另画。画面透明区完全空净，无尾焰拖带、云海、纸底、地面阴影、文字、标志、挂架、起落架。型号『玄燕』。这是参考封面中同一架乳白色水墨未来战机。燕子俯冲般的修长机鼻，炭墨尖端，深墨半透明座舱，双发动机双外倾垂尾，薄而有力的三角后掠翼。最抢眼的是机体侧面一整笔鲜艳朱砂红，从机鼻细起沿座舱下方流向机背与翼根，收笔淡淡飞白，双尾翼各有斜向的朱红一笔。用大块墨色归纳翼下、进气道和机腹，机身白面舒展留白，少量简练结构线与细赭金。"
+  },
+  "fang.png": {
+    "refs": [
+      "../covers/dive.png"
+    ],
+    "prompt": "第一步，参考俯冲封面确定机型。\n请为原创中国神话横版飞行射击游戏《墨行》绘制一架可直接使用的战机精灵。参考图是本游戏已定封面，仅参考机体设计语言与笔法。重画为横长约 2.35:1，透明底，单一主体。飞行方向正右方，机尖在画面最右侧。镜头从正侧上方约 24 度俯看，能看见流线的机背和两翼上表面，机体中轴严格水平，机尾在左，长机头在右，远翼向左上后掠，近翼向左下后掠。画面四边有少量透明余量，机体从喷口到机尖完整入画。战斗图在屏幕上只有约 200 像素宽，轮廓和明暗要利落。用传统彩色连环画般严谨有轻重的线、开阔的淡墨分染和温润的中间色，优雅，锋锐，真实可信。暗墨色的座舱罩里只有极小的黑发红巾少年侧影，驾驶舱长度占整机长度约六分之一。喷口只留一点温暖亮色，飞行尾迹由游戏另画。画面透明区完全空净，无尾焰拖带、云海、纸底、地面阴影、文字、标志、挂架、起落架。这是第二种战机「白虎」。与封面机型有家族感，但要从轮廓一眼分清。大开大合的前掠翼，主翼根在机身偏后位置，两侧翼尖如刀往机头方向刺出，很有冲击力；机头两边有小鸭翼，双发喷口，配极小的斜尾翼，厚实紧凑。白瓷色机身。机背及机翼覆盖四五笔浓黑粗犷的真虎皮黑色条斑，粗根尖梢按机体的流线渐收，有长有短有分叉，少量金色镶边，座舱下留一笔小朱红，小小的琥珀色引擎。由这些东西传递威猛白虎的神韵。严格画航空器，不画兽头五官，不拟物，不画文字。\n\n第二步，以第一步画出的机体为参考，调整机翼。\nA single side-view jet sprite for an original Chinese hand painted shooter game. Canvas aspect 2.35:1 wide fully transparent. Dramatically redesign the shape of the white tiger jet in the reference, retain the same illustration style, sharp tiger lines and little pilot in the tinted canopy. It is the other, close combat interceptor with a radical FORWARD-SWEPT wing planform. EXPLICITLY draw a greater than normal difference in silhouette: center of fuselage on the horizontal axis, short twin wide cylindrical exhausts on screen left, two upright small angular fins at the back. The triangle shaped wing roots attach at the very far LEFT next to the engine nozzles, and their long tapered tips reach aggressively forward towards the RIGHT, ending at the level of the long nose. Two distinct ivory front-swept talon wings cradle the cockpit and emphasize a giant letter C silhouette from above, with a deep notch between each tip and the nose. Long pointed central nose facing perfectly screen right, tiny graphite black cockpit. Three dominant white and black tiger-stripe brush marks on each wing. Dramatic antique amber-gold at the wing leading edges. Powerful, fast white tiger theme seen through aerodynamics. Pure aviation design, front canards, pale gold glowing nozzles at left, a restrained vermilion fleck on the cheek intake. Camera elevated above the left side of the jet so visible from near plan view like the reference, nose points directly to the RIGHT, dark ink-black underside. Only one single vehicle. A little clear margin on every side. No contrails, captions, logos, drop shadow, props or animal anatomy. Beautiful hand-drawn line weight and subtle washes with broad restful surfaces and clean edges."
+  },
+  "roc.png": {
+    "refs": [
+      "../covers/dive.png"
+    ],
+    "prompt": "请为原创中国神话横版飞行射击游戏《墨行》绘制一架可直接使用的战机精灵。参考图是本游戏已定封面，仅参考机体设计语言与笔法。重画为横长约 2.35:1，透明底，单一主体。飞行方向正右方，机尖在画面最右侧。镜头从正侧上方约 24 度俯看，能看见流线的机背和两翼上表面，机体中轴严格水平，机尾在左，长机头在右，远翼向左上后掠，近翼向左下后掠。画面四边有少量透明余量，机体从喷口到机尖完整入画。战斗图在屏幕上只有约 200 像素宽，轮廓和明暗要利落。用传统彩色连环画般严谨有轻重的线、开阔的淡墨分染和温润的中间色，优雅，锋锐，真实可信。暗墨色的座舱罩里只有极小的黑发红巾少年侧影，驾驶舱长度占整机长度约六分之一。喷口只留一点温暖亮色，飞行尾迹由游戏另画。画面透明区完全空净，无尾焰拖带、云海、纸底、地面阴影、文字、标志、挂架、起落架。这是第三架战机「鲲鹏」。与封面造型有家族感，但是设计为远航护卫机。墨蓝色巨大宽翼，优雅威严的无尾翼飞翼式飞机。造型如一头大鲲掠过海面，机背细金线沿分缝行走，机翼青金色，带有像古代海浪纹的几笔流动孔雀青和月白彩绘。轮廓很重要，宽广舒展，长长的翼展，宽翼身融合，双发引擎，琉璃青色喷口，机头有鲜明前伸的锐利长尖航空机鼻，座舱位置清晰。留一小笔标志性朱红。仍然一眼看出是未来战机。只画一架航空器，不画鸟兽头，不画附属僚机。"
+  }
+}

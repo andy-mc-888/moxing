@@ -1,0 +1,17 @@
+{
+  "jetSwallow": {
+    "src": "swallow.png",
+    "max": 852,
+    "small": 234
+  },
+  "jetFang": {
+    "src": "fang.png",
+    "max": 852,
+    "small": 234
+  },
+  "jetRoc": {
+    "src": "roc.png",
+    "max": 852,
+    "small": 262
+  }
+}
