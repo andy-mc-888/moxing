@@ -99,8 +99,13 @@ async function originals(dir,spec) {
   const meta=await sharp(file).metadata()
   if (meta.pages>1) {
     // 保留整张 GIF 的共同坐标系，脚跟与发梢不随外接矩形漂移。
-    const frames=Array.from({length:meta.pages},(_,page)=>sharp(file,{page}))
-    return {frames,ms:meta.delay}
+    const order=spec.take||Array.from({length:meta.pages},(_,i)=>i)
+    const ms=order.map(i=>meta.delay[i])
+    if(spec.hold)ms[0]+=spec.hold
+    // 同一张画在起势和收势中都可使用，图集里只放一次。
+    const pages=new Map()
+    for(const page of order)if(!pages.has(page))pages.set(page,sharp(file,{page}))
+    return {frames:order.map(i=>pages.get(i)),ms}
   }
   const {data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true})
   // 少数透明原稿带半透明底色。按该张原稿的底色和主体不透明度还原轮廓渐变。
@@ -145,7 +150,9 @@ async function pack(dir,name,spec) {
   for(const [level,max] of [['rects',spec.max],['small',spec.small]]){
     if(!max)continue
     const list=result[level]=[]
+    const packed=new Map()
     for(const frame of frames){
+      if(packed.has(frame)){list.push(packed.get(frame));continue}
       const bound=Array.isArray(max)?max[list.length]:max
       const {data,info}=await frame.clone().resize(bound,bound,{fit:'inside',withoutEnlargement:true,kernel:'lanczos3'})
         .ensureAlpha().raw().toBuffer({resolveWithObject:true})
@@ -159,6 +166,7 @@ async function pack(dir,name,spec) {
         input=await sharp(data,{raw:info}).extract({left,top,width:w,height:h}).raw().toBuffer()
       }
       list.push(rect)
+      packed.set(frame,rect)
       tiles.push({input,raw:{width:w,height:h,channels:4},rect,w:w+2*pad,h:h+2*pad})
     }
   }

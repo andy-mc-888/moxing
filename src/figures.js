@@ -32,7 +32,7 @@ function playFrame(name,seconds,loop=true){
  let t=seconds*1000;
  if(loop)t%=times.reduce((sum,d)=>sum+d,0);
  for(let i=0;i<times.length;i++)if((t-=times[i])<0)return i;
- return 0
+ return times.length-1
 }
 // 行进的相位跟着实际移动距离走，碰墙时停止。大地图上保持能看清双脚交替的步频。
 function runnerStride(dx,dy,dt,height){
@@ -107,11 +107,10 @@ function drawMartialHero(d,a){
 // 南埠四份委托沿用同一人物的另一套职业动作。
 const townsfolk=[null,'townLu','townJiang','townLin','townSu','townFang','townJing',
  'townTie','townXu','townBai','townGu','townYan','townYun'];
-// 各自做完一次小动作后停在起始姿势，间隔随人物错开。
+// 每人的起势、回落与歇息都在同一段时间轴上，进城时已各自在动。
 function townIdle(id,o,height,dir,working){
  const sheet=townsfolk[id].replace('town','rest')+(working?'Work':'');
- const t=(clock+id*1.73+(working?2.2:0))%(4.2+id%4*.56);
- const k=playFrame(sheet,t,false);
+ const k=playFrame(sheet,clock+id*1.73+(working?2.2:0));
  drawFigure(sheet,k,o.x,o.y,height*1.05,dir,.515,working?.977:.965)
 }
 const jobOutfit=i=>i>=12&&i<16?1:0;
