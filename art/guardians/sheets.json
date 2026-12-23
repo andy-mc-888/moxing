@@ -53,43 +53,51 @@
   },
   "masterFerryWalk": {
     "src": "ferry-walk.gif",
+    "nearLossless": 40,
     "max": 187,
     "small": 122,
     "loopFrames": 11
   },
   "masterFerryHit": {
     "src": "ferry-hit.gif",
+    "nearLossless": 40,
     "max": 187,
     "small": 122
   },
   "masterSpringWalk": {
     "src": "spring-walk.gif",
+    "nearLossless": 40,
     "max": 187,
     "small": 122,
     "loopFrames": 11
   },
   "masterSpringHit": {
     "src": "spring-hit.gif",
+    "nearLossless": 40,
     "max": 187,
     "small": 122
   },
   "masterBridgeWalk": {
     "src": "bridge-walk.gif",
+    "nearLossless": 40,
     "max": 187,
     "small": 122
   },
   "masterBridgeHit": {
     "src": "bridge-hit.gif",
+    "nearLossless": 40,
     "max": 187,
     "small": 122
   },
   "masterStageWalk": {
     "src": "stage-walk.gif",
+    "nearLossless": 40,
     "max": 187,
     "small": 122
   },
   "masterStageHit": {
     "src": "stage-hit.gif",
+    "nearLossless": 40,
     "max": 187,
     "small": 122
   }

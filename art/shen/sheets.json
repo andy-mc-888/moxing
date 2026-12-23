@@ -80,26 +80,31 @@
   },
   "shenPunch": {
     "src": "punch.gif",
+    "nearLossless": 60,
     "max": 219,
     "small": 136
   },
   "shenKick": {
     "src": "kick.gif",
+    "nearLossless": 60,
     "max": 219,
     "small": 136
   },
   "shenWard": {
     "src": "ward.gif",
+    "nearLossless": 60,
     "max": 219,
     "small": 136
   },
   "shenPalm": {
     "src": "palm.gif",
+    "nearLossless": 60,
     "max": 219,
     "small": 136
   },
   "shenLeap": {
     "src": "leap.gif",
+    "nearLossless": 60,
     "max": 219,
     "small": 136
   },
@@ -117,6 +122,7 @@
   },
   "shenRise": {
     "src": "rise.gif",
+    "nearLossless": 60,
     "max": 416
   }
 }

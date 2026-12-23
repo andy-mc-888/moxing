@@ -1,33 +1,39 @@
 {
   "fastPalm": {
     "src": "qingyi-hit.gif",
+    "nearLossless": 40,
     "max": 220,
     "small": 138
   },
   "ironFist": {
     "src": "tiewan-hit.gif",
+    "nearLossless": 40,
     "max": 236,
     "small": 167
   },
   "veilPalm": {
     "src": "ziying-hit.gif",
+    "nearLossless": 40,
     "max": 225,
     "small": 147
   },
   "fastWalk": {
     "src": "qingyi-walk.gif",
+    "nearLossless": 40,
     "max": 224,
     "small": 147,
     "loopFrames": 10
   },
   "ironWalk": {
     "src": "tiewan-walk.gif",
+    "nearLossless": 40,
     "max": 240,
     "small": 178,
     "loopFrames": 11
   },
   "veilWalk": {
     "src": "ziying-walk.gif",
+    "nearLossless": 40,
     "max": 224,
     "small": 155
   }
