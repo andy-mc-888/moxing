@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>墨行 · 名物录</title>
+<!--LICENSE-->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="name"><span>墨行</span><strong>名物录</strong></div>
+  <nav aria-label="常查词条">
+    <a href="#剑首">剑装</a><a href="#尾塞">毛笔</a><a href="#座舱盖">战机</a><a href="#沈砚">人物</a><a href="#毕方">神兽</a><a href="#落座之前">画卷</a>
+  </nav>
+</header>
+<main>
+  <aside>
+    <label class="find">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
+      <input id="search" type="search" placeholder="查名称、别称、画法或对白" autocomplete="off" aria-label="检索名物录">
+    </label>
+    <div id="filters" aria-label="按用途筛选"></div>
+    <div class="bar">
+      <select id="group" aria-label="选择分类"></select>
+      <output id="count" aria-live="polite"></output>
+    </div>
+    <div id="results" aria-label="查询结果"></div>
+  </aside>
+  <section id="reader" aria-label="词条详情">
+    <article id="entry"></article>
+  </section>
+</main>
+<dialog id="zoom">
+  <button id="close" aria-label="关闭大图">×</button>
+  <img alt="" id="large">
+  <a target="_blank" rel="noopener" id="original">打开项目原图 ↗</a>
+</dialog>
+<script>
+const {entries, sources, pictures} = /*DATA*/;
+/*READER*/
+</script>
+</body>
+</html>

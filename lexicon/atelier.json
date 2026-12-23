@@ -1,0 +1,3572 @@
+{
+  "sources": {
+    "a-hilt": {
+      "title": "故宫博物院《有鞘剑》及“剑首”“茎”释义",
+      "url": "https://www.dpm.org.cn/collection/bronze/230567.html"
+    },
+    "a-jade": {
+      "title": "台北故宫《玉剑首》与玉具剑的四件配饰",
+      "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/458?dep=U&mode=full"
+    },
+    "a-gou": {
+      "title": "湖北省博物馆《越王勾践剑》",
+      "url": "https://www.hbww.org.cn/zgzb/p/4694.html"
+    },
+    "a-jian": {
+      "title": "中国国家博物馆《青铜剑》· 圆茎双箍",
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202112/t20211202_252499.shtml"
+    },
+    "a-qin": {
+      "title": "中国国家博物馆《青铜剑》· 秦代扁茎剑",
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202210/t20221017_257498.shtml"
+    },
+    "a-handle": {
+      "title": "中国国家博物馆《曲刃青铜剑》· 另装剑柄",
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202108/t20210806_250986.shtml"
+    },
+    "a-hu": {
+      "title": "《湖笔》团体标准 T/ZZB 0376—2018，图 1 及第 6 节",
+      "url": "https://www.ttbz.org.cn/Home/PdfFileStreamGet/c3QsMjY2NjU%28eq%29#page=6"
+    },
+    "a-zi": {
+      "title": "故宫博物院《竹管小紫颖笔》",
+      "url": "https://www.dpm.org.cn/collection/studie/234676.html"
+    },
+    "a-long": {
+      "title": "故宫博物院《斑竹管玉笋笔》",
+      "url": "https://www.dpm.org.cn/collection/studie/228367.html"
+    },
+    "a-pku": {
+      "title": "北京大学书法艺术研究所《漫谈毛笔》",
+      "url": "https://shufa.pku.edu.cn/btwf/65982sfw98171.htm"
+    },
+    "a-draw": {
+      "title": "清华大学出版社教材《中国画概述》",
+      "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/029305-01.pdf#page=4"
+    },
+    "a-wing": {
+      "title": "NASA 格伦研究中心 • Wing Geometry",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/wing-geometry/"
+    },
+    "a-jet": {
+      "title": "NASA 格伦研究中心 • Airplane Parts and Function",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/airplane-parts-function/"
+    },
+    "a-stab": {
+      "title": "中国民航局《飞机的尾巴》",
+      "url": "https://www.caac.gov.cn/PHONE/GYMH/MHBK/HKQJS/201509/t20150923_1803.html"
+    },
+    "a-force": {
+      "title": "NASA 格伦研究中心 • Four Forces on an Airplane",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/"
+    },
+    "a-rot": {
+      "title": "NASA 格伦研究中心 • Aircraft Rotations",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-rotations/"
+    },
+    "a-inlet": {
+      "title": "NASA 格伦研究中心 • Inlets",
+      "url": "https://www.grc.nasa.gov/www/k-12/BGP/inlet.html"
+    },
+    "a-engine": {
+      "title": "NASA 格伦研究中心 • Turbojet Engines",
+      "url": "https://www.grc.nasa.gov/www/K-12/BGP/aturbj.html"
+    },
+    "a-structure": {
+      "title": "清华大学出版社《飞机结构一般概念》",
+      "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062064-02.pdf#page=1"
+    },
+    "a-control": {
+      "title": "中国民航局航空器飞行训练资料 · 飞行操纵",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/201811/P020181127320988031769.pdf#page=50"
+    },
+    "a-blarm": {
+      "title": "Blender 手册 • Armature Structure",
+      "url": "https://docs.blender.org/manual/en/4.5/animation/armatures/structure.html"
+    },
+    "a-blik": {
+      "title": "Blender 手册 • Inverse Kinematics Constraint",
+      "url": "https://docs.blender.org/manual/en/4.5/animation/constraints/tracking/ik_solver.html"
+    },
+    "a-blpa": {
+      "title": "Blender 手册 • Parenting Objects，Bone Parent",
+      "url": "https://docs.blender.org/manual/en/4.5/scene_layout/object/editing/parent.html"
+    },
+    "a-godot": {
+      "title": "Godot 引擎文档《2D 精灵动画》",
+      "url": "https://docs.godotengine.org/zh-cn/4.3/tutorials/2d/2d_sprite_animation.html"
+    },
+    "a-toon": {
+      "title": "Toon Boom • Finalizing the character sheets",
+      "url": "https://helpcentre.toonboom.com/hc/en-ca/articles/57134612631955-Character-Design-03-Finalizing-the-character-sheets"
+    },
+    "a-anim": {
+      "title": "Toon Boom • About Marked Drawings",
+      "url": "https://docs.toonboom.com/help/harmony-22/premium/paperless-animation/about-mark-drawing.html"
+    },
+    "a-split": {
+      "title": "Toon Boom • About Character Breakdown",
+      "url": "https://learn.toonboom.com/modules/creating-a-rig-template/topic/about-character-breakdown"
+    },
+    "a-body": {
+      "title": "清华大学出版社 · 动画速写教材，人体结构与速写",
+      "url": "https://www.tup.tsinghua.edu.cn/booksCenter/book_06927501.html"
+    },
+    "a-rib": {
+      "title": "Proko • Simplifying the Motion of the Torso",
+      "url": "https://www.proko.com/course-lesson/how-to-simplify-the-motion-of-the-torso-the-bean"
+    },
+    "a-figures": {
+      "title": "《墨行》人物图帧选择与缩放绘制",
+      "url": "src/figures.js#drawFigure"
+    },
+    "a-play": {
+      "title": "《墨行》动作计时",
+      "url": "src/figures.js#playFrame"
+    },
+    "a-ride": {
+      "title": "《墨行》御风造型与出招点",
+      "url": "src/wind.js#rides"
+    },
+    "a-trail": {
+      "title": "《墨行》御风拖尾",
+      "url": "src/wind.js#drawWake"
+    },
+    "a-atlas": {
+      "title": "《墨行》图集制作与透明裁边",
+      "url": "scripts/pack-art.js#pack"
+    },
+    "a-shader": {
+      "title": "《墨行》主菜单水墨转场",
+      "url": "src/cover.js#makeCoverInk"
+    },
+    "a-menu": {
+      "title": "《墨行》封面原画与创作记录",
+      "url": "art/covers/sources.json"
+    },
+    "a-mdngl": {
+      "title": "MDN · 用 WebGL 绘制二维内容",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/API/WebGL_API/Tutorial/Adding_2D_content_to_a_WebGL_context"
+    },
+    "a-smooth": {
+      "title": "MDN · Canvas 绘图的平滑缩放",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/imageSmoothingEnabled"
+    },
+    "a-stride": {
+      "title": "《墨行》角色步态与脚下锚点",
+      "url": "src/figures.js#runnerStride"
+    },
+    "a-color": {
+      "title": "清华大学出版社《美术欣赏》第三版，中国画的技法形式",
+      "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/074907-01.pdf#page=8"
+    },
+    "a-wet": {
+      "title": "故宫博物院 · 墨分五色",
+      "url": "https://www.dpm.org.cn/lemmas/240484.html"
+    },
+    "a-line": {
+      "title": "故宫博物院 · 白描",
+      "url": "https://www.dpm.org.cn/lemmas/240113.html"
+    },
+    "a-splash": {
+      "title": "故宫博物院 · 泼墨法",
+      "url": "https://www.dpm.org.cn/lemmas/242649.html"
+    },
+    "a-blank": {
+      "title": "故宫博物院 · 飞白",
+      "url": "https://www.dpm.org.cn/lemmas/240500.html"
+    },
+    "a-drag": {
+      "title": "苏州科技大学 · 中锋和侧锋、转与折",
+      "url": "https://yuwei.usts.edu.cn/info/1017/1266.htm"
+    },
+    "a-hand": {
+      "title": "新乡学院 · 提按练习",
+      "url": "https://sfxh.xxu.edu.cn/info/1026/1129.htm"
+    },
+    "a-call": {
+      "title": "上海中医药大学 · 书写中的起笔、行笔与收笔",
+      "url": "https://hl.shutcm.edu.cn/2023/0325/c7613a165511/page.htm"
+    },
+    "a-spare": {
+      "title": "中国美术学院转载 · 余任天的用墨、繁简与取舍",
+      "url": "https://www.caa.edu.cn/info/3811/11789.htm"
+    },
+    "a-cover-tiger": {
+      "title": "封面原画 · 白虎添锋",
+      "url": "art/covers/tiger.png"
+    },
+    "a-cover-brush": {
+      "title": "封面原画 · 御笔初飞",
+      "url": "art/covers/brush.png"
+    },
+    "a-cover-landing": {
+      "title": "封面原画 · 落座之前",
+      "url": "art/covers/landing.png"
+    },
+    "a-cover-dragon": {
+      "title": "封面原画 · 与龙竞渡",
+      "url": "art/covers/dragon.png"
+    },
+    "a-cover-harbor": {
+      "title": "封面原画 · 万家同飞",
+      "url": "art/covers/harbor.png"
+    },
+    "a-cover-dive": {
+      "title": "封面原画 · 破云护航",
+      "url": "art/covers/dive.png"
+    }
+  },
+  "entries": [
+    {
+      "term": "剑首",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "位于剑柄尾端的构件。常见圆盘形，也有方形的玉剑首。",
+      "aliases": [
+        "剑柄末端",
+        "柄首",
+        "剑末",
+        "pommel",
+        "劍首"
+      ],
+      "art": "从剑尖向后读，依次看见剑身、剑格、握柄和剑首。柄尾垂下的丝穗另算。",
+      "line": "沈砚摸了摸剑首，指尖蹭上一点朱砂。",
+      "lineKind": "示例",
+      "refs": [
+        "a-hilt",
+        "a-jade"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑格",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "位于剑身与剑柄交界的护手构件。造型随时代和器物变化。",
+      "aliases": [
+        "格",
+        "剑镡",
+        "劍鐔",
+        "护手",
+        "guard"
+      ],
+      "art": "从正面看常在握柄两侧伸出。剑身平放时，剑格也跟着转。",
+      "line": "他的手沿着剑柄往前滑，一直抵到剑格。",
+      "lineKind": "示例",
+      "refs": [
+        "a-hilt",
+        "a-qin",
+        "a-jade"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑茎",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "古剑的柄部或装柄的内芯。具体指哪一层，要看是否另加握柄。",
+      "aliases": [
+        "茎",
+        "劍莖",
+        "tang"
+      ],
+      "art": "青铜圆茎有时直接缠缑，扁茎可另装木质握柄。画剖面时分清内芯和外层。",
+      "refs": [
+        "a-hilt",
+        "a-handle"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑柄",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "供手握持的部分。描述局部时，柄首、护手和握处各有位置。",
+      "aliases": [
+        "握柄",
+        "剑把",
+        "hilt",
+        "grip"
+      ],
+      "art": "先在握柄上放得下一只完整的手，再安排缠绳、剑格和剑首。",
+      "line": "他两手握住剑柄，指节都攥白了。",
+      "lineKind": "示例",
+      "refs": [
+        "a-hilt"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "圆茎",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "横截面近圆的剑茎。",
+      "aliases": [
+        "圓莖"
+      ],
+      "art": "用短圆柱表现基本体积，若有凸箍，沿圆周包一整圈。",
+      "refs": [
+        "a-jian"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "扁茎",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "横截面扁平的剑茎。有的还需套装外柄。",
+      "aliases": [
+        "扁莖"
+      ],
+      "art": "从侧面和正面看应有厚薄差。",
+      "refs": [
+        "a-handle",
+        "a-qin"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑箍",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "剑茎上凸起的环形构造。",
+      "aliases": [
+        "箍",
+        "圆箍",
+        "凸箍"
+      ],
+      "art": "数量照所选原型定，双箍只是其中一种。",
+      "refs": [
+        "a-jian",
+        "a-hilt"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑身",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "从剑格向前直至剑尖的主体，包括中脊与两侧刃部等。",
+      "aliases": [
+        "blade"
+      ],
+      "art": "先定中轴、长宽和厚度，再布置脊线与两边的刃。",
+      "refs": [
+        "a-qin",
+        "a-handle"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑脊",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "剑身中部沿长度方向隆起的棱。两侧斜面由脊向刃展开。",
+      "aliases": [
+        "中脊",
+        "脊",
+        "median ridge"
+      ],
+      "art": "御剑时把剑身的宽面朝上，靴底跨着中脊，左右落在两侧斜面。侧面微俯才看得清。",
+      "line": "“脚心对准剑脊，往前看！”",
+      "lineKind": "示例",
+      "refs": [
+        "a-qin",
+        "a-handle"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑从",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "部分古剑说明里，指中脊至两侧刃口之间的斜面。",
+      "aliases": [
+        "从",
+        "剑身斜面"
+      ],
+      "art": "让同一面受光连贯，脊两侧只需两种明度。",
+      "refs": [],
+      "related": [
+        "a-jian",
+        "a-qin"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "剑刃",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "剑身两侧承担切削的边缘。双刃剑有两道刃。",
+      "aliases": [
+        "刃",
+        "剑锷",
+        "锷",
+        "cutting edge"
+      ],
+      "art": "双刃剑宽面平放时，一条刃靠近观者，另一条在远侧。",
+      "line": "寒光沿剑刃一闪，绳索断了。",
+      "lineKind": "示例",
+      "refs": [
+        "a-hilt",
+        "a-jian"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑尖",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "剑身前端两刃会合的部位。文案里的“锋”也可泛指刃的锐利处。",
+      "aliases": [
+        "剑锋",
+        "tip",
+        "point"
+      ],
+      "art": "飞行时，剑尖、中脊、剑格与握柄的中心落在同一条长轴上。",
+      "line": "雾气碰到剑尖，便薄薄地分向两侧。",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [
+        "a-qin"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "束腰",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "有些剑身临近锋部略微内收，随后转而汇成尖端。",
+      "aliases": [
+        "近锋束腰"
+      ],
+      "art": "收束宜浅。外轮廓保持连续，避免突变成箭簇。",
+      "refs": [
+        "a-qin"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑穗",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "系在剑柄尾部的丝绦垂饰。常用字是“穗”或“缨”。",
+      "aliases": [
+        "剑缨",
+        "剑穗子",
+        "sword tassel"
+      ],
+      "art": "系点在剑首附近，依次画出短绳、穗头与丝束。剑向右疾飞时，穗丝顺相对气流向左舒展。",
+      "line": "那截红剑穗挂上了松枝，沈砚也跟着一顿。",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [
+        "a-hilt"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "剑鞘",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "收纳剑身、隔开刃口的外套。",
+      "aliases": [
+        "鞘",
+        "scabbard"
+      ],
+      "art": "入鞘后通常仍能看见剑格和握柄。鞘口要容得下最宽处。",
+      "refs": [
+        "a-hilt"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "玉具剑",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "剑柄和剑鞘以玉件装饰的一类剑。完整组合可见玉剑首、玉剑格、玉剑璏和玉剑珌。",
+      "aliases": [
+        "玉具劍"
+      ],
+      "art": "画成套配饰时先分清哪两件随剑出鞘，哪两件留在鞘上。",
+      "refs": [
+        "a-jade"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "玉剑首",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "装在剑茎末端的玉饰。背面可有嵌柄的沟槽和固定小孔。",
+      "aliases": [
+        "玉劍首"
+      ],
+      "art": "近景里让玉饰贴合柄端，别把玉片悬在绦末。",
+      "refs": [
+        "a-hilt",
+        "a-jade"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剑璏",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "装在鞘上的佩系构件，可借其穿带系佩。",
+      "aliases": [
+        "璏",
+        "玉剑璏",
+        "劍璏"
+      ],
+      "art": "安排在剑鞘靠上处，让带子确实有穿过的位置。",
+      "refs": [],
+      "related": [
+        "a-jade",
+        "a-hilt"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "剑珌",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "剑鞘末端的饰件。“珌”读 bì。",
+      "aliases": [
+        "珌",
+        "鞘尾",
+        "剑摽",
+        "玉剑珌"
+      ],
+      "art": "剑已出鞘时，珌仍留在空鞘的下端。",
+      "refs": [],
+      "related": [
+        "a-jade",
+        "a-hilt"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "越王勾践剑",
+      "group": "剑与剑装",
+      "kind": "通用",
+      "meaning": "湖北省博物馆藏春秋晚期青铜剑。藏品数据可用于看短剑和柄装的实物比例。",
+      "aliases": [
+        "越王勾踐劍"
+      ],
+      "art": "看剑身菱形暗纹与剑首同心圆纹在不同部位的分工。",
+      "refs": [
+        "a-gou"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "毛笔",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "由笔杆和成束的毫毛构成，根部固定，锋端随运笔改变形态。",
+      "aliases": [
+        "书画笔",
+        "writing brush"
+      ],
+      "art": "先画贯通的硬杆轴线，再让软毫在离开笔斗后顺着来风弯曲。",
+      "line": "“等会儿，我好像骑反了。”",
+      "lineKind": "示例",
+      "refs": [
+        "a-hu",
+        "a-pku"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "笔杆",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "执笔用的长杆。材质可用竹、木等，样式依各笔而异。",
+      "aliases": [
+        "笔管",
+        "筆管",
+        "brush shaft"
+      ],
+      "art": "飞墨向右飞时，画面右端为杆尾，左端接毫。握手、跨坐和衣摆遮挡前后的中轴要对齐。",
+      "line": "沈砚把两条腿收紧，整个人伏到笔杆上。",
+      "lineKind": "示例",
+      "refs": [
+        "a-hu",
+        "a-zi",
+        "a-long"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "尾塞",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "一部分毛笔在笔杆远离笔头的一端装有封口件。《湖笔》图 1 称为尾塞。",
+      "aliases": [
+        "笔尾塞",
+        "杆尾封口",
+        "笔杆末端",
+        "end plug"
+      ],
+      "art": "御笔设想用与杆身等径的青玉小圆头，接缝一道金线。材质和比例是设计选择。",
+      "line": "“瞧准尾塞指的方向。笔锋在后头，正在替你画路呢。”",
+      "lineKind": "示例",
+      "refs": [
+        "a-hu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "笔挂",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "在《湖笔》的部件图中，指杆尾用来悬挂毛笔的部件。其他语境也有悬笔架的意思。",
+      "aliases": [
+        "笔杆挂绳",
+        "挂绳",
+        "hanging loop"
+      ],
+      "art": "在杆尾设穿系点，短绳的游离部分顺风摆。道具分解图同时注明挂绳和支架。",
+      "refs": [
+        "a-hu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "笔斗",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "承接笔头并与笔杆相连的部分，造型和做法因笔而异。",
+      "aliases": [
+        "接毫处",
+        "brush socket"
+      ],
+      "art": "笔斗较粗的一端包住毫根，另一端收进笔管。少量金饰集中在这里。",
+      "line": "“握近笔斗一点，风就扯不动你了。”",
+      "lineKind": "示例",
+      "refs": [
+        "a-hu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "笔头",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "成束的柔性书写部分，由毫根向笔腹扩展，再收束到锋端。",
+      "aliases": [
+        "brush head"
+      ],
+      "art": "绘制时看整体含墨的外形，按受力方向挑少数毫丝即可。",
+      "refs": [
+        "a-hu",
+        "a-draw"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "笔毫",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "制成笔头的毛料，也可合称笔头的毛束。",
+      "aliases": [
+        "毫毛",
+        "bristles"
+      ],
+      "art": "顺长向勾线，毫根固定，受风时越靠尖端越灵活。",
+      "refs": [
+        "a-pku",
+        "a-hu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "笔根",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "笔头靠近笔管的一段，负责固结毛束。",
+      "aliases": [
+        "毫根",
+        "笔头根部"
+      ],
+      "art": "从笔斗内聚成整束，根的角度随硬杆一起动。",
+      "refs": [
+        "a-draw"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "笔腹",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "笔头中间饱满、蓄墨较多的部位。",
+      "aliases": [
+        "笔肚",
+        "毫腹"
+      ],
+      "art": "受压时先展宽，离纸后再聚拢。分染出整体弧度。",
+      "refs": [
+        "a-draw",
+        "a-hu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "笔锋",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "笔毫收聚而成的尖端。谈书法时也可指用笔的锋势。",
+      "aliases": [
+        "锋颖",
+        "笔尖",
+        "tip of the brush"
+      ],
+      "art": "御笔飞行时位于后方。重墨从尖端拖出，飞白沿弧线拉长。",
+      "line": "“刚才那一撇是你画的？”“我只是打了个喷嚏。”",
+      "lineKind": "示例",
+      "refs": [
+        "a-draw",
+        "a-pku"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "笔帽",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "收纳时套在笔头外、保护笔毫的可拆小套。",
+      "aliases": [
+        "笔套",
+        "护笔套",
+        "brush cap"
+      ],
+      "art": "画一支开着的笔，笔帽另放。杆尾上的封口可标尾塞。",
+      "refs": [
+        "a-zi",
+        "a-hu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "湖笔",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "以产地和制笔工艺得名的毛笔品类。具体外形、毛料、笔杆各有变化。",
+      "aliases": [
+        "湖州毛笔"
+      ],
+      "art": "从实物借鉴笔头和装杆方法，游戏法器可以另作材色设计。",
+      "refs": [
+        "a-zi",
+        "a-hu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "竹管",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "竹制的笔杆，可以有竹节或天然色斑。",
+      "aliases": [
+        "竹笔管"
+      ],
+      "art": "用管身两端和截面表示竹制，保留大块亮面。",
+      "refs": [
+        "a-zi",
+        "a-long"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "紫毫",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "传统制笔兔毫中常说的紫毫，弹性较强。",
+      "aliases": [
+        "兔毫",
+        "紫颖"
+      ],
+      "art": "适合刻画挺拔收尖的笔头，色泽依实物。",
+      "refs": [
+        "a-zi",
+        "a-pku"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "羊毫",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "以羊毛为主，笔性偏柔，容易蓄墨。",
+      "aliases": [
+        "goat hair"
+      ],
+      "art": "淡色长毫根部饱满，末梢含墨转深。",
+      "refs": [
+        "a-pku",
+        "a-long"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "狼毫",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "传统狼毫笔主要取黄鼠狼尾毛，笔性较挺。",
+      "aliases": [
+        "黄鼠狼尾毛"
+      ],
+      "art": "笔锋回弹可稍快。名称里有个“狼”，画材原型可查黄鼬。",
+      "refs": [
+        "a-pku"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "兼毫",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "把不同笔性的毛料按制笔需要配合起来，调节笔头软硬。",
+      "aliases": [
+        "混合毫"
+      ],
+      "art": "可用柔韧而能回锋的笔性表现新手逐渐掌握力度。",
+      "refs": [
+        "a-pku"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "长锋",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "出锋较长的笔，同样粗细下，毫束可弯曲的长度更大。",
+      "aliases": [
+        "长锋笔"
+      ],
+      "art": "同杆径的几种飞笔，用笔头长短区别性格。",
+      "refs": [
+        "a-long",
+        "a-pku"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "尖齐圆健",
+      "group": "毛笔形制与笔毫",
+      "kind": "通用",
+      "meaning": "尖看收锋，齐看铺开后的锋端，圆看笔肚，健看回弹。",
+      "aliases": [
+        "毛笔四德",
+        "笔之四德"
+      ],
+      "art": "可作为制笔铺的四个动作，聚锋、铺毫、转笔、提笔。",
+      "line": "“能收尖，铺得齐，肚儿圆，压下去还能弹回来。这支成了。”",
+      "lineKind": "示例",
+      "refs": [
+        "a-pku"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "机身",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "联接机翼和尾部、容纳机组与设备的主体结构。",
+      "aliases": [
+        "fuselage"
+      ],
+      "art": "定下纵轴，再沿不同截面安排驾驶舱、翼根和尾部，保证转面相互接续。",
+      "refs": [
+        "a-jet",
+        "a-structure"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "机鼻",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "机身最前段，轮廓随用途变化。",
+      "aliases": [
+        "机头",
+        "nose"
+      ],
+      "art": "设计未来战机，先把中线从鼻尖延到座舱下方，再与翼根合流。侧面与俯视要能对上。",
+      "refs": [],
+      "related": [
+        "a-structure"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "座舱",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "飞行员驾驶航空器的空间。",
+      "aliases": [
+        "驾驶舱",
+        "驾驶室",
+        "cockpit"
+      ],
+      "art": "先容得下驾驶员、座椅和前方仪表，再确定透明罩的净空。",
+      "line": "“咦？它怎么知道我想坐哪儿？”",
+      "lineKind": "示例",
+      "refs": [
+        "a-jet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "座舱盖",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "战机座舱上方罩住乘员、提供视野的覆盖结构。",
+      "aliases": [
+        "舱盖",
+        "座舱罩",
+        "canopy",
+        "驾驶舱盖"
+      ],
+      "art": "分体式座舱中先画低矮的固定风挡，再确定活动罩的铰接或滑动方向。落座之前的构图只露出固定风挡和座舱开口。",
+      "refs": [],
+      "related": [
+        "a-jet"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "风挡",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "座舱前部用于迎风防护并提供前方视野的透明构件。",
+      "aliases": [
+        "风挡玻璃",
+        "windshield",
+        "前风挡",
+        "挡风玻璃"
+      ],
+      "art": "在有独立风挡的机型上，开启舱盖后前方风挡仍可保留。",
+      "refs": [],
+      "related": [
+        "a-structure"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "机翼",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "主要产生升力的翼面。",
+      "aliases": [
+        "主翼",
+        "wing"
+      ],
+      "art": "俯视图定形，侧视图定厚度和姿态。翼根厚于翼尖是常见选择。",
+      "refs": [
+        "a-jet",
+        "a-wing"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "翼根",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "机翼与机身相接的一端。",
+      "aliases": [
+        "wing root"
+      ],
+      "art": "先解决从机身到翼面的衔接，再加红色笔迹。",
+      "refs": [
+        "a-wing"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "翼尖",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "机翼离机身最远的端部。",
+      "aliases": [
+        "wing tip",
+        "wingtip"
+      ],
+      "art": "神兽附加的刃或羽毛可以从翼尖长出。",
+      "refs": [
+        "a-wing"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "翼展",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "两翼尖之间的横向距离。",
+      "aliases": [
+        "wingspan",
+        "span"
+      ],
+      "art": "俯视图先定翼展与机长的比例，换角度时按透视投影。",
+      "refs": [
+        "a-wing"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "翼型",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "机翼沿一定方向剖开的截面外形。",
+      "aliases": [
+        "翼剖面",
+        "airfoil"
+      ],
+      "art": "用截面说明前部圆钝或尖锐的程度和背腹曲面。",
+      "refs": [
+        "a-wing"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "前缘",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "翼面前部边缘。",
+      "aliases": [
+        "leading edge"
+      ],
+      "art": "在侧光中用一条连续的窄亮面交代转折。",
+      "refs": [
+        "a-wing"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "后缘",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "翼面后部边缘。",
+      "aliases": [
+        "trailing edge"
+      ],
+      "art": "可见副翼、襟翼分界时，缝线要与可动面连通。",
+      "refs": [
+        "a-wing",
+        "a-jet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "翼弦",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "翼型前后缘之间的直线段，长度称弦长。",
+      "aliases": [
+        "弦长",
+        "chord"
+      ],
+      "art": "翼根和翼尖可采用不同弦长。俯视时先定两端再连前后缘。",
+      "refs": [
+        "a-wing"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "后掠翼",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "从翼根到翼尖总体向机尾后掠的机翼布局。",
+      "aliases": [
+        "swept wing",
+        "swept-back wing"
+      ],
+      "art": "箭形轮廓有速度感。用同一组俯视控制点画出两侧。",
+      "refs": [],
+      "related": [
+        "a-wing"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "三角翼",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "俯视近似三角形的机翼。",
+      "aliases": [
+        "delta wing"
+      ],
+      "art": "辨认时看大后掠前缘、较长的根弦与后缘整体关系。",
+      "refs": [],
+      "related": [
+        "a-wing"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "翼身融合",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "机翼与机身在外形和升力分布上高度融合的布局。",
+      "aliases": [
+        "blended wing body",
+        "BWB"
+      ],
+      "art": "若只想让战机翼根平顺，可以直接写“翼根和机身平顺过渡”。",
+      "refs": [],
+      "related": [
+        "a-structure"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "尾翼",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "飞机尾部提供安定和操纵功能的翼面组合。",
+      "aliases": [
+        "empennage"
+      ],
+      "art": "先定常规尾翼、双垂尾等总体布局，再定数量和投影。",
+      "refs": [
+        "a-stab",
+        "a-jet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "垂直尾翼",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "主要承担方向安定与偏航操纵的尾翼。",
+      "aliases": [
+        "垂尾",
+        "vertical tail"
+      ],
+      "art": "画双垂尾时，远侧和近侧在透视里位置不同。",
+      "refs": [
+        "a-stab"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "水平尾翼",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "主要承担纵向安定与俯仰操纵功能的尾翼。",
+      "aliases": [
+        "平尾",
+        "horizontal tail"
+      ],
+      "art": "全动平尾可整片偏转，常规平尾则应区分安定面和升降舵。",
+      "refs": [
+        "a-stab",
+        "a-control"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "安定面",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "尾翼中主要为飞机提供安定作用的部分，可分水平和垂直安定面。",
+      "aliases": [
+        "stabilizer"
+      ],
+      "art": "表现动作时先选常规布局或全动布局。",
+      "refs": [
+        "a-stab",
+        "a-jet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "副翼",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "通常位于左右机翼外段后缘，差动偏转帮助控制滚转。",
+      "aliases": [
+        "aileron"
+      ],
+      "art": "转弯起始时，用左右反向偏转帮助说明绕机身长轴的滚动。",
+      "refs": [
+        "a-jet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "升降舵",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "常规尾翼布局中控制俯仰的主要活动舵面。",
+      "aliases": [
+        "elevator"
+      ],
+      "art": "在常规平尾后方画出清楚的活动边界。",
+      "refs": [
+        "a-jet",
+        "a-control"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "方向舵",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "常规垂尾中承担偏航操纵的活动舵面。",
+      "aliases": [
+        "rudder"
+      ],
+      "art": "舵面绕铰接边向两侧偏转。",
+      "refs": [
+        "a-jet",
+        "a-stab"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "襟翼",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "用于改变机翼升力和阻力特性的可动翼面，常见后缘襟翼。",
+      "aliases": [
+        "flap"
+      ],
+      "art": "起降画面里，后缘伸展或下偏会改变机翼轮廓。",
+      "refs": [
+        "a-jet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "扰流板",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "从翼面展开、削弱局部升力并增加阻力的装置。",
+      "aliases": [
+        "spoiler"
+      ],
+      "art": "需要减速的近景才值得画清这组上掀的小面板。",
+      "refs": [
+        "a-jet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "起落架",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "用于地面支撑、滑行与起降的装置。",
+      "aliases": [
+        "landing gear"
+      ],
+      "art": "机库落地展示时，机腹和地面之间要有能承重的结构。",
+      "refs": [
+        "a-structure"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "进气口",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "空气进入动力装置通道的开口。",
+      "aliases": [
+        "air intake",
+        "inlet lip"
+      ],
+      "art": "从三分之四角度看，给进气口一圈有厚度的唇口和可见内壁。",
+      "refs": [
+        "a-inlet",
+        "a-jet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "进气道",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "把外界空气引至发动机的通道。",
+      "aliases": [
+        "inlet",
+        "intake duct"
+      ],
+      "art": "从开口向内收束，方向与机内动力装置对应。",
+      "refs": [
+        "a-inlet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "发动机舱",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "容纳发动机及相关设备的舱体。独立包覆发动机的外形常称短舱。",
+      "aliases": [
+        "短舱",
+        "nacelle"
+      ],
+      "art": "翼下悬挂的发动机要有连接结构。机身内置动力可只露出进排气口。",
+      "refs": [],
+      "related": [
+        "a-jet"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "喷口",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "发动机气流经喷管排出的位置。",
+      "aliases": [
+        "尾喷口",
+        "喷管出口",
+        "nozzle exit"
+      ],
+      "art": "先画出开口与厚度，再让亮芯、热流或墨迹从出口延伸。",
+      "refs": [
+        "a-jet",
+        "a-engine"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "喷气发动机",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "利用向后加速喷出的气流获得推力的一类发动机。",
+      "aliases": [
+        "jet engine"
+      ],
+      "art": "从机头进气到尾部排气要有能理解的前后关系。",
+      "refs": [
+        "a-engine"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "螺旋桨",
+      "group": "战机与飞行器",
+      "kind": "通用",
+      "meaning": "旋转的桨叶推动空气，为飞机提供推力的装置。",
+      "aliases": [
+        "propeller"
+      ],
+      "art": "以桨毂定旋转中心。转速很快时，视觉上可见扫过的桨盘。",
+      "refs": [
+        "a-jet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "俯仰",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "围绕横轴转动，机鼻抬起或压低。",
+      "aliases": [
+        "pitch"
+      ],
+      "art": "侧视最容易辨认，转动中心放在机体内，保留尾迹对速度方向的迟滞。",
+      "refs": [
+        "a-rot"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "滚转",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "绕纵轴转动，两翼一高一低。",
+      "aliases": [
+        "roll",
+        "横滚"
+      ],
+      "art": "从正面看翼尖作弧线运动。横版侧视时，两翼的遮挡顺序会变化。",
+      "line": "“翻过去，山门的缝是竖着的！”",
+      "lineKind": "示例",
+      "refs": [
+        "a-rot"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "偏航",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "绕机体竖轴转动，机鼻向左或向右偏。",
+      "aliases": [
+        "yaw"
+      ],
+      "art": "从俯视角给出机鼻和翼尖的朝向变化。",
+      "refs": [
+        "a-rot"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "重心",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "描述飞行时，可把飞机的重量看成作用在这一点。",
+      "aliases": [
+        "质心",
+        "CG",
+        "center of gravity"
+      ],
+      "art": "以机体内部的重心附近为姿态旋转参考。",
+      "refs": [
+        "a-force",
+        "a-rot"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "升力",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "相对于来流方向的垂直气动力分量。",
+      "aliases": [
+        "lift"
+      ],
+      "art": "滚转时升力方向也会倾斜，适合用云线交代改变航向的过程。",
+      "refs": [
+        "a-force"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "阻力",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "空气动力中与物体相对空气运动方向相反的分量。",
+      "aliases": [
+        "drag"
+      ],
+      "art": "高速姿势让披巾、穗丝和须髯顺相对气流向后。",
+      "refs": [
+        "a-force"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "推力",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "动力装置作用在航空器上的推进力。",
+      "aliases": [
+        "thrust"
+      ],
+      "art": "画喷流时从真实的动力出口出发。御笔用笔毫拖墨只是世界观中的视觉约定。",
+      "refs": [
+        "a-force"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "迎角",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "翼弦线与相对来流方向之间的夹角。",
+      "aliases": [
+        "攻角",
+        "angle of attack",
+        "AoA"
+      ],
+      "art": "机头所指、速度方向和尾迹可以短时错开。",
+      "refs": [],
+      "related": [
+        "a-wing",
+        "a-control"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "爬升",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "沿航迹增加飞行高度。",
+      "aliases": [
+        "climb"
+      ],
+      "art": "用山脊或云层作参照，可看出飞机在向上通过空间。",
+      "refs": [],
+      "related": [
+        "a-force"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "俯冲",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "以较大的向下航迹角快速下降。",
+      "aliases": [
+        "dive"
+      ],
+      "art": "让云隙从机鼻下方打开，尾迹描出弧线。",
+      "line": "“别急着冲，云下面就是栈桥！”",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [
+        "a-rot"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "拉起",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "使航迹向上弯曲，可衔接俯冲和改平或爬升。",
+      "aliases": [
+        "pull-up",
+        "拉升"
+      ],
+      "art": "先见机鼻上扬，再见航迹转弯。",
+      "refs": [],
+      "related": [
+        "a-rot"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "平飞",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "飞行高度大致不变的飞行状态。",
+      "aliases": [
+        "level flight"
+      ],
+      "art": "以远处水平云层为基准。平飞时机鼻不必刚好水平。",
+      "refs": [],
+      "related": [
+        "a-force"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "编队",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "多架飞行器按相对位置和协同目的组成的飞行队形。",
+      "aliases": [
+        "formation"
+      ],
+      "art": "用高低、前后间隔识别领队与护卫。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "僚机",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "在编队中跟随与协同长机的飞行器。",
+      "aliases": [
+        "wingman"
+      ],
+      "art": "游戏侧视里错开高度，让主角的动作始终清楚。",
+      "line": "“我罩着后面，你去领船。”",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "长机",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "编队中领队并组织行动的飞机。",
+      "aliases": [
+        "lead aircraft"
+      ],
+      "art": "由队形与同伴的响应表达领队身份。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "护航",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "护送船队或其他目标通过危险区域。",
+      "aliases": [
+        "escort"
+      ],
+      "art": "让受护目标的方向与航道清楚可见。",
+      "line": "“船上装的是稻种，一粒都别让水泡了。”",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "航迹",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "航空器在空间中实际通过的连续路径。",
+      "aliases": [
+        "flight path"
+      ],
+      "art": "可把水墨尾迹当作玩家刚才飞过的历史路线。",
+      "refs": [],
+      "related": [
+        "a-rot"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "尾迹",
+      "group": "飞行姿态与空战",
+      "kind": "通用",
+      "meaning": "物体运动后在后方流场中留下的扰动。游戏可将其表现为墨带。",
+      "aliases": [
+        "wake"
+      ],
+      "art": "用经过的历史位置连成带；起笔位置随笔锋、翼尖或喷口变化。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "姿势预演",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "在画衣饰和表情前，先摆出角色与道具的相对位置、承重和视线。",
+      "aliases": [
+        "摆姿",
+        "摆动作",
+        "posing",
+        "pose blocking"
+      ],
+      "art": "御笔远眺先看骨盆、笔杆与两个膝盖，再给肩肘腕定位。",
+      "refs": [],
+      "related": [
+        "a-rib",
+        "a-blarm"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "动作线",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "用一条主线概括动作的方向和力量。",
+      "aliases": [
+        "动态线",
+        "line of action"
+      ],
+      "art": "远眺时从脚踝沿背部牵到眉峰，先看这条长弧是否连贯。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "头身比",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "以角色头顶到下巴的长度为单位描述身高。",
+      "aliases": [
+        "头身",
+        "head units"
+      ],
+      "art": "测量时扣掉发髻。固定一张自然站立的角色设定稿作为尺度，弯腰后身高投影会变。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "胸廓",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "躯干上部的体块，肩带、颈部和腹部的关系可借它定位。",
+      "aliases": [
+        "rib cage"
+      ],
+      "art": "抱笔时胸廓可以抬起，骨盆仍留在笔上。让腰部平顺连接两者。",
+      "refs": [
+        "a-rib"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "骨盆",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "躯干与下肢相接的整体结构，左右髋关节各自从这里定位。",
+      "aliases": [
+        "pelvis"
+      ],
+      "art": "在衣摆下标出同一骨盆上的两个髋，沿大腿找到各自的膝。",
+      "refs": [
+        "a-rib"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "肩线",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "连接角色两肩的造型辅助线。",
+      "aliases": [
+        "shoulder line"
+      ],
+      "art": "一手举至眉上、另一手压住笔时，两肩可一高一低。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "胯线",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "表示两侧髋部方向和高低的辅助线。",
+      "aliases": [
+        "hip line"
+      ],
+      "art": "与肩线一起看清躯干扭转，转身时两线可有不同朝向。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "髋关节",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "大腿连接骨盆的关节。",
+      "aliases": [
+        "髋",
+        "hip joint"
+      ],
+      "art": "把腰带、胯部和大腿起点分开标，前倾时仍从髋开始画腿。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "膝关节",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "大腿和小腿间的关节。",
+      "aliases": [
+        "膝",
+        "knee"
+      ],
+      "art": "按空间位置确定前后腿。侧视下两膝投影重叠时，允许一侧被挡住。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "踝关节",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "小腿与足部相接处。",
+      "aliases": [
+        "脚踝",
+        "ankle"
+      ],
+      "art": "落脚前先定踝、后跟、前掌，靴筒顺着胫部。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "肘关节",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "上臂和前臂相接的关节。",
+      "aliases": [
+        "肘",
+        "elbow"
+      ],
+      "art": "抬手遮阳时从肩到肘，再从肘到腕，检查被宽袖藏住的上臂长度。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "腕关节",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "前臂和手相接处。",
+      "aliases": [
+        "手腕",
+        "wrist"
+      ],
+      "art": "先给腕部留空间，再加护腕与手套。握物时掌根的位置要接得上前臂。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "支撑点",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "角色与承载物接触并传递支撑力的位置。",
+      "aliases": [
+        "接触点",
+        "contact point"
+      ],
+      "art": "急停时后撑手与坐骨附近形成支撑，双脚可以离杆。贴合、受压与衣褶应能互相印证。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "重心投影",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "将身体重心沿重力方向投到承载面上。",
+      "aliases": [
+        "重心线",
+        "line of gravity"
+      ],
+      "art": "静止时可参考支撑范围。加速、摆荡与悬挂还要看外力和惯性。",
+      "refs": [],
+      "related": [
+        "a-body"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "透视缩短",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "肢段朝向镜头深度方向时，二维投影显得较短。",
+      "aliases": [
+        "短缩",
+        "foreshortening"
+      ],
+      "art": "侧坐时可以用膝盖遮挡、脚底朝向和斜俯视图交代远端的位置。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "遮挡关系",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "离镜头较近的物体挡住后面物体的一部分。",
+      "aliases": [
+        "occlusion"
+      ],
+      "art": "骑跨时近腿挡杆，杆挡远腿。先画完整骨架，再按深度决定露出哪些段。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "穿插",
+      "group": "人体结构与姿势预演",
+      "kind": "通用",
+      "meaning": "两个体块在画面或三维空间中的交叠。非预期地穿透实体常称穿模。",
+      "aliases": [
+        "穿模",
+        "clipping",
+        "intersection"
+      ],
+      "art": "从侧上方观察笔管、手掌和大腿之间是否有足够位置。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "白模",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "这里指用单色或少量中性色展示形体的模型或渲染。是否有骨骼是另一件事。",
+      "aliases": [
+        "素模",
+        "clay model",
+        "clay render"
+      ],
+      "art": "胸廓和骨盆有体积，肘膝留明显转折。双色区分前后腿即可。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "简化人偶",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "用低细节的头、胸、胯与肢段近似人物体积，供摆姿和检查遮挡。",
+      "aliases": [
+        "代理模型",
+        "姿势人偶",
+        "pose mannequin",
+        "proxy rig"
+      ],
+      "art": "以同一副人偶试骑笔、骑鹤和踏剑。固定角色身量，再换承载物。",
+      "refs": [],
+      "related": [
+        "a-blarm",
+        "a-rib"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "骨架",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "由具有层级关系的骨骼组成的三维结构，提供角色运动的基础。",
+      "aliases": [
+        "armature",
+        "skeleton"
+      ],
+      "art": "上臂接到肩，前臂接到肘。两大腿从骨盆两侧分别起。",
+      "refs": [
+        "a-blarm"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "骨骼绑定",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "把骨架、控制器、约束和可见模型关联，使人能摆姿或做动画的工作。",
+      "aliases": [
+        "绑定",
+        "rigging",
+        "rig"
+      ],
+      "art": "简化人偶用分段刚性绑定，体块分别跟随对应骨骼。衣褶和皮肤变形可在成品阶段再考虑。",
+      "refs": [],
+      "related": [
+        "a-blpa",
+        "a-blarm"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "骨骼父级",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "将一个整体对象挂到某根骨骼上，让其随骨骼一起运动。",
+      "aliases": [
+        "刚性绑定",
+        "bone parenting"
+      ],
+      "art": "小腿和靴筒可作两块几何体，各自跟随同一根小腿骨。",
+      "refs": [
+        "a-blpa"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "蒙皮",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "以骨骼驱动连续网格变形，常用顶点权重决定受不同骨骼影响的程度。",
+      "aliases": [
+        "skinning",
+        "权重蒙皮"
+      ],
+      "art": "需要弯出平滑袖口或肩部的连续模型时再安排。",
+      "refs": [],
+      "related": [
+        "a-blarm"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "正向运动学",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "从父关节向末端逐段旋转，手脚的位置由整条骨链计算得到。",
+      "aliases": [
+        "FK",
+        "forward kinematics"
+      ],
+      "art": "展示挥臂的自然弧线时，先摆肩，再摆肘腕。",
+      "refs": [],
+      "related": [
+        "a-blik"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "逆向运动学",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "给出手脚等末端应到的位置，由求解器计算上游关节的转角。",
+      "aliases": [
+        "反向运动学",
+        "IK",
+        "inverse kinematics"
+      ],
+      "art": "握住杆或踩稳剑时，把控制器放在腕或踝，按需要关掉拉伸，另看掌心与鞋底的接触。",
+      "refs": [
+        "a-blik"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "极向目标",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "给逆向运动学骨链指定弯曲朝向的辅助目标。",
+      "aliases": [
+        "极向控制器",
+        "极点",
+        "pole target",
+        "pole vector"
+      ],
+      "art": "脚留在原地，移膝前的控制器来调膝盖朝向。",
+      "refs": [
+        "a-blik"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "链长",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "逆向运动学约束会影响的骨骼节数。",
+      "aliases": [
+        "chain length"
+      ],
+      "art": "前臂上的两节链通常包含前臂和上臂。",
+      "refs": [
+        "a-blik"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "拉伸",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "求解时允许肢段改变长度的选项。",
+      "aliases": [
+        "stretch",
+        "IK stretch"
+      ],
+      "art": "摆御笔白模时关掉拉伸。肩到手的距离超出臂长，就调肩、手或躯干位置。",
+      "refs": [
+        "a-blik"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "角色设定表",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "供不同画师和动画师保持同一角色形象的参照页。",
+      "aliases": [
+        "角色设定稿",
+        "角色设计表",
+        "model sheet",
+        "character sheet"
+      ],
+      "art": "放上主视图、比例、服饰闭合方式、配色和最有辨识度的几个动作。",
+      "refs": [
+        "a-toon"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "转面图",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "同一造型在多个观察角度下的对照。常选正、侧、背，必要时加四分之三视角。",
+      "aliases": [
+        "转面",
+        "三视图",
+        "多视图",
+        "turnaround"
+      ],
+      "art": "把眼、肩、腰、胯及鞋底对好高度。右肩巾结换到背视时保留在角色自己的右肩。",
+      "refs": [],
+      "related": [
+        "a-toon"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "表情表",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "同一张脸的多种表情对照。",
+      "aliases": [
+        "表情设定",
+        "expression sheet"
+      ],
+      "art": "紧张、好奇与惊喜可以有相近的张嘴幅度。重点比较眉眼、头颈回缩和目光落点。",
+      "refs": [],
+      "related": [
+        "a-toon"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "动作设定",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "角色在代表性行为中的全身姿势对照。",
+      "aliases": [
+        "姿势表",
+        "pose sheet"
+      ],
+      "art": "挑能体现性格、体型和道具接触关系的姿势。御笔远眺和失手悬挂就有不同用途。",
+      "refs": [],
+      "related": [
+        "a-toon"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "角色拆件",
+      "group": "绑定与角色设定",
+      "kind": "通用",
+      "meaning": "为可重复调整的角色准备头、躯干、四肢等独立图层或部件。",
+      "aliases": [
+        "分层拆件",
+        "character breakdown"
+      ],
+      "art": "肩肘等重叠区留足画面，先试极限动作，保证转动时关节能接上。",
+      "refs": [
+        "a-split"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "原画",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "游戏设定阶段指角色或场景的设计底稿。逐帧动画里也可指把握主要动态的画稿。",
+      "aliases": [
+        "游戏原画",
+        "动画原画"
+      ],
+      "art": "交接时写清人物设定原画或动作原画。两种交付的用途不同。",
+      "refs": [],
+      "related": [
+        "a-anim",
+        "a-toon"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "关键姿势",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "用少量画面交代角色正在做什么，动作从哪种状态变到哪种状态。",
+      "aliases": [
+        "关键动作",
+        "关键画",
+        "key pose",
+        "key drawing"
+      ],
+      "art": "从御笔失手到落进座舱，最关键的三刻可以选脱手、凌空伸手、落座。",
+      "refs": [
+        "a-anim"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "关键帧",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "在时间轴的某一时刻记录属性值的帧。位移、旋转、缩放都可以分别有关键帧。",
+      "aliases": [
+        "keyframe"
+      ],
+      "art": "给手脚的位置打关键帧后，仍要检查两帧之间肘膝的朝向。",
+      "refs": [],
+      "related": [
+        "a-godot",
+        "a-blik"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "动作分解",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "决定两个关键姿势之间具体怎么动的画稿。",
+      "aliases": [
+        "分解画",
+        "breakdown",
+        "breakdown drawing"
+      ],
+      "art": "从伸手变成抓空，先确定手与笔从哪一侧擦过，手指何时收紧。",
+      "refs": [
+        "a-anim"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "中间画",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "在已确定的动作节点间补出的过渡画。",
+      "aliases": [
+        "中割",
+        "in-between"
+      ],
+      "art": "手先快后慢时，靠近停顿处的画稿间距更小。",
+      "refs": [
+        "a-anim"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "补间",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "根据前后状态估算中间状态的过程。",
+      "aliases": [
+        "tweening",
+        "插值"
+      ],
+      "art": "用在整体浮动、转角或透明度上。关节遮挡和手指开合另画关键姿势。",
+      "refs": [],
+      "related": [
+        "a-godot"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "时间安排",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "分配动作的准备、发力、收势和停留各占多久。",
+      "aliases": [
+        "timing",
+        "动作节奏",
+        "时序"
+      ],
+      "art": "把端起茶碗的停顿延长，手腕转过去的瞬间缩短，动作就有了轻重。",
+      "refs": [],
+      "related": [
+        "a-play"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "间距",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "按相等时间观察时，运动点在相邻画面之间移动的距离。",
+      "aliases": [
+        "spacing",
+        "运动间距"
+      ],
+      "art": "鞋底间距变化能说明角色何时加速、减速和踩实。",
+      "refs": [],
+      "related": [
+        "a-stride"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "预备动作",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "主动作之前，用来交代发力方向和意图的变化。",
+      "aliases": [
+        "蓄势",
+        "anticipation"
+      ],
+      "art": "白虎起跳前收腹、后腿下沉，耳朵先朝目标转过去。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "跟随动作",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "主要部分停下后，其他部分在惯性下继续一段。",
+      "aliases": [
+        "动作跟随",
+        "follow through"
+      ],
+      "art": "沈砚抓住笔杆时身体停住，发带还往前卷，随后被风拉回。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "重叠动作",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "身体各部分起动、转向和停下的时刻错开。",
+      "aliases": [
+        "错时动作",
+        "overlapping action"
+      ],
+      "art": "机关凤抬翼时让肩轴先转，翼板逐段展开，尾羽最后跟上。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "接触姿势",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "脚掌着地、手掌碰到物体等接触刚发生时的姿势。",
+      "aliases": [
+        "触地帧",
+        "contact pose"
+      ],
+      "art": "落座前先看手伸到舱沿的时刻，手掌受力后肩膀才跟着压低。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "步态周期",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "从一侧脚的某个步态事件到同一只脚再次发生该事件的时间。步频另计单位时间的步数。",
+      "aliases": [
+        "步态循环",
+        "walk cycle"
+      ],
+      "art": "把同一只脚的下次触地当作新一轮开始，放慢回放时看鞋底有没有滑动。",
+      "refs": [],
+      "related": [
+        "a-stride"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "滑步",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "支撑脚应相对地面静止，但画面里脚底沿地面滑行。",
+      "aliases": [
+        "脚滑",
+        "foot sliding"
+      ],
+      "art": "在地上选一条砖缝，观察脚从承重到蹬离时与它的位置关系。",
+      "refs": [],
+      "related": [
+        "a-stride"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "循环动画",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "播放到末尾后回到开头，继续同一动作的动画。",
+      "aliases": [
+        "无缝循环",
+        "loop"
+      ],
+      "art": "对照末两帧和首两帧，检查头肩高度、跨步方向、披巾速度。重复端点可能让动作顿一下。",
+      "refs": [
+        "a-play"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "单次动作",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "播到结尾后停在收势，或转去下一个动作。",
+      "aliases": [
+        "one-shot",
+        "一次性动作"
+      ],
+      "art": "抱拳、出掌和受击通常自有起止。完成后按剧情或角色状态衔接。",
+      "refs": [
+        "a-play"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "待机",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "角色没有主动行动时的姿势或动作。",
+      "aliases": [
+        "待机循环",
+        "idle"
+      ],
+      "art": "眼睛有注视对象，胸口有轻微呼吸，脚底压住地面。",
+      "refs": [],
+      "related": [
+        "a-figures",
+        "a-play"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "帧时长",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "一幅图保持的时间。所有帧的时长加起来就是一轮动画的长度。",
+      "aliases": [
+        "delay",
+        "frame duration",
+        "毫秒每帧"
+      ],
+      "art": "16 帧各 110 毫秒，整轮是 1.76 秒。加帧时一并考虑原动作该持续多久。",
+      "refs": [
+        "a-play"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "帧率",
+      "group": "动作与帧序",
+      "kind": "通用",
+      "meaning": "每秒显示的帧数。绘制画面的频率与动画切换原图的频率可分别计量。",
+      "aliases": [
+        "FPS",
+        "frames per second"
+      ],
+      "art": "按原速在游戏里看衔接，核对间距，再决定补哪一段动作。",
+      "refs": [],
+      "related": [
+        "a-play"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "精灵",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "能在二维画面里独立放置的图像元素。可静止，也可按时间更换帧。",
+      "aliases": [
+        "sprite",
+        "角色贴图"
+      ],
+      "art": "外轮廓清楚，背景透明，角色、道具和可变特效分开管理。",
+      "refs": [
+        "a-godot"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "精灵表",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "把一组图帧排在同一幅图中的资源。",
+      "aliases": [
+        "精灵图",
+        "雪碧图",
+        "sprite sheet"
+      ],
+      "art": "交给程序时附帧序、裁切范围、原画尺寸和时长。",
+      "refs": [
+        "a-godot",
+        "a-atlas"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "纹理图集",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "储存多个独立图块的纹理及其位置数据。矩形可以大小不一。",
+      "aliases": [
+        "图集",
+        "texture atlas"
+      ],
+      "art": "翼尖、发丝和穗子留在各自的图块内。边界留空以减轻缩放时串色。",
+      "refs": [
+        "a-atlas"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "裁边",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "去掉图块周围空白，同时记录它原先在整帧中的位置。",
+      "aliases": [
+        "透明裁边",
+        "trim"
+      ],
+      "art": "还原时加回横纵偏移，同一只脚会落回正确位置。",
+      "refs": [
+        "a-atlas",
+        "a-figures"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "锚点",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "绘制时用来对齐角色与世界坐标的参考位置。旋转中心也可单独指定。",
+      "aliases": [
+        "定位点",
+        "anchor",
+        "pivot"
+      ],
+      "art": "站立看脚底，骑乘看鞍座，飞行看机身。裁边后仍从同一画布定义出发。",
+      "refs": [
+        "a-figures",
+        "a-ride"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "碰撞判定",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "决定物体是否相交的几何区域。攻击命中区与受击区可以独立定义。",
+      "aliases": [
+        "碰撞体",
+        "碰撞框",
+        "hitbox",
+        "hurtbox"
+      ],
+      "art": "给拖尾和穗子留下表演空间，让受击区域对得上玩家辨认出的主体。",
+      "refs": [],
+      "related": [
+        "a-ride"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "出招点",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "招式、光效或弹体开始出现的位置。",
+      "aliases": [
+        "发射点",
+        "挂点",
+        "socket"
+      ],
+      "art": "御笔的远端、飞剑的尖端和神兽的嘴要分开标定。锚点变化时同步调整。",
+      "refs": [
+        "a-ride"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "缩放采样",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "把源图映射到屏幕尺寸时，求出显示像素颜色的过程。",
+      "aliases": [
+        "采样",
+        "图像平滑",
+        "resampling"
+      ],
+      "art": "分别检查原图、游戏常用尺寸和运动画面。大幅缩小时预制一套适用的小图。",
+      "refs": [
+        "a-figures",
+        "a-smooth"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "像素对齐",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "让目标位置落在整数屏幕像素上，减少贴近原尺寸时的额外插值。",
+      "aliases": [
+        "pixel snapping"
+      ],
+      "art": "在角色贴图和目标等高时观察眼睛、发线和鞋底。自由旋转与远景另看动态表现。",
+      "refs": [
+        "a-figures"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "混叠",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "画面细节超过当前采样能力时产生的错误轮廓、条纹或闪烁。",
+      "aliases": [
+        "aliasing",
+        "锯齿",
+        "摩尔纹"
+      ],
+      "art": "细纹静止时像斑点，慢移时会闪。与原图上本来就有的碎色块分开判断。",
+      "refs": [],
+      "related": [
+        "a-smooth",
+        "a-figures"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "抗锯齿",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "在采样和绘制时兼顾像素覆盖范围，使轮廓过渡更平稳。",
+      "aliases": [
+        "anti-aliasing",
+        "AA"
+      ],
+      "art": "先让形状本身连贯，再在缩小时评估边缘和细线。",
+      "refs": [],
+      "related": [
+        "a-smooth"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "着色器",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "在图形处理器上执行的绘图程序。WebGL 使用 GLSL ES 编写。",
+      "aliases": [
+        "shader",
+        "GLSL"
+      ],
+      "art": "本作封面转场用着色器决定每处纸面何时落墨、显色。",
+      "refs": [
+        "a-mdngl",
+        "a-shader"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "顶点着色器",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "计算顶点的裁剪空间位置，可同时传递纹理坐标等数据。",
+      "aliases": [
+        "vertex shader"
+      ],
+      "art": "封面用一个覆盖全屏的三角形传递画面位置。",
+      "refs": [
+        "a-mdngl",
+        "a-shader"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "片元着色器",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "逐片元计算颜色等输出的程序。",
+      "aliases": [
+        "片段着色器",
+        "fragment shader"
+      ],
+      "art": "从当前页、下一页和墨迹场取样。只在笔势经过时显出飞白、墨边和朱砂。",
+      "refs": [
+        "a-mdngl",
+        "a-shader"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "遮罩",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "用一片可变化的区域确定哪些内容可见、哪部分先显现。",
+      "aliases": [
+        "蒙版",
+        "mask"
+      ],
+      "art": "转场的各处有不同的显色时间，菜单文字始终置于画面上方。",
+      "refs": [],
+      "related": [
+        "a-shader"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "粒子",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "具有独立位置、速度、形状或寿命的微小特效单元。",
+      "aliases": [
+        "particle"
+      ],
+      "art": "把少数朱砂点甩向笔锋外侧，随速度改变疏密。封面里的墨点由着色器直接算出。",
+      "refs": [],
+      "related": [
+        "a-shader"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "拖尾",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "运动体身后延续一段时间的视觉痕迹。尾焰是喷流相关的发光形象。",
+      "aliases": [
+        "trail"
+      ],
+      "art": "沿历史位置缓缓收细，亮部从喷口开始，越远越散成墨锋。",
+      "refs": [
+        "a-trail"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "运动模糊",
+      "group": "游戏图像与渲染",
+      "kind": "通用",
+      "meaning": "运动在一段曝光时间内留下的方向性拖影，也可在绘画里模拟。",
+      "aliases": [
+        "动态模糊",
+        "motion blur"
+      ],
+      "art": "机头和眼睛利落清晰，喷口到画外的朱墨两股尾迹沿速度方向虚开。",
+      "refs": [],
+      "related": [
+        "a-menu"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "设色",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "在画上安排颜色，决定何处用哪种色、浓到什么程度，以及色与墨怎样相接。",
+      "aliases": [
+        "赋彩",
+        "敷色",
+        "着色"
+      ],
+      "art": "交代具体用色。墨线勾住衣褶，牙白留出亮面，朱色只落在披巾、发带和系绳。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "水墨",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "用水调节墨的浓淡干湿来刻画形体、空间与气韵。",
+      "aliases": [
+        "水墨画",
+        "ink wash"
+      ],
+      "art": "一片山脊的受光面留白，背光面一笔铺开，远处淡到融进云里。",
+      "refs": [
+        "a-wet",
+        "a-draw"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "墨分五色",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "形容单用墨也能得到丰富变化。历代所说的五种层次并没有唯一名单。",
+      "aliases": [
+        "墨色",
+        "浓淡干湿"
+      ],
+      "art": "近处进气道留浓墨，机腹带灰，山石渐远渐淡，天光从纸面透出。",
+      "refs": [
+        "a-wet"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "工笔",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "用笔严谨细密，逐层交代形体、用色及细部。",
+      "aliases": [
+        "细笔"
+      ],
+      "art": "把工夫放在眼神、手指扣住物件的关系和领口交叠上。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "写意",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "用取舍、提炼和概括的笔墨捕捉神态与意趣。",
+      "aliases": [
+        "意笔"
+      ],
+      "art": "寥寥几笔把龙穿云时的回旋交代清楚，云层留给观者想象。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "白描",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "只用线勾画物象，不加色彩。",
+      "aliases": [
+        "线描"
+      ],
+      "art": "用来检查剑格、衣襟、四肢遮挡与轮廓。落色前先看这张能否读懂。",
+      "refs": [
+        "a-line"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "勾勒",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "用线条交代物体的轮廓与形体转折。",
+      "aliases": [
+        "勾线"
+      ],
+      "art": "机鼻轮廓一气勾出，搭接处线重，受光处提笔。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "没骨",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "借色或墨直接塑形，省去预先勾出的墨线轮廓。",
+      "aliases": [
+        "没骨法"
+      ],
+      "art": "用在远云、花瓣或喷口尾端的染色，边缘随水势化开。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "淡彩",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "以墨为骨架，辅以较清淡的颜色。",
+      "aliases": [
+        "水墨淡彩"
+      ],
+      "art": "让远山以淡青灰分出层次，保留墨线的转折。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "重彩",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "以浓厚鲜明的颜色为主的设色方式，工笔和写意皆可用。",
+      "aliases": [
+        "工笔重彩",
+        "写意重彩"
+      ],
+      "art": "用于局部衣饰和灯彩时，先明确最重要的一块颜色。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "浅绛",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "山水画里常见的淡彩着色方法，以淡赭色等烘染墨稿。",
+      "aliases": [
+        "浅绛山水"
+      ],
+      "art": "画秋日驿路，用淡赭暖坡石，把薄青留给远山。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "青绿山水",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "以石青、石绿等为代表色的山水设色传统。",
+      "aliases": [
+        "青绿",
+        "小青绿"
+      ],
+      "art": "分出石青山脊、青绿坡面和杏白云气，冷暖相间。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "泼墨",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "以泼洒或饱含水墨的阔笔展开墨面，顺其形势成画。",
+      "aliases": [
+        "泼墨法"
+      ],
+      "art": "把机尾的黑浪当成一整股力量，最浓处从转折里压出去。",
+      "line": "“一笔写不开？那就泼出去！”",
+      "lineKind": "示例",
+      "refs": [
+        "a-splash",
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "泼彩",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "以大片流动的颜色自由泼写，常与墨层相接。",
+      "aliases": [
+        "泼彩法"
+      ],
+      "art": "让赤橙尾焰撞进黛黑墨流，颜色在边缘相遇，中心留一线金光。",
+      "refs": [
+        "a-color"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "飞白",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "运笔中，墨线内部露出顺着行笔方向的细白痕。",
+      "aliases": [
+        "飞白笔法",
+        "露白"
+      ],
+      "art": "喷口近处笔锋饱满，远处随速度分成几束疏密不等的白隙。",
+      "line": "“认准那道飞白，他刚从这里过。”",
+      "lineKind": "示例",
+      "refs": [
+        "a-blank"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "留白",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "主动保留空处，让视线、想象和另一物体有伸展的空间。",
+      "aliases": [
+        "计白当黑",
+        "负空间"
+      ],
+      "art": "标题置于暖纸的大空处，向下接浅云，完整机翼可以延伸到画外。",
+      "refs": [],
+      "related": [
+        "a-spare"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "提按",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "提起或压下笔毫，改变与纸面接触的范围和笔画轻重。",
+      "aliases": [
+        "提笔",
+        "按笔"
+      ],
+      "art": "飞剑加速的一段用宽笔按下，抽身转向时用细锋提起。",
+      "refs": [
+        "a-hand",
+        "a-drag"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "中锋",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "锋尖行在笔画中间，线条两边的力道较为匀整。",
+      "aliases": [
+        "中锋用笔"
+      ],
+      "art": "用在剑身长线、笔杆轮廓或需要饱满笔力的主轮廓。",
+      "refs": [
+        "a-drag"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "侧锋",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "锋尖偏在画线的一边，能形成两侧不同的厚薄与虚实。",
+      "aliases": [
+        "侧锋用笔"
+      ],
+      "art": "擦画岩壁或速度拖痕，一边利落，一边散开。",
+      "refs": [
+        "a-drag"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "起笔",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "从笔锋接触纸面到确立方向的过程。",
+      "aliases": [
+        "落笔"
+      ],
+      "art": "让爪尖接触机翼的那一点先见墨，下一段才拖出弧度。",
+      "refs": [
+        "a-call"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "行笔",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "在纸面推进笔锋的过程，轻重、方向、快慢都可变化。",
+      "aliases": [
+        "运笔"
+      ],
+      "art": "沿翼面曲率递送，转折与机身结构呼应。",
+      "refs": [
+        "a-call"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "收笔",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "笔画结束时整束或提离笔锋，让这一笔有明确去处。",
+      "aliases": [
+        "收锋"
+      ],
+      "art": "把尾焰最后一段提细，飞墨越过收束处两三点。",
+      "refs": [
+        "a-call",
+        "a-drag"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "转锋",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "以连续转向带出弧势。",
+      "aliases": [
+        "转笔"
+      ],
+      "art": "御笔扭转时，墨带宽窄渐变，折返处留一个圆转。",
+      "refs": [
+        "a-drag"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "折锋",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "在改变方向时明确做出转角。",
+      "aliases": [
+        "折笔"
+      ],
+      "art": "机关翼的折线、护腕金边的转角可见方折。",
+      "refs": [
+        "a-drag"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "洇墨",
+      "group": "用笔与设色",
+      "kind": "通用",
+      "meaning": "墨和水在吸水的底材中向周围扩散。",
+      "aliases": [
+        "洇开",
+        "洇染",
+        "渗化"
+      ],
+      "art": "封面换画时，落墨处先深，再沿纸面不均匀地漫开，最后显出另一幅画。",
+      "refs": [],
+      "related": [
+        "a-shader"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "视觉重心",
+      "group": "构图与辨形",
+      "kind": "通用",
+      "meaning": "画面中因面积、明暗、颜色和人物视线而引人注目的位置。",
+      "aliases": [
+        "构图重心"
+      ],
+      "art": "让张开的手、红巾方向和笔锋弧线共同指向那支脱手的笔。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "剪影",
+      "group": "构图与辨形",
+      "kind": "通用",
+      "meaning": "省去内部细节后仍能辨认的轮廓大形。",
+      "aliases": [
+        "轮廓剪影",
+        "silhouette"
+      ],
+      "art": "远看时，御笔的软毫、御剑的双刃和木凤的翼板应各自好认。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "尺度参照",
+      "group": "构图与辨形",
+      "kind": "通用",
+      "meaning": "借熟悉的事物说明物体有多大。",
+      "aliases": [
+        "相对尺度",
+        "参照物",
+        "人物与飞机的比例",
+        "人机比例",
+        "比例"
+      ],
+      "art": "先在同一场景摆下整架战机与少年，再按镜头裁切。远近不同的两物不能仅按画面宽度直接换算。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "透视",
+      "group": "构图与辨形",
+      "kind": "通用",
+      "meaning": "同一视点下，物体的投影随深度改变。",
+      "aliases": [
+        "线性透视",
+        "近大远小"
+      ],
+      "art": "座舱前后缘、翼根与进气道都要顺着同一机身朝向。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "景别",
+      "group": "构图与辨形",
+      "kind": "通用",
+      "meaning": "画面纳入多少主体与周围环境。",
+      "aliases": [
+        "远景",
+        "全景",
+        "中景",
+        "近景",
+        "特写"
+      ],
+      "art": "全机远景看翼展和护航关系，近景切到前机身，保留战机体量与少年神态。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "虚实",
+      "group": "构图与辨形",
+      "kind": "通用",
+      "meaning": "用清晰与含蓄、浓重与轻淡的分配，引导视线。",
+      "aliases": [
+        "边缘虚实",
+        "虚实相生"
+      ],
+      "art": "舱沿与脸清楚，飞出的墨迹在风里渐散。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "明度分组",
+      "group": "构图与辨形",
+      "kind": "通用",
+      "meaning": "把相近亮度组织成读得清楚的几个大面。",
+      "aliases": [
+        "明暗大关系",
+        "value grouping"
+      ],
+      "art": "黑色座舱、机腹和进气道呼应，亮机背与云海之间保留边线。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "表面噪声",
+      "group": "构图与辨形",
+      "kind": "通用",
+      "meaning": "本应属于同一面的细碎色差过多，让人难以读出材质与明暗。",
+      "aliases": [
+        "斑驳",
+        "颗粒感",
+        "视觉噪声",
+        "疙里疙瘩",
+        "重复纹理"
+      ],
+      "art": "以宽而连续的色面画胸前披巾。沿折面改变深浅，少数纤维留在边口。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "笔触方向",
+      "group": "构图与辨形",
+      "kind": "通用",
+      "meaning": "每一道笔迹随物体结构、动作或气流行进的方向。",
+      "aliases": [
+        "笔势",
+        "用笔方向"
+      ],
+      "art": "肩头的披巾往结扣聚拢，离身后随风舒展。山、衣料和虎毛分别顺其形体。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "白虎添锋",
+      "group": "封面画卷",
+      "kind": "游戏",
+      "meaning": "白虎把自己的虎纹印在机翼上，沈砚惊讶地回望。",
+      "aliases": [
+        "封面白虎",
+        "长空画卷"
+      ],
+      "art": "短毛白虎从云中探出，黑纹沿翼面延伸。",
+      "line": "“我以为你要拍我呢。”",
+      "lineKind": "示例",
+      "refs": [
+        "a-cover-tiger",
+        "a-menu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "御笔初飞",
+      "group": "封面画卷",
+      "kind": "游戏",
+      "meaning": "沈砚贴着笔杆远望，云间已有战机的影子。",
+      "aliases": [
+        "御笔封面",
+        "长空画卷"
+      ],
+      "art": "笔杆尾端朝飞行方向，笔毫向后，顺着围巾和发带的风势。",
+      "line": "“咦，底下那是什么？跟着我们飞呢！”",
+      "lineKind": "示例",
+      "refs": [
+        "a-cover-brush",
+        "a-menu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "落座之前",
+      "group": "封面画卷",
+      "kind": "游戏",
+      "meaning": "毛笔脱手，墨锋先化成战机的前机身，沈砚正落向打开的座舱。",
+      "aliases": [
+        "敞舱",
+        "长空画卷"
+      ],
+      "art": "保留低矮的固定风挡和敞开的舱口，少年一膝高收、一腿下探。",
+      "line": "“等一下！我还没学过怎么停！”",
+      "lineKind": "示例",
+      "refs": [
+        "a-cover-landing",
+        "a-menu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "与龙竞渡",
+      "group": "封面画卷",
+      "kind": "游戏",
+      "meaning": "青龙从朱日前穿云探首，和战机一同俯冲。",
+      "aliases": [
+        "龙与战机",
+        "长空画卷"
+      ],
+      "art": "青龙长髯与速度方向呼应，深色座舱罩里露出少年侧影。",
+      "line": "“你慢一点！我还要等粮船！”",
+      "lineKind": "示例",
+      "refs": [
+        "a-cover-dragon",
+        "a-menu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "万家同飞",
+      "group": "封面画卷",
+      "kind": "游戏",
+      "meaning": "码头边的船家、孩子和商人各出一笔，天空中的战机将色带汇在一起。",
+      "aliases": [
+        "众人绘机",
+        "长空画卷"
+      ],
+      "art": "小女孩在两位大人之间，渔绳、笔和算盘牵出不同色带。",
+      "line": "“我这一笔，能送你飞过那座山吗？”",
+      "lineKind": "示例",
+      "refs": [
+        "a-cover-harbor",
+        "a-menu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "破云护航",
+      "group": "封面画卷",
+      "kind": "游戏",
+      "meaning": "沈砚驾驶白色战机穿过云海，远处金帆粮船正在跟上。",
+      "aliases": [
+        "战机全景",
+        "长空画卷"
+      ],
+      "art": "黑色舱盖嵌在机身上，朱砂纹路从机腹引向双尾焰。",
+      "line": "“两艘都在。我们回家！”",
+      "lineKind": "示例",
+      "refs": [
+        "a-cover-dive",
+        "a-menu"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "人人用墨",
+      "group": "世界观与玩法备选",
+      "kind": "提案",
+      "meaning": "此世界里人人都能学习用墨，行当和经历影响各人擅长的画法。正邪由做了什么、伤了谁来判断。",
+      "aliases": [
+        "用墨",
+        "墨与五行",
+        "墨力"
+      ],
+      "art": "船家把墨引成缆绳，掌柜用算盘落点，小孩也能在廊檐下补一道避雨的弧线。",
+      "line": "“师父第一天教我写的字，是桥。那天河水涨得可凶了。”",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [],
+      "basis": "创作提案"
+    },
+    {
+      "term": "墨化战机",
+      "group": "世界观与玩法备选",
+      "kind": "提案",
+      "meaning": "沈砚把熟悉的未来飞行器画进眼前世界。御笔、御剑或神兽飞行时都可能成为变化的起点。",
+      "aliases": [
+        "水墨战机",
+        "战机形态",
+        "变形"
+      ],
+      "art": "让原来的运动方向延续到新姿态。机头先成形，剩下一截尾迹顺势化成喷流。",
+      "line": "“你们画的是鸟，我画的是我家那边的鸟。”",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [],
+      "basis": "创作提案"
+    },
+    {
+      "term": "神兽添笔",
+      "group": "世界观与玩法备选",
+      "kind": "提案",
+      "meaning": "神兽依照自己的经验和脾气，主动改动伙伴画出的物件。",
+      "aliases": [
+        "神兽助画",
+        "结契"
+      ],
+      "art": "白虎添几道虎斑，朱雀把翎羽接在机尾。每种改动都跟出手者的性格有关。",
+      "line": "“你的翼太软。借你两道锋刃。”",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [],
+      "basis": "创作提案"
+    },
+    {
+      "term": "借墨与夺墨",
+      "group": "世界观与玩法备选",
+      "kind": "提案",
+      "meaning": "以是否经过同意、所耗代价由谁承担来区分助力与掠夺。限制可来自夺墨不稳或原主能收回。",
+      "aliases": [
+        "夺墨",
+        "反派用墨"
+      ],
+      "art": "护送时墨线各自有来处，遭人强夺时能看见粮船的护符一盏盏熄灭。",
+      "line": "“这不是他的墨。你看，城里的灯全灭了。”",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [],
+      "basis": "创作提案"
+    },
+    {
+      "term": "航迹成招",
+      "group": "世界观与玩法备选",
+      "kind": "提案",
+      "meaning": "让飞行留下的轨迹参与结算。可以借队友补最后一段，容许弧形有偏差。尚未定下操作。",
+      "aliases": [
+        "画轨迹",
+        "墨圈",
+        "航迹封印"
+      ],
+      "art": "把可接续的那一笔提亮。闭环、掠过船侧或两道轨迹相交分别给出不同回应。",
+      "line": "“你管飞，我替你把最后那点儿接上！”",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [],
+      "basis": "创作提案"
+    },
+    {
+      "term": "地面骑战",
+      "group": "世界观与玩法备选",
+      "kind": "提案",
+      "meaning": "让善奔走的神兽在地面借起伏和跳跃穿过不同高度的攻击，和空中伙伴轮流领路。",
+      "aliases": [
+        "横版过关",
+        "跑跳",
+        "地面坐骑"
+      ],
+      "art": "低处桥洞、高处栈道和跳起时的落点要能一眼区分。",
+      "line": "“它不会飞？那可得抓稳了，它在山上跑得比风还快！”",
+      "lineKind": "示例",
+      "refs": [],
+      "related": [],
+      "basis": "创作提案"
+    }
+  ]
+}

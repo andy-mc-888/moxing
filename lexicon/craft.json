@@ -1,0 +1,6306 @@
+{
+  "sources": {
+    "c-dress": {
+      "title": "成都博物馆 云想衣裳古代服饰展",
+      "url": "https://cdmuseum.com/xinwen/202201/2610.html"
+    },
+    "c-silk": {
+      "title": "中国丝绸博物馆 传统服饰復原与丝织",
+      "url": "https://www.chinasilkmuseum.com/yz/info_18.aspx?itemid=26689"
+    },
+    "c-robe": {
+      "title": "中国丝绸博物馆 明墓出土獬豸补圆领袍修复",
+      "url": "https://www.chinasilkmuseum.com/cs/info_164.aspx?itemid=28394&parent="
+    },
+    "c-round": {
+      "title": "国家博物馆 圆领袍的服制史",
+      "url": "https://www.chnmuseum.cn/yj/yjxshjl/hy/fsyjlt/fslt2026/zy2026/202607/t20260721_281013.shtml"
+    },
+    "c-head": {
+      "title": "故宫博物院 陶彩绘男优伶俑及幞头释义",
+      "url": "https://www.dpm.org.cn/collection/sculpture/228344.html"
+    },
+    "c-armor": {
+      "title": "故宫博物院 甲胄释义",
+      "url": "https://www.dpm.org.cn/lemmas/239624.html"
+    },
+    "c-cotton": {
+      "title": "故宫博物院 月白缎绣金龙铜钉棉甲",
+      "url": "https://www.dpm.org.cn/collection/embroider/231859.html"
+    },
+    "c-cb": {
+      "title": "国家博物馆 铜弩机",
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202110/t20211027_251877.shtml"
+    },
+    "c-cb2": {
+      "title": "国家博物馆 青铜弩机",
+      "url": "https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200826_247436.shtml"
+    },
+    "c-cb3": {
+      "title": "国家博物馆 汉世雄风 弩机和瞄准",
+      "url": "https://www.chnmuseum.cn/Portals/0/web/exhibition/exhibitions/201812han/14.html"
+    },
+    "c-pole": {
+      "title": "国家博物馆 三戈青铜戟",
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202110/t20211026_251849.shtml"
+    },
+    "c-boat": {
+      "title": "中国航海博物馆 船舶建造的发展",
+      "url": "https://digital.shmmc.com.cn/frqs/777.jhtml"
+    },
+    "c-junk": {
+      "title": "中国非遗网 水密隔舱福船",
+      "url": "https://www.ihchina.cn/Article/Index/detail?id=10729"
+    },
+    "c-arch": {
+      "title": "故宫博物院 斗栱千千万",
+      "url": "https://www.dpm.org.cn/architectural_art/246282.html"
+    },
+    "c-roof": {
+      "title": "故宫博物院 庑殿顶",
+      "url": "https://www.dpm.org.cn/lemmas/241669.html"
+    },
+    "c-xie": {
+      "title": "故宫博物院 歇山式顶",
+      "url": "https://www.dpm.org.cn/lemmas/241412.html"
+    },
+    "c-water": {
+      "title": "阳泉市水利局 都江堰水利工程",
+      "url": "https://slj.yq.gov.cn/12684/202603/t20260302_2176376.html"
+    },
+    "c-post": {
+      "title": "北京市文物局 中国古代信息传递方式",
+      "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731073/1731074/1728054/index.html"
+    },
+    "c-tally": {
+      "title": "国家博物馆 阳陵虎符",
+      "url": "https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200826_247415.shtml"
+    },
+    "c-cloud": {
+      "title": "故宫博物院 如意式云头纹",
+      "url": "https://www.dpm.org.cn/lemmas/244511.html"
+    },
+    "c-flower": {
+      "title": "故宫博物院 青花折枝花果纹蒜头瓶",
+      "url": "https://www.dpm.org.cn/collection/ceramic/226846.html"
+    },
+    "c-vine": {
+      "title": "故宫博物院 青花缠枝花卉纹双系带盖扁壶",
+      "url": "https://intl.dpm.org.cn/Ceramicsis/790.html"
+    },
+    "c-tea": {
+      "title": "中国非遗网 中国传统制茶技艺及相关习俗",
+      "url": "https://www.ihchina.cn/art/detail/id/26240.html"
+    },
+    "c-green": {
+      "title": "中国非遗网 婺源绿茶制作技艺",
+      "url": "https://www.ihchina.cn/project_details/14614.html"
+    },
+    "c-herb": {
+      "title": "中国非遗网 中药炮制技术",
+      "url": "https://www.ihchina.cn/Article/Index/detail?id=14788"
+    },
+    "c-herb2": {
+      "title": "中国非遗网 中药炮制技艺",
+      "url": "https://www.ihchina.cn/project_details/14791/"
+    },
+    "c-iron": {
+      "title": "《天工开物·治铁》",
+      "url": "https://zh.wikisource.org/zh-hant/天工開物/治鐵"
+    },
+    "c-chisel": {
+      "title": "《天工开物·凿》",
+      "url": "https://zh.wikisource.org/zh-hant/天工開物/鑿"
+    },
+    "c-lantern": {
+      "title": "中国非遗网 洛阳宫灯",
+      "url": "https://www.ihchina.cn/project_details/14068.html"
+    },
+    "c-shadow": {
+      "title": "中国非遗网 皮影戏及其技艺",
+      "url": "https://www.ihchina.cn/art/detail/id/18619.html"
+    },
+    "c-clock": {
+      "title": "故宫博物院 日晷",
+      "url": "https://www.dpm.org.cn/lemmas/240224.html"
+    },
+    "c-arttown": {
+      "title": "《墨行》角色原画造型与装备",
+      "url": "art/towns/sources.json"
+    },
+    "c-artshen": {
+      "title": "《墨行》沈砚全身转面、动作定稿",
+      "url": "art/shen/sources.json"
+    },
+    "c-artwares": {
+      "title": "《墨行》物品原画",
+      "url": "art/wares/sources.json"
+    },
+    "c-artsky": {
+      "title": "《墨行》机关兽原画",
+      "url": "art/sky/sources.json"
+    },
+    "c-task": {
+      "title": "《墨行》四城主线故事",
+      "url": "src/tasks.js#jobs"
+    },
+    "c-foundry": {
+      "title": "《墨行》机关城阵法",
+      "url": "src/foundry-puzzles.js#runeNamesSky"
+    },
+    "c-voyage": {
+      "title": "《墨行》镖令与航段",
+      "url": "src/air-contracts.js#configureContract"
+    },
+    "c-dict-001": {
+      "title": "汉典 · 交领",
+      "url": "https://www.zdic.net/hans/交领"
+    },
+    "c-dict-002": {
+      "title": "汉典 · 右衽",
+      "url": "https://www.zdic.net/hans/右衽"
+    },
+    "c-dict-003": {
+      "title": "汉典 · 裳",
+      "url": "https://www.zdic.net/hans/裳"
+    },
+    "c-dict-004": {
+      "title": "汉典 · 襦裙",
+      "url": "https://www.zdic.net/hans/襦裙"
+    },
+    "c-dict-005": {
+      "title": "汉典 · 中衣",
+      "url": "https://www.zdic.net/hans/中衣"
+    },
+    "c-dict-006": {
+      "title": "汉典 · 氅",
+      "url": "https://www.zdic.net/hans/氅"
+    },
+    "c-dict-007": {
+      "title": "汉典 · 披风",
+      "url": "https://www.zdic.net/hans/披风"
+    },
+    "c-dict-008": {
+      "title": "汉典 · 袈裟",
+      "url": "https://www.zdic.net/hans/袈裟"
+    },
+    "c-dict-009": {
+      "title": "汉典 · 偏袒",
+      "url": "https://www.zdic.net/hans/偏袒"
+    },
+    "c-dict-010": {
+      "title": "汉典 · 下摆",
+      "url": "https://www.zdic.net/hans/下摆"
+    },
+    "c-dict-011": {
+      "title": "汉典 · 步摇",
+      "url": "https://www.zdic.net/hans/步摇"
+    },
+    "c-dict-013": {
+      "title": "汉典 · 斗笠",
+      "url": "https://www.zdic.net/hans/斗笠"
+    },
+    "c-dict-014": {
+      "title": "汉典 · 蓑衣",
+      "url": "https://www.zdic.net/hans/蓑衣"
+    },
+    "c-dict-015": {
+      "title": "汉典 · 玉环",
+      "url": "https://www.zdic.net/hans/玉环"
+    },
+    "c-dict-016": {
+      "title": "汉典 · 回纹",
+      "url": "https://www.zdic.net/hans/回纹"
+    },
+    "c-dict-017": {
+      "title": "汉典 · 甲胄",
+      "url": "https://www.zdic.net/hans/甲胄"
+    },
+    "c-dict-018": {
+      "title": "汉典 · 矛",
+      "url": "https://www.zdic.net/hans/矛"
+    },
+    "c-dict-019": {
+      "title": "汉典 · 枪",
+      "url": "https://www.zdic.net/hans/枪"
+    },
+    "c-dict-020": {
+      "title": "汉典 · 枪缨",
+      "url": "https://www.zdic.net/hans/枪缨"
+    },
+    "c-dict-021": {
+      "title": "汉典 · 槊",
+      "url": "https://www.zdic.net/hans/槊"
+    },
+    "c-dict-022": {
+      "title": "汉典 · 戈",
+      "url": "https://www.zdic.net/hans/戈"
+    },
+    "c-dict-023": {
+      "title": "汉典 · 戟",
+      "url": "https://www.zdic.net/hans/戟"
+    },
+    "c-dict-024": {
+      "title": "汉典 · 柲",
+      "url": "https://www.zdic.net/hans/柲"
+    },
+    "c-dict-025": {
+      "title": "汉典 · 棍",
+      "url": "https://www.zdic.net/hans/棍"
+    },
+    "c-dict-026": {
+      "title": "汉典 · 钺",
+      "url": "https://www.zdic.net/hans/钺"
+    },
+    "c-dict-027": {
+      "title": "汉典 · 弓",
+      "url": "https://www.zdic.net/hans/弓"
+    },
+    "c-dict-029": {
+      "title": "汉典 · 望山",
+      "url": "https://www.zdic.net/hans/望山"
+    },
+    "c-dict-030": {
+      "title": "汉典 · 弓步",
+      "url": "https://www.zdic.net/hans/弓步"
+    },
+    "c-dict-032": {
+      "title": "汉典 · 船舷",
+      "url": "https://www.zdic.net/hans/船舷"
+    },
+    "c-dict-033": {
+      "title": "汉典 · 龙骨",
+      "url": "https://www.zdic.net/hans/龙骨"
+    },
+    "c-dict-034": {
+      "title": "汉典 · 桅杆",
+      "url": "https://www.zdic.net/hans/桅杆"
+    },
+    "c-dict-035": {
+      "title": "汉典 · 舵",
+      "url": "https://www.zdic.net/hans/舵"
+    },
+    "c-dict-036": {
+      "title": "汉典 · 舵工",
+      "url": "https://www.zdic.net/hans/舵工"
+    },
+    "c-dict-037": {
+      "title": "汉典 · 橹",
+      "url": "https://www.zdic.net/hans/橹"
+    },
+    "c-dict-038": {
+      "title": "汉典 · 桨",
+      "url": "https://www.zdic.net/hans/桨"
+    },
+    "c-dict-039": {
+      "title": "汉典 · 纤夫",
+      "url": "https://www.zdic.net/hans/纤夫"
+    },
+    "c-dict-040": {
+      "title": "汉典 · 系泊",
+      "url": "https://www.zdic.net/hans/系泊"
+    },
+    "c-dict-041": {
+      "title": "汉典 · 锚",
+      "url": "https://www.zdic.net/hans/锚"
+    },
+    "c-dict-042": {
+      "title": "汉典 · 渡口",
+      "url": "https://www.zdic.net/hans/渡口"
+    },
+    "c-dict-043": {
+      "title": "汉典 · 埠头",
+      "url": "https://www.zdic.net/hans/埠头"
+    },
+    "c-dict-044": {
+      "title": "汉典 · 栈桥",
+      "url": "https://www.zdic.net/hans/栈桥"
+    },
+    "c-dict-045": {
+      "title": "汉典 · 货栈",
+      "url": "https://www.zdic.net/hans/货栈"
+    },
+    "c-dict-046": {
+      "title": "汉典 · 镖局",
+      "url": "https://www.zdic.net/hans/镖局"
+    },
+    "c-dict-047": {
+      "title": "汉典 · 镖师",
+      "url": "https://www.zdic.net/hans/镖师"
+    },
+    "c-dict-048": {
+      "title": "汉典 · 水闸",
+      "url": "https://www.zdic.net/hans/水闸"
+    },
+    "c-dict-049": {
+      "title": "汉典 · 堰",
+      "url": "https://www.zdic.net/hans/堰"
+    },
+    "c-dict-050": {
+      "title": "汉典 · 引水",
+      "url": "https://www.zdic.net/hans/引水"
+    },
+    "c-dict-051": {
+      "title": "汉典 · 汲水",
+      "url": "https://www.zdic.net/hans/汲水"
+    },
+    "c-dict-052": {
+      "title": "汉典 · 辘轳",
+      "url": "https://www.zdic.net/hans/辘轳"
+    },
+    "c-dict-053": {
+      "title": "汉典 · 桥台",
+      "url": "https://www.zdic.net/hans/桥台"
+    },
+    "c-dict-054": {
+      "title": "汉典 · 桥墩",
+      "url": "https://www.zdic.net/hans/桥墩"
+    },
+    "c-dict-055": {
+      "title": "汉典 · 桥面",
+      "url": "https://www.zdic.net/hans/桥面"
+    },
+    "c-dict-056": {
+      "title": "汉典 · 城垛",
+      "url": "https://www.zdic.net/hans/城垛"
+    },
+    "c-dict-057": {
+      "title": "汉典 · 雉堞",
+      "url": "https://www.zdic.net/hans/雉堞"
+    },
+    "c-dict-058": {
+      "title": "汉典 · 瓮城",
+      "url": "https://www.zdic.net/hans/瓮城"
+    },
+    "c-dict-059": {
+      "title": "汉典 · 城楼",
+      "url": "https://www.zdic.net/hans/城楼"
+    },
+    "c-dict-060": {
+      "title": "汉典 · 斗栱",
+      "url": "https://www.zdic.net/hans/斗栱"
+    },
+    "c-dict-061": {
+      "title": "汉典 · 榫头",
+      "url": "https://www.zdic.net/hans/榫头"
+    },
+    "c-dict-062": {
+      "title": "汉典 · 卯眼",
+      "url": "https://www.zdic.net/hans/卯眼"
+    },
+    "c-dict-063": {
+      "title": "汉典 · 梁",
+      "url": "https://www.zdic.net/hans/梁"
+    },
+    "c-dict-064": {
+      "title": "汉典 · 柱",
+      "url": "https://www.zdic.net/hans/柱"
+    },
+    "c-dict-065": {
+      "title": "汉典 · 檩",
+      "url": "https://www.zdic.net/hans/檩"
+    },
+    "c-dict-066": {
+      "title": "汉典 · 椽",
+      "url": "https://www.zdic.net/hans/椽"
+    },
+    "c-dict-067": {
+      "title": "汉典 · 瓦当",
+      "url": "https://www.zdic.net/hans/瓦当"
+    },
+    "c-dict-068": {
+      "title": "汉典 · 滴水",
+      "url": "https://www.zdic.net/hans/滴水"
+    },
+    "c-dict-069": {
+      "title": "汉典 · 飞檐",
+      "url": "https://www.zdic.net/hans/飞檐"
+    },
+    "c-dict-070": {
+      "title": "汉典 · 铸造",
+      "url": "https://www.zdic.net/hans/铸造"
+    },
+    "c-dict-071": {
+      "title": "汉典 · 锻造",
+      "url": "https://www.zdic.net/hans/锻造"
+    },
+    "c-dict-072": {
+      "title": "汉典 · 炉膛",
+      "url": "https://www.zdic.net/hans/炉膛"
+    },
+    "c-dict-073": {
+      "title": "汉典 · 坩埚",
+      "url": "https://www.zdic.net/hans/坩埚"
+    },
+    "c-dict-074": {
+      "title": "汉典 · 刨",
+      "url": "https://www.zdic.net/hans/刨"
+    },
+    "c-dict-075": {
+      "title": "汉典 · 墨斗",
+      "url": "https://www.zdic.net/hans/墨斗"
+    },
+    "c-dict-076": {
+      "title": "汉典 · 规",
+      "url": "https://www.zdic.net/hans/规"
+    },
+    "c-dict-077": {
+      "title": "汉典 · 矩",
+      "url": "https://www.zdic.net/hans/矩"
+    },
+    "c-dict-078": {
+      "title": "汉典 · 齿轮",
+      "url": "https://www.zdic.net/hans/齿轮"
+    },
+    "c-dict-079": {
+      "title": "汉典 · 轮轴",
+      "url": "https://www.zdic.net/hans/轮轴"
+    },
+    "c-dict-080": {
+      "title": "汉典 · 轴承",
+      "url": "https://www.zdic.net/hans/轴承"
+    },
+    "c-dict-081": {
+      "title": "汉典 · 铆钉",
+      "url": "https://www.zdic.net/hans/铆钉"
+    },
+    "c-dict-082": {
+      "title": "汉典 · 杠杆",
+      "url": "https://www.zdic.net/hans/杠杆"
+    },
+    "c-dict-083": {
+      "title": "汉典 · 漏刻",
+      "url": "https://www.zdic.net/hans/漏刻"
+    },
+    "c-dict-084": {
+      "title": "汉典 · 稻谷",
+      "url": "https://www.zdic.net/hans/稻谷"
+    },
+    "c-dict-085": {
+      "title": "汉典 · 插秧",
+      "url": "https://www.zdic.net/hans/插秧"
+    },
+    "c-dict-086": {
+      "title": "汉典 · 灌溉",
+      "url": "https://www.zdic.net/hans/灌溉"
+    },
+    "c-dict-087": {
+      "title": "汉典 · 簸箕",
+      "url": "https://www.zdic.net/hans/簸箕"
+    },
+    "c-dict-088": {
+      "title": "汉典 · 算筹",
+      "url": "https://www.zdic.net/hans/算筹"
+    },
+    "c-dict-089": {
+      "title": "汉典 · 算盘",
+      "url": "https://www.zdic.net/hans/算盘"
+    },
+    "c-dict-090": {
+      "title": "汉典 · 牙行",
+      "url": "https://www.zdic.net/hans/牙行"
+    },
+    "c-dict-091": {
+      "title": "汉典 · 茶菁",
+      "url": "https://www.zdic.net/hans/茶菁"
+    },
+    "c-dict-092": {
+      "title": "汉典 · 茶寮",
+      "url": "https://www.zdic.net/hans/茶寮"
+    },
+    "c-dict-093": {
+      "title": "汉典 · 石磨",
+      "url": "https://www.zdic.net/hans/石磨"
+    },
+    "c-dict-094": {
+      "title": "汉典 · 郎中",
+      "url": "https://www.zdic.net/hans/郎中"
+    },
+    "c-dict-095": {
+      "title": "汉典 · 汤剂",
+      "url": "https://www.zdic.net/hans/汤剂"
+    },
+    "c-dict-096": {
+      "title": "汉典 · 药丸",
+      "url": "https://www.zdic.net/hans/药丸"
+    },
+    "c-dict-097": {
+      "title": "汉典 · 捕快",
+      "url": "https://www.zdic.net/hans/捕快"
+    },
+    "c-dict-098": {
+      "title": "汉典 · 捕头",
+      "url": "https://www.zdic.net/hans/捕头"
+    },
+    "c-dict-099": {
+      "title": "汉典 · 关隘",
+      "url": "https://www.zdic.net/hans/关隘"
+    },
+    "c-dict-100": {
+      "title": "汉典 · 岗哨",
+      "url": "https://www.zdic.net/hans/岗哨"
+    },
+    "c-dict-101": {
+      "title": "汉典 · 虎符",
+      "url": "https://www.zdic.net/hans/虎符"
+    },
+    "c-dict-102": {
+      "title": "汉典 · 印信",
+      "url": "https://www.zdic.net/hans/印信"
+    },
+    "c-dict-103": {
+      "title": "汉典 · 印绶",
+      "url": "https://www.zdic.net/hans/印绶"
+    },
+    "c-dict-104": {
+      "title": "汉典 · 封泥",
+      "url": "https://www.zdic.net/hans/封泥"
+    },
+    "c-dict-105": {
+      "title": "汉典 · 公文",
+      "url": "https://www.zdic.net/hans/公文"
+    },
+    "c-dict-106": {
+      "title": "汉典 · 告示",
+      "url": "https://www.zdic.net/hans/告示"
+    },
+    "c-dict-107": {
+      "title": "汉典 · 令牌",
+      "url": "https://www.zdic.net/hans/令牌"
+    },
+    "c-dict-108": {
+      "title": "汉典 · 驿站",
+      "url": "https://www.zdic.net/hans/驿站"
+    },
+    "c-dict-109": {
+      "title": "汉典 · 急递铺",
+      "url": "https://www.zdic.net/hans/急递铺"
+    },
+    "c-dict-110": {
+      "title": "汉典 · 客栈",
+      "url": "https://www.zdic.net/hans/客栈"
+    },
+    "c-dict-111": {
+      "title": "汉典 · 行脚",
+      "url": "https://www.zdic.net/hans/行脚"
+    },
+    "c-dict-112": {
+      "title": "汉典 · 梨园",
+      "url": "https://www.zdic.net/hans/梨园"
+    },
+    "c-dict-113": {
+      "title": "汉典 · 戏班",
+      "url": "https://www.zdic.net/hans/戏班"
+    },
+    "c-dict-114": {
+      "title": "汉典 · 班主",
+      "url": "https://www.zdic.net/hans/班主"
+    },
+    "c-dict-115": {
+      "title": "汉典 · 青衣",
+      "url": "https://www.zdic.net/hans/青衣"
+    },
+    "c-dict-116": {
+      "title": "汉典 · 花旦",
+      "url": "https://www.zdic.net/hans/花旦"
+    },
+    "c-dict-117": {
+      "title": "汉典 · 武生",
+      "url": "https://www.zdic.net/hans/武生"
+    },
+    "c-dict-118": {
+      "title": "汉典 · 水袖",
+      "url": "https://www.zdic.net/hans/水袖"
+    },
+    "c-dict-119": {
+      "title": "汉典 · 行头",
+      "url": "https://www.zdic.net/hans/行头"
+    },
+    "c-dict-121": {
+      "title": "汉典 · 折子戏",
+      "url": "https://www.zdic.net/hans/折子戏"
+    },
+    "c-dict-122": {
+      "title": "汉典 · 唱念做打",
+      "url": "https://www.zdic.net/hans/唱念做打"
+    },
+    "c-zha": {
+      "title": "上海市民族和宗教事务局 铁甲依然在",
+      "url": "https://mzzj.sh.gov.cn/2021xwzx_rdyw/20240508/e9d0be62ba264a3b8ee1c18593b13bfe.html"
+    },
+    "c-zha2": {
+      "title": "中国政务 徐州博物馆文物中的铁札甲",
+      "url": "https://zw.china.com.cn/2023-01/03/content_85037635.html"
+    },
+    "c-pudao": {
+      "title": "教育部重编国语辞典 · 朴刀",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=26362&q=1&word=%E6%9C%B4"
+    },
+    "c-recurve": {
+      "title": "World Archery 技术资料 反曲弓结构",
+      "url": "https://extranet.worldarchery.sport/documents/index.php/Media/Information_Sheets/002_The_Recurve_Bow.pdf#page=1"
+    },
+    "c-waistblade": {
+      "title": "故宫博物院 玉柄金桃皮鞘孔纯腰刀",
+      "url": "https://www.dpm.org.cn/collection/defense/234709.html"
+    },
+    "c-guard": {
+      "title": "故宫博物院 镡释义",
+      "url": "https://www.dpm.org.cn/lemmas/242484.html"
+    },
+    "c-bowarts": {
+      "title": "沈阳故宫博物院 弓马凝辉清宫骑射文物展",
+      "url": "https://www.sypm.org.cn/zhanlan_3/50.html"
+    },
+    "c-quiver": {
+      "title": "《太平御览·兵部八十一·箭筒》",
+      "url": "https://ctext.org/text.pl?if=en&node=379874&remap=gb"
+    },
+    "c-stance": {
+      "title": "中国武术协会 武术套路竞赛规则与裁判法 · 步型",
+      "url": "https://wushu-api.wushu.com.cn/upload/20230419/168190528982956.pdf#page=87"
+    },
+    "c-salute": {
+      "title": "国家体育总局 武术与北京奥运会 · 抱拳礼",
+      "url": "https://www.sport.gov.cn/n322/n3407/n3415/c564796/content.html"
+    },
+    "c-school-moves": {
+      "title": "北京教育资料 武术动作分类与少年拳",
+      "url": "https://jw.beijing.gov.cn/bjzj/gdzyreport/zdreport/202304/P020250611591230090515.pdf#page=37"
+    },
+    "c-opera": {
+      "title": "福建京剧院 京剧行当分类",
+      "url": "https://wlt.fujian.gov.cn/hdjl/wdxd/202112/t20211208_5790384.htm"
+    },
+    "c-kao": {
+      "title": "故宫博物院 绿色缎平金绣网纹二龙戏珠纹男靠",
+      "url": "https://www.dpm.org.cn/collection/music/232805.html"
+    },
+    "c-headdress": {
+      "title": "中国舞台美术学会 京剧头面详解",
+      "url": "https://www.trueart.com/news/196090.html"
+    },
+    "c-buyao": {
+      "title": "中国国家博物馆 草原盛开金步摇",
+      "url": "https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_33113.shtml"
+    },
+    "c-skirt": {
+      "title": "服饰博物馆 关于曲裾和直裾",
+      "url": "https://www.jift.edu.cn/fsbwgn/info/1301/9545.htm"
+    },
+    "c-wheelhub": {
+      "title": "贵州省博物馆 东汉铜车马",
+      "url": "https://www.gzmuseum.com/gbyw/202307/647.html"
+    },
+    "c-chinese-sail": {
+      "title": "中国航海博物馆 传统帆船的船型",
+      "url": "https://digital.shmmc.com.cn/cxzl/624.jhtml"
+    },
+    "c-sail": {
+      "title": "中国航海博物馆 风帆",
+      "url": "https://digital.shmmc.com.cn/cbjs/682.jhtml"
+    },
+    "c-track": {
+      "title": "济宁博物馆 浙东运河古纤道",
+      "url": "https://www.jiningmuseum.com/list/article_details.do?articleId=1932"
+    },
+    "c-zhaozhou": {
+      "title": "赵县人民政府 赵州桥",
+      "url": "https://www.zhaoxian.gov.cn/columns/7558c04f-250e-4c72-a91c-425e1b5a8a17/202306/26/9c718990-9c93-471a-9e27-20c31de59149.html"
+    },
+    "c-greatwall": {
+      "title": "中国文化研究院 解构长城构造",
+      "url": "https://chiculture.org.hk/index.php/sc/china-five-thousand-years/562"
+    },
+    "c-roofs": {
+      "title": "恭王府博物馆 屋顶的叫法",
+      "url": "https://www.pgm.org.cn/pgm/wfjz/201808/2865cc2b6580425ea8c82f88e7cc7180.shtml"
+    },
+    "c-joinery": {
+      "title": "上海市绿化和市容管理局 榫卯中国建筑之魂",
+      "url": "https://lhsr.sh.gov.cn/jnylwh/20220824/d661964a3eb9431c82086dd295f81f0a.html"
+    },
+    "c-corner": {
+      "title": "故宫博物院 角楼",
+      "url": "https://www.dpm.org.cn/explore/building/236522.html"
+    },
+    "c-tile": {
+      "title": "故宫西南角楼明清瓦件对比",
+      "url": "https://img.dpm.org.cn/Uploads/File/2020/02/19/u5e4d00111f849.pdf#page=12"
+    },
+    "c-armillary": {
+      "title": "重庆科技馆 浑仪",
+      "url": "https://www.cqkjg.cn/web/article/1408734546378559488/web/content_1408734546378559488.html"
+    },
+    "c-waterclock": {
+      "title": "故宫博物院 兽耳八卦铜壶滴漏",
+      "url": "https://www.dpm.org.cn/collection/clock/234695.html"
+    },
+    "c-bronze-mirror": {
+      "title": "河南博物院 西汉见日之光透光镜",
+      "url": "https://www.chnmus.net/ch/collection/appraise/details.html?id=512152278364847518"
+    },
+    "c-smith": {
+      "title": "中国非遗网 渐行渐远的民间古老职业打铁匠",
+      "url": "https://www.ihchina.cn/news_1_details/10661.html"
+    },
+    "c-mold": {
+      "title": "珠海博物馆 青铜器铸造范模",
+      "url": "https://www.zhmuseum.org.cn/wen/w2dInfo?id=20"
+    },
+    "c-mortar": {
+      "title": "国家中医药博物馆 铜药臼铜药釜",
+      "url": "https://www.nmtcm.cn/collection_detail/64.html"
+    },
+    "c-medicinegrind": {
+      "title": "国家中医药博物馆 壸门座药碾",
+      "url": "https://www.nmtcm.cn/collection_detail/22.html"
+    },
+    "c-pharmacy": {
+      "title": "中国药科大学药学博物馆",
+      "url": "https://zyxy.cpu.edu.cn/f6/20/c11970a194080/page.htm"
+    },
+    "c-riceharvest": {
+      "title": "成都博物馆 博物馆里的春种秋收",
+      "url": "https://cdmuseum.com/xinwen/202204/2708.html"
+    },
+    "c-ricepound": {
+      "title": "中国国家博物馆 宠妃何堪舂米工",
+      "url": "https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_33130.shtml"
+    },
+    "c-relief": {
+      "title": "全国哲学社会科学工作办公室 宋代仓储制度的发展与创新",
+      "url": "https://www.nopss.gov.cn/n1/2023/0329/c448883-32653624.html"
+    },
+    "c-grainmeasure": {
+      "title": "央广网 中国古代粮食计量工具米斗和升",
+      "url": "https://ent.cnr.cn/yunhe/pp/bwg/20210916/t20210916_525603451.shtml"
+    },
+    "c-deed": {
+      "title": "中国人民大学博物馆馆藏介绍·徽州地契",
+      "url": "https://ltx.ruc.edu.cn/docs/2020-05/b8dcda19baf543629d94288d88314e3b.pdf#page=91"
+    },
+    "c-bricktea": {
+      "title": "尤溪县人民政府 饮用砖茶消费提示",
+      "url": "https://www.fjyx.gov.cn/zwgk/spyp/xfts/202311/t20231102_1971545.htm"
+    },
+    "c-travelpass": {
+      "title": "新疆故事 石染典过所",
+      "url": "https://www.tlfw.net/ly/202510/t20251017_31126718.html"
+    },
+    "c-sealclay": {
+      "title": "山东大学媒体资料 战国玺印与封泥",
+      "url": "https://www.media.sdu.edu.cn/info/1002/31522.htm"
+    },
+    "c-inkpad": {
+      "title": "中国非遗网 印泥制作技艺",
+      "url": "https://www.ihchina.cn/project_details/14564.html"
+    },
+    "c-wick": {
+      "title": "教育部重编国语辞典 · 灯芯",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=44645&la=0&powerMode=0"
+    },
+    "c-riverlight": {
+      "title": "中国非遗网 放河灯（松花江放河灯）",
+      "url": "https://www.ihchina.cn/project_details/23621/"
+    },
+    "c-paper-cut": {
+      "title": "中国非遗网 中国剪纸",
+      "url": "https://www.ihchina.cn/Article/Index/detail?id=11784"
+    },
+    "c-escorthouse": {
+      "title": "平遥同兴公镖局博物馆",
+      "url": "https://www.pytxgbj.cn/"
+    },
+    "c-art-towns-lu.png": {
+      "title": "《墨行》towns原画 · lu.png",
+      "url": "art/towns/sources.json#lu.png"
+    },
+    "c-art-towns-su.png": {
+      "title": "《墨行》towns原画 · su.png",
+      "url": "art/towns/sources.json#su.png"
+    },
+    "c-art-shen-turn.png": {
+      "title": "《墨行》shen原画 · turn.png",
+      "url": "art/shen/sources.json#turn.png"
+    },
+    "c-art-shen-faces.png": {
+      "title": "《墨行》shen原画 · faces.png",
+      "url": "art/shen/sources.json#faces.png"
+    },
+    "c-art-towns-yun.png": {
+      "title": "《墨行》towns原画 · yun.png",
+      "url": "art/towns/sources.json#yun.png"
+    },
+    "c-art-towns-jing.png": {
+      "title": "《墨行》towns原画 · jing.png",
+      "url": "art/towns/sources.json#jing.png"
+    },
+    "c-art-towns-yan.png": {
+      "title": "《墨行》towns原画 · yan.png",
+      "url": "art/towns/sources.json#yan.png"
+    },
+    "c-art-towns-gu.png": {
+      "title": "《墨行》towns原画 · gu.png",
+      "url": "art/towns/sources.json#gu.png"
+    },
+    "c-art-towns-shan.png": {
+      "title": "《墨行》towns原画 · shan.png",
+      "url": "art/towns/sources.json#shan.png"
+    },
+    "c-art-towns-xu.png": {
+      "title": "《墨行》towns原画 · xu.png",
+      "url": "art/towns/sources.json#xu.png"
+    },
+    "c-art-towns-jiang.png": {
+      "title": "《墨行》towns原画 · jiang.png",
+      "url": "art/towns/sources.json#jiang.png"
+    },
+    "c-art-towns-fang.png": {
+      "title": "《墨行》towns原画 · fang.png",
+      "url": "art/towns/sources.json#fang.png"
+    },
+    "c-art-towns-lin.png": {
+      "title": "《墨行》towns原画 · lin.png",
+      "url": "art/towns/sources.json#lin.png"
+    },
+    "c-art-towns-bai.png": {
+      "title": "《墨行》towns原画 · bai.png",
+      "url": "art/towns/sources.json#bai.png"
+    },
+    "c-art-towns-tie.png": {
+      "title": "《墨行》towns原画 · tie.png",
+      "url": "art/towns/sources.json#tie.png"
+    },
+    "c-art-towns-qing.png": {
+      "title": "《墨行》towns原画 · qing.png",
+      "url": "art/towns/sources.json#qing.png"
+    },
+    "c-art-sky-cicada.png": {
+      "title": "《墨行》sky原画 · cicada.png",
+      "url": "art/sky/sources.json#cicada.png"
+    },
+    "c-art-wares-alchemy.png": {
+      "title": "《墨行》wares原画 · alchemy.png",
+      "url": "art/wares/sources.json#alchemy.png"
+    },
+    "c-art-school-tiewan.png": {
+      "title": "《墨行》school原画 · tiewan.png",
+      "url": "art/school/sources.json#tiewan.png"
+    },
+    "c-art-shen-ward.gif": {
+      "title": "《墨行》shen原画 · ward.gif",
+      "url": "art/shen/sources.json#ward.gif"
+    },
+    "c-art-school-tiewan-hit.gif": {
+      "title": "《墨行》school原画 · tiewan-hit.gif",
+      "url": "art/school/sources.json#tiewan-hit.gif"
+    },
+    "c-art-school-ziying.png": {
+      "title": "《墨行》school原画 · ziying.png",
+      "url": "art/school/sources.json#ziying.png"
+    },
+    "c-art-school-ziying-hit.gif": {
+      "title": "《墨行》school原画 · ziying-hit.gif",
+      "url": "art/school/sources.json#ziying-hit.gif"
+    },
+    "c-art-shen-fist.png": {
+      "title": "《墨行》shen原画 · fist.png",
+      "url": "art/shen/sources.json#fist.png"
+    },
+    "c-art-shen-punch.gif": {
+      "title": "《墨行》shen原画 · punch.gif",
+      "url": "art/shen/sources.json#punch.gif"
+    },
+    "c-art-shen-rise.gif": {
+      "title": "《墨行》shen原画 · rise.gif",
+      "url": "art/shen/sources.json#rise.gif"
+    },
+    "c-art-shen-palm.gif": {
+      "title": "《墨行》shen原画 · palm.gif",
+      "url": "art/shen/sources.json#palm.gif"
+    },
+    "c-art-school-qingyi.png": {
+      "title": "《墨行》school原画 · qingyi.png",
+      "url": "art/school/sources.json#qingyi.png"
+    },
+    "c-art-school-qingyi-hit.gif": {
+      "title": "《墨行》school原画 · qingyi-hit.gif",
+      "url": "art/school/sources.json#qingyi-hit.gif"
+    },
+    "c-art-shen-kick.gif": {
+      "title": "《墨行》shen原画 · kick.gif",
+      "url": "art/shen/sources.json#kick.gif"
+    },
+    "c-art-shen-run.png": {
+      "title": "《墨行》shen原画 · run.png",
+      "url": "art/shen/sources.json#run.png"
+    },
+    "c-art-wares-supplies.png": {
+      "title": "《墨行》wares原画 · supplies.png",
+      "url": "art/wares/sources.json#supplies.png"
+    },
+    "c-art-wares-civics.png": {
+      "title": "《墨行》wares原画 · civics.png",
+      "url": "art/wares/sources.json#civics.png"
+    },
+    "c-art-sky-baize-move.gif": {
+      "title": "《墨行》sky原画 · baize-move.gif",
+      "url": "art/sky/sources.json#baize-move.gif"
+    },
+    "c-art-sky-eagle-move.gif": {
+      "title": "《墨行》sky原画 · eagle-move.gif",
+      "url": "art/sky/sources.json#eagle-move.gif"
+    },
+    "c-art-wares-wares.png": {
+      "title": "《墨行》wares原画 · wares.png",
+      "url": "art/wares/sources.json#wares.png"
+    },
+    "c-art-wares-plants.png": {
+      "title": "《墨行》wares原画 · plants.png",
+      "url": "art/wares/sources.json#plants.png"
+    },
+    "c-art-sky-kite.png": {
+      "title": "《墨行》sky原画 · kite.png",
+      "url": "art/sky/sources.json#kite.png"
+    },
+    "c-art-sky-kite-move.gif": {
+      "title": "《墨行》sky原画 · kite-move.gif",
+      "url": "art/sky/sources.json#kite-move.gif"
+    },
+    "c-art-wares-fittings.png": {
+      "title": "《墨行》wares原画 · fittings.png",
+      "url": "art/wares/sources.json#fittings.png"
+    },
+    "c-art-sky-frost.png": {
+      "title": "《墨行》sky原画 · frost.png",
+      "url": "art/sky/sources.json#frost.png"
+    },
+    "c-art-sky-king.png": {
+      "title": "《墨行》sky原画 · king.png",
+      "url": "art/sky/sources.json#king.png"
+    },
+    "c-dict-b001": {
+      "title": "< 短褐 : ㄉㄨㄢˇ ㄏㄜˊ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=48326&q=1&word=%E5%92%8C%E8%B0%90"
+    },
+    "c-dict-b002": {
+      "title": "绑腿的意思|汉典「绑腿」词语解释",
+      "url": "https://zdic.net/hans/%E7%BB%91%E8%85%BF"
+    },
+    "c-dict-b003": {
+      "title": "< 皁靴 : ㄗㄠˋ ㄒㄩㄝ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=138666&la=0&powerMode=0"
+    },
+    "c-dict-b004": {
+      "title": "< 布鞋 : ㄅㄨˋ ㄒㄧㄝˊ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=22124&la=0&powerMode=0"
+    },
+    "c-dict-b005": {
+      "title": "<草鞋> 辭典檢視 - 教育部《國語辭典簡編本》2021",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=38082&la=0&powerMode=0"
+    },
+    "c-dict-b006": {
+      "title": "< 衩 : ㄔㄚˋ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=8272&la=0&powerMode=0"
+    },
+    "c-dict-b007": {
+      "title": "髻 jì - 汉典",
+      "url": "https://zdic.net/hans/%E9%AB%BB"
+    },
+    "c-dict-b008": {
+      "title": "<簪> 辭典檢視 - 教育部《國語辭典簡編本》2021",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=37260"
+    },
+    "c-dict-b009": {
+      "title": "絛 tāo - 汉典",
+      "url": "https://zdic.net/hans/%E7%B5%9B"
+    },
+    "c-dict-b010": {
+      "title": "流苏的意思|汉典「流苏」词语解释",
+      "url": "https://zdic.net/hans/%E6%B5%81%E8%8B%8F"
+    },
+    "c-dict-b011": {
+      "title": "云雷纹的意思|汉典「云雷纹」词语解释",
+      "url": "https://zdic.net/hans/%E4%BA%91%E9%9B%B7%E7%BA%B9"
+    },
+    "c-dict-b012": {
+      "title": "< 胸甲 : ㄒㄩㄥ ㄐㄧㄚˇ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=112873&q=1&word=%E7%94%B2"
+    },
+    "c-dict-b013": {
+      "title": "<刀> 辭典檢視 - 教育部《國語辭典簡編本》2021",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=7584&la=0&powerMode=0"
+    },
+    "c-dict-b014": {
+      "title": "< 艉 : ㄨㄟˇ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=11419&la=0&powerMode=0"
+    },
+    "c-dict-b015": {
+      "title": "<甲板> 辭典檢視 - 教育部《國語辭典簡編本》2021",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=21888&la=0&powerMode=0"
+    },
+    "c-dict-b016": {
+      "title": "缆绳的意思|汉典「缆绳」词语解释",
+      "url": "https://zdic.net/hans/%E7%BC%86%E7%BB%B3"
+    },
+    "c-dict-b017": {
+      "title": "漕运的意思|汉典「漕运」词语解释",
+      "url": "https://zdic.net/hans/%E6%BC%95%E8%BF%90"
+    },
+    "c-dict-b018": {
+      "title": "走鏢的意思|汉典「走鏢」词语解释",
+      "url": "https://zdic.net/hans/%E8%B5%B0%E9%8F%A2"
+    },
+    "c-dict-b019": {
+      "title": "< 夜航 : ㄧㄝˋ ㄏㄤˊ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=152551&la=0&powerMode=0"
+    },
+    "c-dict-b020": {
+      "title": "马车的意思|漢典「马车」詞語解釋",
+      "url": "https://zdic.net/hant/%E9%A9%AC%E8%BD%A6"
+    },
+    "c-dict-b021": {
+      "title": "车辕的意思|汉典「车辕」词语解释",
+      "url": "https://zdic.net/hans/%E8%BD%A6%E8%BE%95"
+    },
+    "c-dict-b022": {
+      "title": "车舆的意思|汉典「车舆」词语解释",
+      "url": "https://zdic.net/hans/%E8%BD%A6%E8%88%86"
+    },
+    "c-dict-b023": {
+      "title": "明渠 - 教育百科 | 教育雲線上字典",
+      "url": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%98%8E%E6%B8%A0"
+    },
+    "c-dict-b024": {
+      "title": "<泄洪> 辭典檢視 - 教育部《國語辭典簡編本》2021",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=26821&q=1"
+    },
+    "c-dict-b025": {
+      "title": "井栏的意思|汉典「井栏」词语解释",
+      "url": "https://zdic.net/hans/%E4%BA%95%E6%A0%8F"
+    },
+    "c-dict-b026": {
+      "title": "栈道的意思|漢典「栈道」詞語解釋",
+      "url": "https://zdic.net/hant/%E6%A0%88%E9%81%93"
+    },
+    "c-dict-b027": {
+      "title": "槛 jiàn、kǎn - 汉典",
+      "url": "https://zdic.net/hans/%E6%A7%9B"
+    },
+    "c-dict-b028": {
+      "title": "砧 zhēn - 汉典",
+      "url": "https://zdic.net/hans/%E7%A0%A7"
+    },
+    "c-dict-b029": {
+      "title": "铗 jiá - 汉典",
+      "url": "https://zdic.net/hans/%E9%93%97"
+    },
+    "c-dict-b030": {
+      "title": "风箱的意思|汉典「风箱」词语解释",
+      "url": "https://zdic.net/hans/%E9%A3%8E%E7%AE%B1"
+    },
+    "c-dict-b031": {
+      "title": "曲柄的意思|汉典「曲柄」词语解释",
+      "url": "https://zdic.net/hans/%E6%9B%B2%E6%9F%84"
+    },
+    "c-dict-b032": {
+      "title": "滑轮的意思|汉典「滑轮」词语解释",
+      "url": "https://zdic.net/hans/%E6%BB%91%E8%BD%AE"
+    },
+    "c-dict-b033": {
+      "title": "机括的意思|汉典「机括」词语解释",
+      "url": "https://zdic.net/hans/%E6%9C%BA%E6%8B%AC"
+    },
+    "c-dict-b034": {
+      "title": "< 秤砣 : ㄔㄥˋ ㄊㄨㄛˊ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=124717&q=1&word=%E7%A0%A3"
+    },
+    "c-dict-b035": {
+      "title": "米行的意思|汉典「米行」词语解释",
+      "url": "https://zdic.net/hans/%E7%B1%B3%E8%A1%8C"
+    },
+    "c-dict-b036": {
+      "title": "茶盞的意思|汉典「茶盞」词语解释",
+      "url": "https://zdic.net/hans/%E8%8C%B6%E7%9B%9E"
+    },
+    "c-dict-b037": {
+      "title": "笼屉的意思|汉典「笼屉」词语解释",
+      "url": "https://zdic.net/hans/%E7%AC%BC%E5%B1%89"
+    },
+    "c-dict-b038": {
+      "title": "<甑> 辭典檢視 - 教育部《國語辭典簡編本》2021",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=37341&la=0&powerMode=0"
+    },
+    "c-dict-b039": {
+      "title": "糍粑的意思|汉典「糍粑」词语解释",
+      "url": "https://zdic.net/hans/%E7%B3%8D%E7%B2%91"
+    },
+    "c-dict-b040": {
+      "title": "藥師的意思|汉典「藥師」词语解释",
+      "url": "https://zdic.net/hans/%E8%97%A5%E5%B8%AB"
+    },
+    "c-dict-b041": {
+      "title": "< 衙署 : ㄧㄚˊ ㄕㄨˇ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=152131&q=1&word=%E7%BD%B2"
+    },
+    "c-dict-b042": {
+      "title": "< 郡尉 : ㄐㄩㄣˋ ㄨㄟˋ >辭典檢視 - 教育部《重編國語辭典修訂本》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=98024&la=0&powerMode=0"
+    },
+    "c-dict-b043": {
+      "title": "城主的意思|漢典「城主」詞語解釋",
+      "url": "https://zdic.net/hant/%E5%9F%8E%E4%B8%BB"
+    },
+    "c-dict-b044": {
+      "title": "符节的意思|汉典「符节」词语解释",
+      "url": "https://zdic.net/hans/%E7%AC%A6%E8%8A%82"
+    },
+    "c-dict-b045": {
+      "title": "印钮的意思|汉典「印钮」词语解释",
+      "url": "https://zdic.net/hans/%E5%8D%B0%E9%92%AE"
+    },
+    "c-dict-b046": {
+      "title": "<烽火> 辭典檢視 - 教育部《國語辭典簡編本》2021",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=6198&la=0&powerMode=0"
+    },
+    "c-dict-b047": {
+      "title": "< 更鼓 : ㄍㄥ ㄍㄨˇ >Dictionary review - Ministry of Education 《Revised Mandarin Chinese Dictionary》2021",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=70541&q=1&word=%E6%9B%B4"
+    },
+    "c-dict-b048": {
+      "title": "灯谜的意思|汉典「灯谜」词语解释",
+      "url": "https://zdic.net/hans/%E7%81%AF%E8%B0%9C"
+    },
+    "c-ru": {
+      "title": "汉典 · 襦",
+      "url": "https://www.zdic.net/hans/襦"
+    },
+    "c-bedbow": {
+      "title": "国家博物馆 · 探微求实大家风范",
+      "url": "https://www.chnmuseum.cn/yj/kydt/202309/t20230921_259367.shtml"
+    },
+    "c-dujiangyan": {
+      "title": "陕西科技报 都江堰三大工程及水则",
+      "url": "https://szb.snkjb.com/sxkjb/20250919/mhtml/page_03_content_002.htm"
+    },
+    "c-zhangshu": {
+      "title": "中国非遗网 樟树中药炮制技艺及切制类型",
+      "url": "https://www.ihchina.cn/project_details/14795.html"
+    }
+  },
+  "entries": [
+    {
+      "term": "交领",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "左右衣襟在胸前交叉成斜线的领式。",
+      "aliases": [],
+      "art": "沈砚、苏药师原画均可用，前胸交叠线要连续。",
+      "refs": [
+        "c-dict-001",
+        "c-dress",
+        "c-silk"
+      ],
+      "related": [
+        "c-art-towns-lu.png",
+        "c-art-towns-su.png",
+        "c-art-shen-turn.png",
+        "c-art-shen-faces.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "右衽",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "着装者左襟掩向右侧、与右襟交叠的一种衣襟关系。",
+      "aliases": [
+        "右袵",
+        "右襟",
+        "衣襟"
+      ],
+      "art": "正面图中收襟在观者左侧。以穿衣者视角判断左右，侧后视图保持交叠位置。",
+      "refs": [
+        "c-dict-002",
+        "c-dress"
+      ],
+      "line": "右衽系好，跑起来长巾才不会勾住药篓。",
+      "lineKind": "示例",
+      "lineSpeaker": "沈砚",
+      "related": [
+        "c-art-shen-turn.png",
+        "c-art-shen-faces.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "对襟",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "左右前衣襟于胸前中线相对开合。",
+      "aliases": [],
+      "art": "中央两襟垂直相接，云班主戏衣。",
+      "refs": [
+        "c-dress"
+      ],
+      "related": [
+        "c-art-towns-yun.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "圆领",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "衣领外缘为近圆形，圆领袍常见于历代官服及便服。",
+      "aliases": [],
+      "art": "严司丞蓝色袍，喉下小开口，可配官帽。",
+      "refs": [
+        "c-round",
+        "c-robe"
+      ],
+      "related": [
+        "c-art-towns-jing.png",
+        "c-art-towns-yan.png",
+        "c-head"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "立领",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "领缘竖起环绕颈部的领式。",
+      "aliases": [
+        "竖领"
+      ],
+      "art": "用于骑装或袍服设定时参考所选时代的真实款式。",
+      "refs": [
+        "c-silk"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "方领",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "领口近方形或矩形的形制。",
+      "aliases": [],
+      "art": "胸前边线水平，折角分明。",
+      "refs": [
+        "c-silk"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "襦",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "古代短上衣的一类，多可配裙。",
+      "aliases": [
+        "上襦",
+        "rú"
+      ],
+      "art": "可用于苏药师的豆青短上衣。",
+      "refs": [
+        "c-ru"
+      ],
+      "related": [
+        "c-art-towns-su.png",
+        "c-art-towns-gu.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "裳",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "此处读 cháng，古代遮蔽下体的衣裙，男女都可穿。",
+      "aliases": [
+        "下裳",
+        "cháng"
+      ],
+      "art": "可用于上下衣裳制的角色下衣。",
+      "refs": [
+        "c-dict-003"
+      ],
+      "related": [
+        "c-art-towns-su.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "襦裙",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "上襦与下裙的组合。",
+      "aliases": [],
+      "art": "上衣裙腰相接，左右裙摆并垂，适合药师与女客商。",
+      "refs": [
+        "c-dict-004"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "曲裾",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "衣襟或下摆延长并绕向身体的深衣样式。",
+      "aliases": [
+        "曲裾深衣"
+      ],
+      "art": "斜向绕裾、层次交叠。",
+      "refs": [
+        "c-dress",
+        "c-skirt"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "直裾",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "下襟直垂一类袍服形制。",
+      "aliases": [],
+      "art": "山君前后衩袍服可参考直垂纵线。",
+      "refs": [
+        "c-skirt"
+      ],
+      "related": [
+        "c-art-towns-shan.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "广袖",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "袖口宽大舒展的袖型。",
+      "aliases": [],
+      "art": "陆掌柜、顾灯师抬臂时形成宽布面。",
+      "refs": [
+        "c-dress"
+      ],
+      "related": [
+        "c-artshen"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "窄袖",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "袖宽较贴合手臂、动作方便的袖型。",
+      "aliases": [],
+      "art": "沈砚、许驿使、苏药师，便于打斗、骑行、采药。",
+      "refs": [],
+      "related": [
+        "c-art-towns-su.png",
+        "c-art-towns-xu.png",
+        "c-artshen"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "短褐",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "古代多称粗布制成的平民服装。用于表现劳动服，也可取布衣生活的语境。",
+      "aliases": [],
+      "art": "方茶农挽袖短褐和鲁铁匠短褐。",
+      "refs": [
+        "c-dict-b001"
+      ],
+      "related": [
+        "c-art-towns-jiang.png",
+        "c-art-towns-fang.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "中衣",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "古代穿在外袍、祭服等衣服之内的里衣。",
+      "aliases": [
+        "中单（部分语境）",
+        "里衣"
+      ],
+      "art": "以象牙白领缘和袖口表现里外两层。",
+      "refs": [
+        "c-dict-005"
+      ],
+      "related": [
+        "c-art-towns-lin.png",
+        "c-art-towns-jing.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "氅",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "古代外衣称呼之一，亦曾特指用鸟羽制作的外衣。",
+      "aliases": [
+        "大氅",
+        "chǎng"
+      ],
+      "art": "陆掌柜褐色外氅、白都尉厚毛风氅作为游戏造型参考。",
+      "refs": [
+        "c-dict-006"
+      ],
+      "related": [
+        "c-art-towns-lu.png",
+        "c-art-towns-jiang.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "披风",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "肩头披挂、开口在前或侧的外服。",
+      "aliases": [],
+      "art": "许驿使浓蓝短披风，风里自然向后翻。",
+      "refs": [
+        "c-dict-007"
+      ],
+      "related": [
+        "c-art-towns-su.png",
+        "c-art-towns-fang.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "袈裟",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "佛教僧侣披着的法衣，式样依传统宗派与时代而异。",
+      "aliases": [],
+      "art": "净远师父赭橙偏袒袈裟，披布斜线、布片接缝。",
+      "refs": [
+        "c-dict-008"
+      ],
+      "related": [
+        "c-art-towns-jing.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "偏袒",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "衣料覆盖一肩、另一肩相对露出或露出内衣的披着方式。",
+      "aliases": [],
+      "art": "净远左肩绕袈裟形成的斜向衣层。",
+      "refs": [
+        "c-dict-009"
+      ],
+      "related": [
+        "c-art-towns-jing.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "腰封",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "《墨行》服装设定用语，指画面中较宽的束腰布带。历史上的腰封还可指封钱套或礼签。",
+      "aliases": [
+        "宽腰带",
+        "束腰",
+        "腰带"
+      ],
+      "art": "沈砚的黑叠腰带、云班主湖绿色束腰布带。",
+      "refs": [],
+      "related": [
+        "c-art-towns-bai.png",
+        "c-art-towns-yun.png",
+        "c-arttown"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "束腿裤",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "裤腿在踝部收束，以便利行路。",
+      "aliases": [],
+      "art": "江船长、许驿使、青羽束腿裤。",
+      "refs": [],
+      "related": [
+        "c-art-towns-jiang.png",
+        "c-art-towns-xu.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "绑腿",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "布带缠束小腿，收整裤脚并隔绝尘土草屑。",
+      "aliases": [],
+      "art": "从踝到小腿环绕，方茶农和江船长。",
+      "refs": [
+        "c-dict-b002"
+      ],
+      "related": [
+        "c-art-towns-jiang.png",
+        "c-art-towns-fang.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "皂靴",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "古代靴履名称，曾用于乘马，后用于朝服。皂或皁可表示黑色。",
+      "aliases": [
+        "皁靴"
+      ],
+      "art": "严司丞、山君，整洁靴帮。",
+      "refs": [
+        "c-dict-b003"
+      ],
+      "related": [
+        "c-art-towns-yan.png",
+        "c-art-towns-shan.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "布鞋",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "布料制成的鞋，多见轻便日常穿着。",
+      "aliases": [],
+      "art": "净远、方茶农的鞋应轻薄平实。",
+      "refs": [
+        "c-dict-b004"
+      ],
+      "related": [
+        "c-art-towns-fang.png",
+        "c-art-towns-jing.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "草鞋",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "草绳编织的鞋。",
+      "aliases": [],
+      "art": "江船长粗草编织鞋面、绑绳。",
+      "refs": [
+        "c-dict-b005"
+      ],
+      "related": [
+        "c-art-towns-jiang.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "裙褶",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "裙身的纵向折叠布层。",
+      "aliases": [],
+      "art": "顾灯师百褶裙和走动后的叠褶。",
+      "refs": [
+        "c-silk"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "间色裙",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "用两种或多种颜色布幅相间制成的裙。",
+      "aliases": [],
+      "art": "杏色与赭黄色条幅纵向排列。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "袖缘",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "袖口附近布面边缘。",
+      "aliases": [],
+      "art": "如意边饰、竹叶小绣可集中于袖缘。",
+      "refs": [],
+      "related": [
+        "c-art-towns-lu.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "滚边",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "用布条沿衣缘、袖口或襟边包缝的工艺。",
+      "aliases": [],
+      "art": "狭窄色带顺衣料轮廓翻转。",
+      "refs": [
+        "c-silk"
+      ],
+      "related": [
+        "c-art-towns-bai.png",
+        "c-art-towns-yan.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "下摆",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "衣服下缘。",
+      "aliases": [],
+      "art": "画打斗或风中防止下摆违背重力方向。",
+      "refs": [
+        "c-dict-010"
+      ],
+      "related": [
+        "c-art-towns-bai.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "衣衩",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "衣服侧、前或后部开口，方便行走。",
+      "aliases": [
+        "衩口",
+        "chà"
+      ],
+      "art": "沈砚、山君、紫衣客长衣动作时能分开。",
+      "refs": [
+        "c-dict-b006"
+      ],
+      "related": [
+        "c-arttown"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "佩绶",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "佩带悬垂的丝织带与系饰，可作身份仪仗物。",
+      "aliases": [],
+      "art": "陆掌柜玉环配朱绳长穗。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "发带",
+      "group": "衣冠与衣裳",
+      "kind": "通用",
+      "meaning": "束发所用长带。",
+      "aliases": [],
+      "art": "沈砚两根细红发带随高马尾动作。",
+      "refs": [],
+      "related": [
+        "c-art-towns-su.png",
+        "c-art-shen-turn.png",
+        "c-art-shen-faces.png",
+        "c-arttown",
+        "c-artshen"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "幞头",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "中国传统包头冠帽之一，历代巾脚形态多样。",
+      "aliases": [
+        "fú tóu"
+      ],
+      "art": "严司丞双窄翅帽，呈黑色冠体和两侧翅。",
+      "refs": [
+        "c-head"
+      ],
+      "related": [
+        "c-art-towns-yan.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "展脚幞头",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "巾脚向左右伸展的幞头。",
+      "aliases": [],
+      "art": "适合水署官吏议事画像，平伸双翼。",
+      "refs": [
+        "c-head"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "乌纱帽",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "黑纱冠帽名，形制因时期而异。",
+      "aliases": [],
+      "art": "设计官服时结合严司丞原画的帽身与双翅。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "发髻",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "将头发盘结成团或环的发式。",
+      "aliases": [],
+      "art": "江船长低髻，顾灯师高髻。",
+      "refs": [
+        "c-dict-b007"
+      ],
+      "related": [
+        "c-art-towns-tie.png",
+        "c-art-towns-qing.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "双环髻",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "左右相对的环状髻。",
+      "aliases": [],
+      "art": "青羽双环髻配青羽簪，剪影清楚。",
+      "refs": [],
+      "related": [
+        "c-art-towns-qing.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "高马尾",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "后脑高处束起向下垂的长发。",
+      "aliases": [],
+      "art": "沈砚定稿的绑发方式，转面时锚点固定。",
+      "refs": [],
+      "related": [
+        "c-art-shen-turn.png",
+        "c-art-shen-faces.png",
+        "c-artshen"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "簪",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "插入发髻固定发型的细长饰物。",
+      "aliases": [],
+      "art": "苏药师玉簪，青羽两根青羽簪。",
+      "refs": [
+        "c-dict-b008"
+      ],
+      "related": [
+        "c-art-towns-su.png",
+        "c-art-towns-gu.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "步摇",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "头饰上悬垂片或珠，随走动摇曳。",
+      "aliases": [],
+      "art": "适合顾灯师流苏簪、舞台盛装。",
+      "refs": [
+        "c-dict-011",
+        "c-buyao"
+      ],
+      "line": "灯罩先搁在柜上，等我把步摇摘下来再糊绢。",
+      "lineKind": "示例",
+      "lineSpeaker": "顾灯师",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "头面",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "戏曲演出的头部饰物组合，常与角色身份、行当和装扮相配。旧语也泛指妇女首饰。",
+      "aliases": [
+        "戏曲头面",
+        "首饰"
+      ],
+      "art": "云班主点翠头面、粉色绒球与珠穗。",
+      "refs": [
+        "c-headdress"
+      ],
+      "line": "把头面收进箱里，压在下面的可都是碎珠。",
+      "lineKind": "示例",
+      "lineSpeaker": "云班主",
+      "related": [
+        "c-art-towns-yun.png",
+        "c-arttown"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "斗笠",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "竹篾或草编的遮阳挡雨宽沿帽。",
+      "aliases": [],
+      "art": "江船长斜宽檐、方茶农高锥竹笠。",
+      "refs": [
+        "c-dict-013"
+      ],
+      "line": "把斗笠压低些，峡口的横风来得急。",
+      "lineKind": "示例",
+      "lineSpeaker": "江船长",
+      "related": [
+        "c-art-towns-jiang.png",
+        "c-art-towns-fang.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "蓑衣",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "用草、棕等制成可披在身上的雨具。",
+      "aliases": [],
+      "art": "水上老人、江船长父亲线索可画湿蓑衣。",
+      "refs": [
+        "c-dict-014"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "绒球花",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "丝绒等制作的蓬松球形头饰。",
+      "aliases": [],
+      "art": "云班主粉色绒球花。",
+      "refs": [],
+      "related": [
+        "c-art-towns-yun.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "丝绦",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "丝线编织的饰带。",
+      "aliases": [],
+      "art": "云班主腰间丝绦自然下垂。",
+      "refs": [
+        "c-dict-b009"
+      ],
+      "related": [
+        "c-art-towns-yun.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "流苏",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "长丝束末端散开并悬垂的装饰。",
+      "aliases": [],
+      "art": "灯笼、发簪、腰玉及紫晶镜等。",
+      "refs": [
+        "c-dict-b010"
+      ],
+      "related": [
+        "c-art-towns-gu.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "玉环",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "具有较大中心孔的环状玉饰。",
+      "aliases": [],
+      "art": "陆掌柜青玉环系红绳。",
+      "refs": [
+        "c-dict-015"
+      ],
+      "related": [
+        "c-art-towns-lu.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "平安扣",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "圆形带中孔的玉质饰品。",
+      "aliases": [],
+      "art": "绣玉囊中央白玉环扣。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "护腕",
+      "group": "首服发式及饰物",
+      "kind": "通用",
+      "meaning": "贴合腕部或小臂的护具。",
+      "aliases": [],
+      "art": "沈砚深褐护腕，掌拳展开时可露手背。",
+      "refs": [],
+      "related": [
+        "c-art-shen-turn.png",
+        "c-art-shen-faces.png",
+        "c-artshen"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "如意云纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "轮廓似如意头的祥云装饰，常用卷曲云头组成。",
+      "aliases": [
+        "如意式云头纹"
+      ],
+      "art": "沈砚浅赭云纹袍缘，少量连续边饰。",
+      "refs": [
+        "c-cloud"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "祥云纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "以聚散的云气、卷云头构成图案。",
+      "aliases": [],
+      "art": "机关阁铜构件或云茶筒金云纹。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "云雷纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "方折或弧形回旋的连续几何纹。",
+      "aliases": [],
+      "art": "铜鼎、机关兽边饰可使用。",
+      "refs": [
+        "c-dict-b011"
+      ],
+      "related": [
+        "c-artsky"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "回纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "折线连续回绕构成的几何边纹。",
+      "aliases": [],
+      "art": "巡天蝉薄翼边缘或金属护边。",
+      "refs": [
+        "c-dict-016"
+      ],
+      "related": [
+        "c-art-sky-cicada.png",
+        "c-artsky"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "水波纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "用连绵波峰波谷表现水面。",
+      "aliases": [],
+      "art": "严司丞袖口和水令牌，形成水务职业识别。",
+      "refs": [],
+      "related": [
+        "c-art-towns-yan.png",
+        "c-art-wares-alchemy.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "海水江崖",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "把海浪与山石组合的传统装饰图案。",
+      "aliases": [],
+      "art": "宽袍下端和礼仪甲裳。注意旧制身份含义。",
+      "refs": [
+        "c-cotton"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "折枝纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "取一枝带花叶或果实的植物独立成纹样。",
+      "aliases": [],
+      "art": "顾灯师衣袖折枝、云班主裙摆玉兰，留足本色。",
+      "refs": [
+        "c-flower"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "缠枝纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "枝蔓连续相绕的装饰。",
+      "aliases": [],
+      "art": "灯罩、铜器沿带可做连续花蔓。",
+      "refs": [
+        "c-vine"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "莲瓣纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "用莲花花瓣连续排列的装饰。",
+      "aliases": [],
+      "art": "净远袈裟窄缘、灯座外层莲瓣。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "团花纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "花枝与花叶围成圆团的图形。",
+      "aliases": [],
+      "art": "富商绢袍可用圆形纹章。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "凤鸟纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "以凤凰或抽象神鸟表现羽翼构成的装饰。",
+      "aliases": [],
+      "art": "商货绢帛和神兽金属护片。",
+      "refs": [
+        "c-dress"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "虎面纹",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "正面猛虎脸组成的兽首形装饰。",
+      "aliases": [],
+      "art": "山君护肩、林捕头铜虎面护肩。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "补子",
+      "group": "传统纹饰",
+      "kind": "通用",
+      "meaning": "附缀在袍服胸前及背后的方形纹章，明清服制中标明品级。",
+      "aliases": [],
+      "art": "严司丞白鹭补子为本作美术设定，不套固定真实朝廷品秩。",
+      "refs": [
+        "c-robe"
+      ],
+      "line": "看补子便知道我是水署的人。水令给我查验。",
+      "lineKind": "示例",
+      "lineSpeaker": "严司丞",
+      "related": [
+        "c-art-towns-yan.png",
+        "c-arttown"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "甲胄",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "防御装备总称，甲护身，胄护头，也可用作仪礼服饰。",
+      "aliases": [
+        "介胄",
+        "盔甲"
+      ],
+      "art": "雁回关与巡捕队应呈较明确的身体防护分区。",
+      "refs": [
+        "c-dict-017",
+        "c-armor"
+      ],
+      "related": [
+        "c-art-towns-lin.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "札甲",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "以小甲片穿孔编联形成甲衣的形制，材料可为铁、皮等。",
+      "aliases": [
+        "扎甲",
+        "札甲片"
+      ],
+      "art": "林捕头和白都尉原画的短札甲形式，甲片及穿联痕迹可见。",
+      "refs": [
+        "c-zha",
+        "c-zha2"
+      ],
+      "line": "这几片札甲的绊绳松了，出北门前得重新扣牢。",
+      "lineKind": "示例",
+      "lineSpeaker": "林捕头",
+      "related": [
+        "c-art-towns-lin.png",
+        "c-art-towns-bai.png",
+        "c-arttown"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "鳞甲",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "鱼鳞般相互覆盖的甲片防护层。",
+      "aliases": [],
+      "art": "适合龙形机关兽甲背设计和边军装备。",
+      "refs": [
+        "c-zha2"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "皮甲",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "以皮革为主要防护材料的甲衣。",
+      "aliases": [],
+      "art": "低阶镖师轻便装束，革面可表现缝线与系带。",
+      "refs": [
+        "c-armor"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "铁甲",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "以铁等金属为防护主体的铠甲。",
+      "aliases": [],
+      "art": "铁色面、边缘厚度和受力连接。",
+      "refs": [
+        "c-armor"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "棉甲",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "以织物、絮棉等组成的甲衣，部分形制结合金属甲片。",
+      "aliases": [],
+      "art": "适合雪关士兵，表面布料不应像厚钢板。",
+      "refs": [
+        "c-armor",
+        "c-cotton"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "胸甲",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "覆盖胸、腹等躯干主要部位的甲衣。",
+      "aliases": [],
+      "art": "肩部与胸部独立连接，胸前可有兽首徽。",
+      "refs": [
+        "c-dict-b012"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "护肩",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "覆盖肩头、护其受击处的独立部件。",
+      "aliases": [],
+      "art": "虎面护肩或分片式肩甲，不能与袖子穿插。",
+      "refs": [],
+      "related": [
+        "c-art-towns-lin.png",
+        "c-art-towns-shan.png",
+        "c-cotton"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "护臂",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "保护前臂或上臂的装备。",
+      "aliases": [],
+      "art": "铁臂客厚铜护臂与沈砚轻护腕明显有别。",
+      "refs": [],
+      "related": [
+        "c-art-school-tiewan.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "甲裙",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "甲衣腰以下垂护胯腿的甲片或复合防护部分，具体形制随时期而变。",
+      "aliases": [
+        "裙甲",
+        "甲裳"
+      ],
+      "art": "例如西汉铁札甲的鳞形甲片裙摆。叠片需对应人体活动。",
+      "refs": [
+        "c-zha2"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "盔缨",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "盔顶或盔部束结的缨饰。",
+      "aliases": [],
+      "art": "朱红缨束随冲锋甩动。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "披膊",
+      "group": "甲胄与防护",
+      "kind": "通用",
+      "meaning": "古代甲胄的肩臂防护部件名，形制因时而异。",
+      "aliases": [],
+      "art": "肩外垂下的活动甲片覆盖上臂。",
+      "refs": [
+        "c-zha",
+        "c-zha2"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "刀",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "以刃口砍切的兵器或工具，传统冷兵器中常见一侧主要刃口的形制。",
+      "aliases": [],
+      "art": "林捕头鞘中短刀、江湖佩刀可画厚背宽刃。",
+      "refs": [
+        "c-dict-b013"
+      ],
+      "related": [
+        "c-waistblade",
+        "c-art-towns-lin.png",
+        "c-art-towns-gu.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "腰刀",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "以鞘系挂腰间的单兵刀类。",
+      "aliases": [],
+      "art": "佩刀有鞘和挂环，行走时摆幅有限。",
+      "refs": [
+        "c-waistblade"
+      ],
+      "related": [
+        "c-bowarts"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "朴刀",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "古代和武侠文学使用的兵器名，文学中可有长把与腰刀并用的描写。历史器型按具体资料定位。",
+      "aliases": [
+        "pǔ dāo",
+        "长朴刀"
+      ],
+      "art": "拟议武场人物可用长柄宽刃形象作为视觉草案。",
+      "refs": [
+        "c-pudao"
+      ],
+      "line": "小心脚下，这柄朴刀可不认过路人。",
+      "lineKind": "示例",
+      "lineSpeaker": "山寨首领",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "刀鞘",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "包覆刀刃并便于携带的容器。",
+      "aliases": [],
+      "art": "林捕头后腰短刀鞘，口部和尾端各有固定件。",
+      "refs": [
+        "c-waistblade"
+      ],
+      "related": [
+        "c-art-towns-lin.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "刀镡",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "刀柄与刀身之间的护手部件，刀可采用不同形制的护手。镡亦是传统剑格称谓。",
+      "aliases": [
+        "护手",
+        "刀格",
+        "tán"
+      ],
+      "art": "刀柄根部的护手轮廓，参考腰刀实物中的圆盘。",
+      "refs": [],
+      "related": [
+        "c-waistblade",
+        "c-guard"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "矛",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "安在长柄上的尖锐刺兵，历史上常用于步骑作战。",
+      "aliases": [],
+      "art": "长木柄前端细尖矛头，比例瘦长。",
+      "refs": [
+        "c-dict-018",
+        "c-pole"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "枪",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "中国长兵器语境中的刺兵，通常指长木柄连金属枪尖。",
+      "aliases": [],
+      "art": "长柄和金属锋、可束枪缨，适合关城枪阵。",
+      "refs": [
+        "c-dict-019"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "枪缨",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "枪锋下方所系丝毛或布穗。",
+      "aliases": [],
+      "art": "红缨位置紧接枪头根部。",
+      "refs": [
+        "c-dict-020"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "槊",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "古代较长的矛类兵器名称，常见骑战语境。",
+      "aliases": [],
+      "art": "长而结实的杆和狭长锐头，画骑兵需匹配动作。",
+      "refs": [
+        "c-dict-021"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "戈",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "古代横出刃口的勾击兵器。",
+      "aliases": [],
+      "art": "长柲上横出青铜刃，结构重点在横向刀部。",
+      "refs": [
+        "c-dict-022",
+        "c-pole"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "戟",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "青铜时代常组合矛与戈两种功能，后世有不同形制。",
+      "aliases": [],
+      "art": "直出矛尖配横刃，保持整杆完整。",
+      "refs": [
+        "c-dict-023",
+        "c-pole"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "柲",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "古兵器中所称安装戈、矛、戟等的长柄。",
+      "aliases": [
+        "bì"
+      ],
+      "art": "木柄、绑缚、漆面清楚。",
+      "refs": [
+        "c-dict-024",
+        "c-pole"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "棍",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "用于练武或击打的长杆。",
+      "aliases": [],
+      "art": "木制圆截面，无尖头，武场训练道具。",
+      "refs": [
+        "c-dict-025"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "钺",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "宽刃斧状兵器或权力礼器。",
+      "aliases": [],
+      "art": "宽阔弧形青铜刃，可作守门仪仗。",
+      "refs": [
+        "c-dict-026"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "弓",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "借弓体储能经弦将箭发出的兵器。",
+      "aliases": [],
+      "art": "白都尉背弓，弓弦连接两梢。",
+      "refs": [
+        "c-dict-027"
+      ],
+      "related": [
+        "c-bowarts",
+        "c-art-towns-bai.png",
+        "c-art-towns-qing.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "反曲弓",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "末端弓臂向前、远离持弓者方向弯曲的弓形类别。",
+      "aliases": [
+        "反曲",
+        "recurve bow"
+      ],
+      "art": "白都尉原画背负反曲弓。按古式弓构造和整体曲线绘制。",
+      "refs": [
+        "c-recurve"
+      ],
+      "line": "把反曲弓收回弓袋，今夜去看的是桥，不开战。",
+      "lineKind": "示例",
+      "lineSpeaker": "白都尉",
+      "related": [
+        "c-bowarts",
+        "c-art-towns-bai.png",
+        "c-arttown"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "箭镞",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "箭头前部金属或其他硬质尖端。",
+      "aliases": [],
+      "art": "箭杆顶端尖刃，尾部另有箭羽。",
+      "refs": [
+        "c-bowarts"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "箭羽",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "箭尾用于稳定飞行的片状羽毛。",
+      "aliases": [],
+      "art": "白都尉红羽箭和箭筒。",
+      "refs": [],
+      "related": [
+        "c-bowarts"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "箭筒",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "盛放箭矢的器具总称。古籍以皮制箙及织竹笮区分制作形式。",
+      "aliases": [
+        "箭箙",
+        "箭袋",
+        "箙",
+        "fú"
+      ],
+      "art": "白都尉背筒，箭羽露出，便于辨认。",
+      "refs": [
+        "c-quiver"
+      ],
+      "line": "把空箭筒交给军中工匠，今晚再给守哨的补齐。",
+      "lineKind": "示例",
+      "lineSpeaker": "白都尉",
+      "related": [
+        "c-bowarts",
+        "c-art-towns-bai.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "弩",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "用弩机保持弦的张开状态并发射箭矢的器械。",
+      "aliases": [],
+      "art": "木制弩臂与横弓、有机关机匣。",
+      "refs": [
+        "c-cb",
+        "c-cb2",
+        "c-cb3"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "弩臂",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "弩弓安装并承托箭矢与弩机的木构。",
+      "aliases": [],
+      "art": "弩臂沿射击方向延展形成箭道。",
+      "refs": [
+        "c-cb2"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "牙",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "古代弩机中扣持弓弦的部件。",
+      "aliases": [],
+      "art": "机关解剖图中与弓弦接触的铜制钩件。",
+      "refs": [
+        "c-cb2",
+        "c-cb3"
+      ],
+      "related": [
+        "c-art-towns-jiang.png",
+        "c-art-towns-lin.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "悬刀",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "古代弩机的触发控制件。",
+      "aliases": [],
+      "art": "弩臂下方的扳动部件。",
+      "refs": [
+        "c-cb2",
+        "c-cb3"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "望山",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "古代弩机上用于瞄准的立起构件。",
+      "aliases": [],
+      "art": "高出弩匣的铜制瞄具，可画刻度。",
+      "refs": [
+        "c-dict-029",
+        "c-cb3"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "臂张弩",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "用人双臂拉弓弦的弩类别。",
+      "aliases": [],
+      "art": "便携弩和弦动作示意。",
+      "refs": [
+        "c-cb"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "蹶张弩",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "以脚踏借力张弓弦的弩类别。",
+      "aliases": [],
+      "art": "体现较强张弦力的操作姿势。",
+      "refs": [
+        "c-cb"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "床弩",
+      "group": "长短兵与弓弩",
+      "kind": "通用",
+      "meaning": "借支架承托和绞力使用的大型弩。",
+      "aliases": [],
+      "art": "天机坊城防概念原画可用大木架，不与手弩混淆。",
+      "refs": [
+        "c-bedbow"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "抱拳礼",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "武术礼式之一，常以左掌贴配右拳，胸前相合。",
+      "aliases": [
+        "左掌右拳"
+      ],
+      "art": "对练开场站定，左掌右拳，先行礼后切磋。",
+      "refs": [
+        "c-salute"
+      ],
+      "line": "抱拳见礼。今日切磋，先试试你的掌劲。",
+      "lineKind": "示例",
+      "lineSpeaker": "渡头客",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "拳架",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "拳法中的基本身体姿态及动作结构。",
+      "aliases": [],
+      "art": "用肩胯、腿脚、拳位形成攻守架势。",
+      "refs": [],
+      "related": [
+        "c-stance",
+        "c-school-moves"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "起势",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "动作启动与预备式。",
+      "aliases": [],
+      "art": "先稳定重心，目光对准目标。",
+      "refs": [],
+      "related": [
+        "c-school-moves",
+        "c-art-shen-ward.gif"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "收势",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "招式结束时恢复受控姿态。",
+      "aliases": [],
+      "art": "衣摆、发带从动作方向回落。",
+      "refs": [],
+      "related": [
+        "c-school-moves"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "马步",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "两腿分开、屈膝降低重心的步型。",
+      "aliases": [],
+      "art": "铁臂客的低稳双膝架势。",
+      "refs": [
+        "c-stance"
+      ],
+      "related": [
+        "c-art-school-tiewan.png",
+        "c-art-school-tiewan-hit.gif"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "弓步",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "前腿屈膝、后腿蹬撑形成前进发力的步型。",
+      "aliases": [],
+      "art": "沈砚贯拳、疾行客踏掌的常用姿势。",
+      "refs": [
+        "c-dict-030",
+        "c-stance"
+      ],
+      "line": "弓步要稳，等脚下站定再把拳送出去。",
+      "lineKind": "示例",
+      "lineSpeaker": "沈砚",
+      "related": [
+        "c-art-school-ziying.png",
+        "c-art-school-ziying-hit.gif",
+        "c-art-shen-fist.png",
+        "c-art-shen-punch.gif"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "虚步",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "主要重心置于后脚，前脚轻点的步型。",
+      "aliases": [],
+      "art": "向前探步、诱敌、调整距离。",
+      "refs": [
+        "c-stance"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "仆步",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "一腿屈膝深蹲，另一腿向侧伸的低步型。",
+      "aliases": [],
+      "art": "横闪、潜身低位动作可参考。",
+      "refs": [
+        "c-stance"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "冲拳",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "握拳向前推出，腰胯与肩肘协调的击拳。",
+      "aliases": [],
+      "art": "沈砚贯拳动画以腿脚蹬地转腰，拳面到前端。",
+      "refs": [],
+      "related": [
+        "c-art-school-tiewan.png",
+        "c-art-school-tiewan-hit.gif",
+        "c-art-shen-rise.gif",
+        "c-artshen"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "推掌",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "以掌面对外推击的掌法。",
+      "aliases": [],
+      "art": "沈砚掌击动作可用伸腕送掌。",
+      "refs": [],
+      "related": [
+        "c-school-moves",
+        "c-art-shen-palm.gif"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "穿掌",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "掌从身旁向目标穿出，一般指手指方向清楚的穿击。",
+      "aliases": [],
+      "art": "疾行客向前进步穿掌。",
+      "refs": [],
+      "related": [
+        "c-art-school-qingyi.png",
+        "c-art-school-qingyi-hit.gif"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "架势",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "身体与四肢保持的攻防位置。",
+      "aliases": [],
+      "art": "破架时对手失去稳固站位，重击有明显反应。",
+      "refs": [],
+      "related": [
+        "c-art-shen-punch.gif",
+        "c-art-shen-kick.gif"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "步法",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "移动、变向及调整重心的方法。",
+      "aliases": [],
+      "art": "轻步、进步、退步连贯，脚不滑行。",
+      "refs": [],
+      "related": [
+        "c-stance",
+        "c-school-moves"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "劈掌",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "手掌或掌缘由上至下劈落。",
+      "aliases": [],
+      "art": "竖直动作轨迹，袖摆随臂落下。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "扫腿",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "用腿扫过目标或地面的下段动作。",
+      "aliases": [],
+      "art": "髋转与支撑腿稳定，表现低身轨迹。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "借力",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "利用对方动作或外部力量改变其作用方向。",
+      "aliases": [],
+      "art": "卸势与回风诀动作表演可借此安排。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "蹬地",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "脚向地面发力带动躯干。",
+      "aliases": [],
+      "art": "重拳、跃起或踏风前的显著身体动作。",
+      "refs": [],
+      "related": [
+        "c-art-school-tiewan.png",
+        "c-art-school-tiewan-hit.gif",
+        "c-art-shen-fist.png",
+        "c-art-shen-run.png",
+        "c-artshen"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "转腰",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "腰胯与躯干旋转，传递发力。",
+      "aliases": [],
+      "art": "沈砚起身贯拳不可单纯伸臂。",
+      "refs": [],
+      "related": [
+        "c-art-shen-fist.png",
+        "c-art-shen-palm.gif",
+        "c-artshen"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "拳面",
+      "group": "武学与身体动作",
+      "kind": "通用",
+      "meaning": "握拳时正前方突出的指关节区域。",
+      "aliases": [],
+      "art": "确定特效出拳着力点。拳的拇指位置自然。",
+      "refs": [],
+      "related": [
+        "c-art-shen-fist.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "艏",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "船的前部，行进方向的船头。",
+      "aliases": [
+        "船首",
+        "shǒu"
+      ],
+      "art": "神兽船首雕饰、灯与系缆点以此定位。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "艉",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "船身的后部。",
+      "aliases": [
+        "船尾",
+        "wěi"
+      ],
+      "art": "船尾设置操舵位置和尾饰。",
+      "refs": [
+        "c-dict-b014"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "船舷",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "船体侧面及其边缘，也可指舷边栏杆。",
+      "aliases": [
+        "左舷",
+        "右舷",
+        "舷"
+      ],
+      "art": "船舷、舷外护板、船侧水线分辨明确。",
+      "refs": [
+        "c-dict-032"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "龙骨",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "船体底部沿纵向的重要骨架。",
+      "aliases": [],
+      "art": "船身剖视显示底部中轴。",
+      "refs": [
+        "c-dict-033"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "肋骨",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "与船体纵向结构共同支撑外形的横向构件。",
+      "aliases": [],
+      "art": "外板内的弯曲骨架沿船长排列。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "甲板",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "船上可供载货、人员作业或通行的水平结构。",
+      "aliases": [],
+      "art": "云舟也应有明确站位和走板。",
+      "refs": [
+        "c-dict-b015"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "舱壁",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "分隔舱室的壁体。",
+      "aliases": [],
+      "art": "按船宽横向分区，适合博物类剖面原画。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "水密隔舱",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "使用可靠舱壁划分船舱，某一舱进水时可限制蔓延。",
+      "aliases": [],
+      "art": "福船剖面应显示贯通舷底的分舱结构。",
+      "refs": [
+        "c-boat",
+        "c-junk"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "帆桅",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "支撑帆的桅杆系统。",
+      "aliases": [],
+      "art": "风压下前后支索保持张紧。",
+      "refs": [],
+      "related": [
+        "c-sail"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "桅杆",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "支撑船帆及其绳具的主要杆体。",
+      "aliases": [],
+      "art": "金帆云舟的立桅。",
+      "refs": [
+        "c-dict-034"
+      ],
+      "related": [
+        "c-sail"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "帆骨",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "沿帆面横向支撑的条杆，传统硬帆可有多道。",
+      "aliases": [],
+      "art": "平行横骨与帆面弧度，辨别中式硬帆。",
+      "refs": [
+        "c-chinese-sail"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "风帆",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "以风力推动帆船前行的帆。",
+      "aliases": [
+        "船帆",
+        "帆"
+      ],
+      "art": "中式硬帆的撑条与帆面弧度可参考传统帆船图。",
+      "refs": [
+        "c-chinese-sail",
+        "c-sail"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "舵",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "改变船航向的控制装置。",
+      "aliases": [],
+      "art": "通常置于船尾，与舵杆或舵柄相连。",
+      "refs": [
+        "c-dict-035"
+      ],
+      "related": [
+        "c-voyage"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "舵工",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "掌舵并控制船行方向的人员。",
+      "aliases": [
+        "舵手",
+        "舵公"
+      ],
+      "art": "拟扩写江船长船员时可设置舵工，站在操舵部位。",
+      "refs": [
+        "c-dict-036"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "橹",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "由船员在船侧或船尾摇动推进的器具。",
+      "aliases": [],
+      "art": "长橹有杆与扁叶，摇橹方向与桨的划动有别。",
+      "refs": [
+        "c-dict-037"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "桨",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "划水推进舟船的工具。",
+      "aliases": [],
+      "art": "桨叶扁宽，玄铁兽舟原画中划桨动作。",
+      "refs": [
+        "c-dict-038"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "纤夫",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "在岸上以纤绳拖船行进的人。",
+      "aliases": [],
+      "art": "回水湾剧情。队列迈步、肩拉绳、岸边河滩。",
+      "refs": [
+        "c-dict-039",
+        "c-track"
+      ],
+      "line": "沙洲上还有几个纤夫，快把渡船往背风面引。",
+      "lineKind": "示例",
+      "lineSpeaker": "顾灯师",
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "纤道",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "纤夫沿江岸拉船行经的道路。",
+      "aliases": [],
+      "art": "岩岸狭窄长路、系纤绳通向水面。",
+      "refs": [
+        "c-track"
+      ],
+      "line": "前面纤道还湿着，船先靠岸，莫催脚夫。",
+      "lineKind": "示例",
+      "lineSpeaker": "江船长",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "缆绳",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "固定、牵引船舶用的粗绳。",
+      "aliases": [],
+      "art": "江船长手提盘缆、码头船桩系绳。",
+      "refs": [
+        "c-dict-b016"
+      ],
+      "line": "左舷靠桩，缆绳交给我，你守住上游。",
+      "lineKind": "示例",
+      "lineSpeaker": "江船长",
+      "related": [
+        "c-artwares"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "系泊",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "将船以缆绳等固定在泊位。",
+      "aliases": [],
+      "art": "木桩、绳结与船身形成清楚受力线。",
+      "refs": [
+        "c-dict-040"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "锚",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "使船停泊或限制漂移的锚具。",
+      "aliases": [],
+      "art": "船首重锚及粗绳或链。",
+      "refs": [
+        "c-dict-041"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "渡口",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "人员与货物过河候舟的岸边地点。",
+      "aliases": [],
+      "art": "石阶、木桩、等候者与船只。",
+      "refs": [
+        "c-dict-042"
+      ],
+      "related": [
+        "c-task",
+        "c-voyage"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "埠头",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "舟船停靠、装卸的岸边场所。",
+      "aliases": [],
+      "art": "云津港粮袋栈桥、靠泊小舟。",
+      "refs": [
+        "c-dict-043"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "栈桥",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "便于人员上下船或装卸物资的桥形岸上构筑物。",
+      "aliases": [],
+      "art": "伸入江面木板桥，桩柱支立。",
+      "refs": [
+        "c-dict-044"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "船坞",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "用于造船、修船的场所。",
+      "aliases": [],
+      "art": "工棚、待修船身及牵引结构。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "楼船",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "船身上建楼层的大型船舶，古有战船形式。",
+      "aliases": [],
+      "art": "玄天号虎首大船可借其层叠上层楼。",
+      "refs": [],
+      "related": [
+        "c-boat"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "福船",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "福建及其附近沿海传统尖底木帆船类。",
+      "aliases": [],
+      "art": "首尖、尾较宽且上翘，可借水密舱设计。",
+      "refs": [
+        "c-junk",
+        "c-chinese-sail"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "漕运",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "历代以水路运输粮食等物资的制度活动。",
+      "aliases": [],
+      "art": "成队粮船、码头粮仓、运输木牌。",
+      "refs": [
+        "c-dict-b017"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "货栈",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "存放货物、供中转交易的场所。",
+      "aliases": [],
+      "art": "四城货栈仓门、货架、茶箱与绢匹。",
+      "refs": [
+        "c-dict-045"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "镖局",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "为货物、人员或财物提供有偿护送的传统机构，明清以降语境常见。",
+      "aliases": [],
+      "art": "万里镖局可设门额、镖旗及装货院。",
+      "refs": [
+        "c-dict-046",
+        "c-escorthouse"
+      ],
+      "related": [
+        "c-voyage"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "镖师",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "传统为行旅或财物受雇提供护卫的武士。",
+      "aliases": [
+        "镖客",
+        "镳客",
+        "保镖"
+      ],
+      "art": "十字驿募集或行会委托可用；服装便于赶路，腰间短兵、行囊或标记。",
+      "refs": [
+        "c-dict-047"
+      ],
+      "line": "我给镖师留了两袋热茶，入雪岭后轮着歇脚。",
+      "lineKind": "示例",
+      "lineSpeaker": "许驿使",
+      "related": [
+        "c-escorthouse"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "趟子手",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "武侠叙事里的镖行角色称呼，可用于镖队开路、传信等分工。本轮按创作释义。",
+      "aliases": [
+        "趟子",
+        "前导镖手",
+        "探路手"
+      ],
+      "art": "拟新增万里镖局前导人物，可以用衣旗及步态让人辨认。",
+      "refs": [],
+      "line": "叫趟子手先去查看风陵路口，镖尾等信再走。",
+      "lineKind": "示例",
+      "lineSpeaker": "方茶农",
+      "related": [
+        "c-escorthouse"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "镖旗",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "标示镖局或镖队身份的旗帜。",
+      "aliases": [],
+      "art": "旗上可用万里镖局字号或颜色。",
+      "refs": [],
+      "related": [
+        "c-escorthouse",
+        "c-voyage"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "押镖",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "以护卫力量安全押送指定货物。",
+      "aliases": [
+        "走镖"
+      ],
+      "art": "千里茶镖、雪夜重镖分别按货物排序。",
+      "refs": [
+        "c-dict-b018"
+      ],
+      "related": [
+        "c-escorthouse",
+        "c-voyage"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "领镖",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "负责引领镖队、安排护卫与路径。",
+      "aliases": [],
+      "art": "首舟、前排旗手与临时领队。",
+      "refs": [],
+      "related": [
+        "c-voyage"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "镖尾",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "镖队队列的最后一部分，常为分兵防守位置。",
+      "aliases": [],
+      "art": "千里茶镖谜题中陌生红绳在镖尾。",
+      "refs": [],
+      "related": [
+        "c-voyage"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "镖匣",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "存放镖货凭据或小件押送物的匣。",
+      "aliases": [],
+      "art": "结实包角木匣，辨记号。",
+      "refs": [],
+      "related": [
+        "c-voyage",
+        "c-artwares"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "夜航",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "夜间航行，依灯火、方位或地标辨路。",
+      "aliases": [],
+      "art": "雪夜重镖灯光与低可见度。",
+      "refs": [
+        "c-dict-b019"
+      ],
+      "related": [
+        "c-task",
+        "c-voyage"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "马车",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "牲畜牵引的轮式车辆。",
+      "aliases": [],
+      "art": "许驿使被掀翻的邮车，画车辕、轮轴。",
+      "refs": [
+        "c-dict-b020"
+      ],
+      "related": [
+        "c-wheelhub"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "车辕",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "连接牵引牲畜与车辆的长木杆。",
+      "aliases": [],
+      "art": "马车向前两杆夹住马匹连接挽具。",
+      "refs": [
+        "c-dict-b021"
+      ],
+      "related": [
+        "c-wheelhub",
+        "c-artwares"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "车舆",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "车辆承人、载货的主体部分，可带厢和周边板件。",
+      "aliases": [
+        "舆",
+        "车厢"
+      ],
+      "art": "拟补画陆路粮车时画出载货主体、转轮和牵引部位。",
+      "refs": [
+        "c-dict-b022"
+      ],
+      "related": [
+        "c-wheelhub"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "轮毂",
+      "group": "舟车、航运与镖运",
+      "kind": "通用",
+      "meaning": "车轮中心套接车轴、连接轮辐的构件。",
+      "aliases": [],
+      "art": "木轮中央圆厚件，辐条向外放射。",
+      "refs": [
+        "c-wheelhub"
+      ],
+      "related": [
+        "c-artwares"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "水闸",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "通过启闭闸门调节流量、水位的水工设施。",
+      "aliases": [],
+      "art": "灯河城与竹林寺各有关闸剧情，木闸板和立柱。",
+      "refs": [
+        "c-dict-048"
+      ],
+      "line": "把第三道水闸落下，先让水绕开巷子里的民宅。",
+      "lineKind": "示例",
+      "lineSpeaker": "严司丞",
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "闸板",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "可升降或启闭以挡水的门板。",
+      "aliases": [],
+      "art": "闸门中央厚木板，提升后下缘出水。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "暗渠",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "藏在地下或被覆盖的水道。",
+      "aliases": [],
+      "art": "废窑旁蓝泥线索可由隐蔽出水口引出。",
+      "refs": [],
+      "related": [
+        "c-task"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "明渠",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "露天流动的人工水渠。",
+      "aliases": [],
+      "art": "茶田间可见水面与渠岸。",
+      "refs": [
+        "c-dict-b023"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "堰",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "横截水流以蓄水、抬水位或分水的设施。",
+      "aliases": [],
+      "art": "断泉号附近私堰为利益冲突节点。",
+      "refs": [
+        "c-dict-049"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "泄洪",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "通过渠道、闸口等有控制地排放洪水。",
+      "aliases": [],
+      "art": "下游洪道、闸开后水色与浪涌。",
+      "refs": [
+        "c-dict-b024"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "分水",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "将来水分配至多条渠道。",
+      "aliases": [],
+      "art": "分泉约主题，体现两岸轮水秩序。",
+      "refs": [
+        "c-dujiangyan"
+      ],
+      "related": [
+        "c-water"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "引水",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "将河流、泉或 蓄水池 的水导入所需区域。",
+      "aliases": [],
+      "art": "渠首取水口。",
+      "refs": [
+        "c-dict-050"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "水则",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "古代用于观测水位的标尺、刻线。",
+      "aliases": [],
+      "art": "刻在岸石或桥墩一侧，刻线不必发光。",
+      "refs": [
+        "c-dujiangyan"
+      ],
+      "related": [
+        "c-water"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "鱼嘴",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "都江堰分水堤的称呼，劈分内外江。",
+      "aliases": [],
+      "art": "三角迎流尖端，水流向两侧展开。",
+      "refs": [
+        "c-dujiangyan"
+      ],
+      "related": [
+        "c-water"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "飞沙堰",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "都江堰排泄多余水量、帮助排沙的工程。",
+      "aliases": [],
+      "art": "较低溢流堰与沙石河床。",
+      "refs": [
+        "c-dujiangyan"
+      ],
+      "related": [
+        "c-water"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "宝瓶口",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "都江堰控制内江入水的岩山切口。",
+      "aliases": [],
+      "art": "自然山体与人工狭口融合。",
+      "refs": [
+        "c-dujiangyan"
+      ],
+      "related": [
+        "c-water"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "护岸",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "防止岸坡被水流侵蚀、塌陷的工程。",
+      "aliases": [],
+      "art": "片石或块石砌坡及河岸植物。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "引渠",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "将水引至田地、作坊等处的渠道。",
+      "aliases": [],
+      "art": "可结合山体坡度组织落水方向。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "井栏",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "围在井口外的防护栏或石座。",
+      "aliases": [],
+      "art": "听泉客山门外井边。",
+      "refs": [
+        "c-dict-b025"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "汲水",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "从井、池等处提取水。",
+      "aliases": [],
+      "art": "提桶、绳、辘轳与水面反光。",
+      "refs": [
+        "c-dict-051"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "辘轳",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "轴上绕绳，通过摇动升降水桶或载物的装置。",
+      "aliases": [],
+      "art": "竹林古井横木轴和手柄。",
+      "refs": [
+        "c-dict-052"
+      ],
+      "line": "井上的辘轳修好了，明早挑水便不必翻坡。",
+      "lineKind": "示例",
+      "lineSpeaker": "方茶农",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "桥台",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "桥端与路基连接并承托桥跨的结构。",
+      "aliases": [],
+      "art": "桥靠岸的坚实石座。",
+      "refs": [
+        "c-dict-053"
+      ],
+      "related": [
+        "c-zhaozhou"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "桥墩",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "桥跨间支撑桥梁的竖向结构。",
+      "aliases": [],
+      "art": "关桥跨水石墩、铁索固定点。",
+      "refs": [
+        "c-dict-054"
+      ],
+      "line": "你站在桥墩上量一量，这段铁索该从南面穿过。",
+      "lineKind": "示例",
+      "lineSpeaker": "鲁铁匠",
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "桥面",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "供行路的桥上通行面。",
+      "aliases": [],
+      "art": "木板、石板或栏杆表面清晰。",
+      "refs": [
+        "c-dict-055"
+      ],
+      "related": [
+        "c-zhaozhou"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "桥拱",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "以拱形将上方载荷传至拱脚的桥梁结构。",
+      "aliases": [],
+      "art": "拱石沿弧排列，桥洞位于河面。",
+      "refs": [
+        "c-zhaozhou"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "索桥",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "以索为主要承重构件的桥类。",
+      "aliases": [],
+      "art": "关桥可参考双侧索及悬挂桥面。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "桥板",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "桥面铺设的木板等板件。",
+      "aliases": [],
+      "art": "无名桥碑缺少的七块板，旧栈道上成组摆放。",
+      "refs": [],
+      "related": [
+        "c-task",
+        "c-artwares"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "栈道",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "依附峭壁、山坡等建成的通行道路。",
+      "aliases": [],
+      "art": "山侧木梁、板面及可见支撑点。",
+      "refs": [
+        "c-dict-b026"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "城垛",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "城墙顶防守女墙上的垛口、间隔。",
+      "aliases": [],
+      "art": "雁回关墙顶高低节奏分明。",
+      "refs": [
+        "c-dict-056"
+      ],
+      "related": [
+        "c-greatwall"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "雉堞",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "古代城墙上竖起的防护矮墙或齿状城垛。",
+      "aliases": [
+        "zhì dié"
+      ],
+      "art": "城楼外侧可有射击间隙。",
+      "refs": [
+        "c-dict-057"
+      ],
+      "related": [
+        "c-greatwall"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "瓮城",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "城门外或内的二重防御城墙。",
+      "aliases": [],
+      "art": "关口外设弯转进城路线。",
+      "refs": [
+        "c-dict-058"
+      ],
+      "related": [
+        "c-greatwall"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "城楼",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "建在城门上方的楼式构筑物。",
+      "aliases": [],
+      "art": "白都尉北城楼下委托的场景背景。",
+      "refs": [
+        "c-dict-059"
+      ],
+      "related": [
+        "c-greatwall",
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "角楼",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "城墙或建筑群角部所建高楼。",
+      "aliases": [],
+      "art": "玄武机关兽背上角楼结构可缩小改编。",
+      "refs": [
+        "c-corner"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "烽燧",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "古代通过烟火等传递警报的军事设施。",
+      "aliases": [
+        "烽台"
+      ],
+      "art": "烽台在山脊间有可视距离。",
+      "refs": [],
+      "line": "北岭烽燧见火时便回一盏灯，山下的人就知道路通了。",
+      "lineKind": "示例",
+      "lineSpeaker": "白都尉",
+      "related": [
+        "c-greatwall"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "斗栱",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "由斗、拱等木构件叠合组成，将屋顶荷载与檐部传递给柱梁，演变各异。",
+      "aliases": [
+        "斗拱"
+      ],
+      "art": "檐下截面逐组放大、出挑，区分柱顶和角部。",
+      "refs": [
+        "c-dict-060",
+        "c-arch"
+      ],
+      "line": "新亭的斗栱还缺一块，木料送来就能装。",
+      "lineKind": "示例",
+      "lineSpeaker": "鲁铁匠",
+      "related": [
+        "c-corner"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "斗口",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "传统清式斗栱的基本模数之一。",
+      "aliases": [],
+      "art": "建筑放样中作为尺寸比例依据。",
+      "refs": [
+        "c-arch"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "榫卯",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "凸出的榫与对应凹槽扣合的连接。",
+      "aliases": [],
+      "art": "机关和茶棚木构，不必用外露螺栓。",
+      "refs": [
+        "c-joinery"
+      ],
+      "line": "榫卯对上了，慢慢推，木头靠紧自然稳。",
+      "lineKind": "示例",
+      "lineSpeaker": "鲁铁匠",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "榫头",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "伸出的木构连接部分。",
+      "aliases": [],
+      "art": "爆炸分解图可露出几何形状。",
+      "refs": [
+        "c-dict-061",
+        "c-joinery"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "卯眼",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "接纳榫头的孔槽。",
+      "aliases": [],
+      "art": "与榫头形状和方向相互吻合。",
+      "refs": [
+        "c-dict-062",
+        "c-joinery"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "梁",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "横向承受上部载荷的构件。",
+      "aliases": [],
+      "art": "桥、廊亭房屋中主要横梁较粗。",
+      "refs": [
+        "c-dict-063"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "柱",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "竖向承托荷载的构件。",
+      "aliases": [],
+      "art": "木柱与柱础别画成漂浮状态。",
+      "refs": [
+        "c-dict-064"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "檩",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "位于屋顶顺脊布置、承托椽子的长木构件。",
+      "aliases": [],
+      "art": "屋顶剖面平行屋脊的构件。",
+      "refs": [
+        "c-dict-065"
+      ],
+      "related": [
+        "c-corner"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "椽",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "沿屋面坡度承托屋面材料的木条。",
+      "aliases": [
+        "chuán"
+      ],
+      "art": "外檐椽头均匀排列。",
+      "refs": [
+        "c-dict-066"
+      ],
+      "related": [
+        "c-corner"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "瓦当",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "筒瓦前端的圆形或半圆形装饰封口构件。",
+      "aliases": [],
+      "art": "可用四神纹，位于檐末端。",
+      "refs": [
+        "c-dict-067",
+        "c-tile"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "滴水",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "檐端利于雨水滴落的瓦件。",
+      "aliases": [],
+      "art": "檐口下沿呈凸尖形状。",
+      "refs": [
+        "c-dict-068",
+        "c-tile"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "飞檐",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "檐角有向外、向上舒展效果的屋檐。",
+      "aliases": [],
+      "art": "古寺和机殿以天际剪影区分。",
+      "refs": [
+        "c-dict-069"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "庑殿顶",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "四面斜坡构成的古建筑屋顶，通常有一条正脊与四条垂脊。",
+      "aliases": [
+        "wǔ diàn dǐng"
+      ],
+      "art": "重要大殿用四面坡，突出等级。",
+      "refs": [
+        "c-roof",
+        "c-roofs"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "歇山顶",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "上部两坡山面，下部四面出檐的传统屋顶。",
+      "aliases": [],
+      "art": "山花与下檐折转明显。",
+      "refs": [
+        "c-xie",
+        "c-roofs"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "攒尖顶",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "各坡面向单一顶部会聚的屋顶。",
+      "aliases": [],
+      "art": "歇脚亭、榜亭小型亭顶。",
+      "refs": [
+        "c-roofs"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "门槛",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "门下横木或石构台边。",
+      "aliases": [],
+      "art": "搬货和人物跨入场景时有明确高度。",
+      "refs": [
+        "c-dict-b027"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "石础",
+      "group": "水工、桥梁与城建",
+      "kind": "通用",
+      "meaning": "支在柱脚下的石构基座。",
+      "aliases": [],
+      "art": "青石柱础略高于地面，隔潮稳固。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "铸造",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "将材料熔化浇入模具而获得器件，金属成型方法之一。",
+      "aliases": [],
+      "art": "伪令铸模、鲁铁匠器材，可画坩埚与范模。",
+      "refs": [
+        "c-dict-070"
+      ],
+      "related": [
+        "c-mold"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "锻造",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "以锤击或压力使金属变形，形成所需形状。",
+      "aliases": [],
+      "art": "铁坊砧与锤，烧红铁坯。",
+      "refs": [
+        "c-dict-071",
+        "c-iron"
+      ],
+      "related": [
+        "c-smith"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "铁砧",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "承托金属受锤击的坚实工具。",
+      "aliases": [],
+      "art": "锻铁工位低处厚重铁座。",
+      "refs": [
+        "c-dict-b028"
+      ],
+      "related": [
+        "c-smith"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "铁钳",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "夹持金属工件的工具。",
+      "aliases": [],
+      "art": "鲁铁匠侧鞘内的钳，配短柄锤。",
+      "refs": [
+        "c-dict-b029"
+      ],
+      "related": [
+        "c-smith",
+        "c-art-wares-supplies.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "风箱",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "向炉膛供应较强气流的机械装置。",
+      "aliases": [],
+      "art": "炉边箱体与手动推拉杆。",
+      "refs": [
+        "c-dict-b030"
+      ],
+      "related": [
+        "c-smith"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "炉膛",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "炉内燃烧或加热的有效空间。",
+      "aliases": [],
+      "art": "铸造和炼制时红热区域集中在炉口内。",
+      "refs": [
+        "c-dict-072"
+      ],
+      "related": [
+        "c-art-wares-civics.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "坩埚",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "可承受较高温度、用于熔炼等工艺的容器。",
+      "aliases": [],
+      "art": "置炉内或由钳夹持，独立耐热器型。",
+      "refs": [
+        "c-dict-073"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "范模",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "铸造用的模与范，古代青铜器有泥范、石范和铜范等形态。",
+      "aliases": [
+        "模范",
+        "铸范",
+        "铸模"
+      ],
+      "art": "伪令追查道具可画出模范和其成品纹样对应关系。",
+      "refs": [
+        "c-mold"
+      ],
+      "line": "这只范模和水令背面的缺口一样，收好它。",
+      "lineKind": "示例",
+      "lineSpeaker": "林捕头",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "铁錾",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "用于切削或刻凿硬材料的工具。",
+      "aliases": [],
+      "art": "石碑刻字匠人一手持錾一手持锤。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "凿",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "头部带刃、供凿削的工具。",
+      "aliases": [
+        "凿子"
+      ],
+      "art": "木工凿刃嵌进凹槽的动作。",
+      "refs": [
+        "c-chisel"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "刨",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "此处读 bào，推削木材等表面使其平整的工具。",
+      "aliases": [
+        "刨子",
+        "木刨",
+        "bào"
+      ],
+      "art": "造船匠作画面可表现木刨与薄卷木屑。",
+      "refs": [
+        "c-dict-074"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "墨斗",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "木工划直线的器具，由墨仓、线等部分组成。",
+      "aliases": [],
+      "art": "木作丈量时使用弹线，不与文房墨锭混淆。",
+      "refs": [
+        "c-dict-075"
+      ],
+      "line": "借我一下墨斗，我先在梁上弹出直线。",
+      "lineKind": "示例",
+      "lineSpeaker": "鲁铁匠",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "规",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "划圆弧或量定圆形的工具。",
+      "aliases": [],
+      "art": "机关匠画齿盘轮廓的工具。",
+      "refs": [
+        "c-dict-076"
+      ],
+      "related": [
+        "c-art-sky-baize-move.gif",
+        "c-art-sky-eagle-move.gif",
+        "c-art-wares-wares.png",
+        "c-art-wares-plants.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "矩",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "量取或画出直角的工具。",
+      "aliases": [],
+      "art": "木结构构件校正方角。",
+      "refs": [
+        "c-dict-077"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "齿轮",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "轮缘有齿，与另一齿轮啮合传递转动。",
+      "aliases": [],
+      "art": "巡空齿轮及天机芯，啮合处齿形互补。",
+      "refs": [
+        "c-dict-078"
+      ],
+      "related": [
+        "c-art-wares-civics.png",
+        "c-art-wares-supplies.png",
+        "c-artsky"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "轮轴",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "轮与轴相连的转动系统，用来支承或传递运动。",
+      "aliases": [],
+      "art": "卷扬绞盘和机关兽翼根转轴。",
+      "refs": [
+        "c-dict-079"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "轴承",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "支撑转轴并使其转动顺畅的构件。",
+      "aliases": [],
+      "art": "铜鸢肩部圆形支承件，连接翅体。",
+      "refs": [
+        "c-dict-080"
+      ],
+      "related": [
+        "c-art-sky-kite.png",
+        "c-art-sky-kite-move.gif",
+        "c-artsky"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "铆钉",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "连接两构件的紧固件，钉杆穿过孔后固定。",
+      "aliases": [],
+      "art": "铜甲片、船侧金属包角，头部可见。",
+      "refs": [
+        "c-dict-081"
+      ],
+      "related": [
+        "c-art-sky-kite.png",
+        "c-art-sky-kite-move.gif",
+        "c-artsky"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "卡榫",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "利用插合结构定位、卡住零件。",
+      "aliases": [],
+      "art": "机关城可拆卸机关门。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "曲柄",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "有偏心转动部分的杆件，可把摇动与转动联系起来。",
+      "aliases": [],
+      "art": "木制卷扬绞盘的侧握把。",
+      "refs": [
+        "c-dict-b031"
+      ],
+      "related": [
+        "c-art-wares-fittings.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "绞盘",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "卷收绳索、牵引载荷的设备。",
+      "aliases": [],
+      "art": "关桥拉索工具，轴上绕绳。",
+      "refs": [],
+      "line": "把绞盘停住，灯舟还没靠平。",
+      "lineKind": "示例",
+      "lineSpeaker": "顾灯师",
+      "related": [
+        "c-art-wares-fittings.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "滑轮",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "具有轮槽、供绳索通过并改变力的方向的器件。",
+      "aliases": [],
+      "art": "起吊货包，绳应落在轮槽。",
+      "refs": [
+        "c-dict-b032"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "杠杆",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "绕支点运动、用于传递力的硬杆。",
+      "aliases": [],
+      "art": "水闸启闭及机关谜题中的抬杆动作。",
+      "refs": [
+        "c-dict-082"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "机簧",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "泛指机械中借形变储能与复位的弹性部件。",
+      "aliases": [],
+      "art": "机簧殿可有蓄势弹簧或片簧。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "棘轮",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "通过棘爪与齿配合限制回转方向的轮。",
+      "aliases": [],
+      "art": "绞盘锁止机构，棘轮齿有方向性。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "机括",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "古籍中可指弩弓的机械触发部件，后来亦借指事务的关键。在游戏机关构造语境，可指机关中的扣合和触发装置。",
+      "aliases": [],
+      "art": "弩机、机关闸和机殿的开启部位。",
+      "refs": [
+        "c-dict-b033"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "护罩",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "覆盖或阻挡危险、易损部位的罩壳。",
+      "aliases": [],
+      "art": "天枢兽王核心外覆结构与法术护盾视觉有层次。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "浑天仪",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "浑仪的常见称呼，用环圈、刻度和观测装置表达天球方位并观测天体。",
+      "aliases": [
+        "浑仪",
+        "浑天仪器"
+      ],
+      "art": "天机坊机殿名也叫浑天仪。若设计器物参考多层环圈、望筒和刻度。",
+      "refs": [
+        "c-armillary"
+      ],
+      "line": "沈砚，看浑天仪的环影。东西两道星光正好交会。",
+      "lineKind": "示例",
+      "lineSpeaker": "青羽",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "日晷",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "根据阳光投射的影子位置表示时间的器具。",
+      "aliases": [],
+      "art": "晷盘和晷针需保持正确空间关系。",
+      "refs": [
+        "c-clock"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "晷针",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "日晷投影形成指示的杆件。",
+      "aliases": [
+        "guǐ"
+      ],
+      "art": "圆盘中心竖起或倾斜指杆。",
+      "refs": [
+        "c-clock"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "漏刻",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "利用漏壶水位等变化计时的古代仪器，又称滴漏。",
+      "aliases": [
+        "滴漏",
+        "刻漏",
+        "漏毫"
+      ],
+      "art": "拟画听漏阁时可见受水壶、箭尺和水位。",
+      "refs": [
+        "c-dict-083",
+        "c-waterclock"
+      ],
+      "line": "听漏刻，三声水滴之后再去敲钟。",
+      "lineKind": "示例",
+      "lineSpeaker": "青羽",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "星盘",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "用星图、刻度等表示天文或方位关系的盘状器具泛称。",
+      "aliases": [],
+      "art": "天枢兽王背部日轮形星盘属于游戏幻想构造。",
+      "refs": [],
+      "related": [
+        "c-armillary",
+        "c-art-sky-frost.png",
+        "c-art-sky-king.png",
+        "c-foundry"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "铜镜",
+      "group": "机关与匠作器具",
+      "kind": "通用",
+      "meaning": "用铜合金铸造、打磨反光面的古代镜具。",
+      "aliases": [],
+      "art": "折光入环谜题镜背纹饰与反光面应分清。",
+      "refs": [
+        "c-bronze-mirror"
+      ],
+      "related": [
+        "c-foundry"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "稻谷",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "带稻壳的水稻谷粒。",
+      "aliases": [],
+      "art": "粮袋原画露出带壳金黄稻谷。",
+      "refs": [
+        "c-dict-084"
+      ],
+      "related": [
+        "c-riceharvest"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "稻种",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "用于下一季播种的留种稻谷。",
+      "aliases": [],
+      "art": "一斗新稻需优先保种不作买卖。",
+      "refs": [],
+      "related": [
+        "c-task"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "育秧",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "播种培育可移栽幼苗的农事。",
+      "aliases": [],
+      "art": "田头小片青苗、湿润土壤。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "插秧",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "将水稻幼苗移栽至稻田。",
+      "aliases": [],
+      "art": "农人弯身按行插苗。",
+      "refs": [
+        "c-dict-085"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "灌溉",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "将水输送到田地以满足作物需水。",
+      "aliases": [],
+      "art": "分泉约任务的茶田、引水渠。",
+      "refs": [
+        "c-dict-086"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "打谷",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "将谷粒从稻穗等作物上分离。",
+      "aliases": [],
+      "art": "收获场晒谷、击打稻束。",
+      "refs": [
+        "c-riceharvest"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "舂米",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "以杵臼等方式去壳加工谷物。",
+      "aliases": [],
+      "art": "木杵上下，石臼固定。",
+      "refs": [
+        "c-ricepound"
+      ],
+      "related": [
+        "c-riceharvest"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "簸箕",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "簸扬粮食、分出糠壳等物的器具。",
+      "aliases": [],
+      "art": "竹编开口斗形，扬米时谷粒成弧。",
+      "refs": [
+        "c-dict-087"
+      ],
+      "related": [
+        "c-riceharvest"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "量斗",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "以容量单位斗计量粮食等散物的器具名称。",
+      "aliases": [
+        "米斗",
+        "斗（量器）"
+      ],
+      "art": "山君还斗剧情的破草斗可参考量粮用具。",
+      "refs": [
+        "c-grainmeasure"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "秤砣",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "杆秤中沿杆移位来平衡被称物的配重。",
+      "aliases": [],
+      "art": "粮栈交易场景旁放铁质砣块。",
+      "refs": [
+        "c-dict-b034"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "算筹",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "以细棒摆出数字并进行计算的古代工具。",
+      "aliases": [],
+      "art": "世界难题榜可作背景题解道具。",
+      "refs": [
+        "c-dict-088"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "算盘",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "以档杆及珠子计数计算的器具。",
+      "aliases": [],
+      "art": "陆掌柜双手抱算盘原画。",
+      "refs": [
+        "c-dict-089"
+      ],
+      "related": [
+        "c-art-towns-lu.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "义仓",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "中国古代备荒、储粮制度中的仓所名，各时期运行方式有变化。",
+      "aliases": [
+        "备荒仓"
+      ],
+      "art": "陆掌柜义仓为本作场所，表现粮袋、量斗和借种与交还的记录。",
+      "refs": [
+        "c-relief"
+      ],
+      "line": "义仓这两袋粮，莫上秤，明年留给田里。",
+      "lineKind": "示例",
+      "lineSpeaker": "陆掌柜",
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "米行",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "经营粮米的商号。",
+      "aliases": [],
+      "art": "云津港沿河仓栈中的门额。",
+      "refs": [
+        "c-dict-b035"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "牙行",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "旧时在货物交易中介绍居间、提供服务的行商组织。",
+      "aliases": [],
+      "art": "十字驿新增经纪人物可借其职业设定。",
+      "refs": [
+        "c-dict-090"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "货契",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "货物交易相关的契据。",
+      "aliases": [],
+      "art": "茶砖密封的纸张或商货木牌。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "田契",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "记录田地权益或交易事项的契据，不同时地的法律效力、税契形式有差异。",
+      "aliases": [
+        "地契",
+        "卖田契",
+        "田宅契"
+      ],
+      "art": "千里茶镖中的田契按游戏线索设计，纸面可出现交易人的印押。",
+      "refs": [
+        "c-deed"
+      ],
+      "line": "这半张田契要护到县衙，七村的人都在等。",
+      "lineKind": "示例",
+      "lineSpeaker": "方茶农",
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "茶菁",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "从茶树采摘下来的鲜叶原料。",
+      "aliases": [
+        "茶青",
+        "茶鲜叶"
+      ],
+      "art": "方茶农竹篮内新采芽叶，鲜绿且柔软。",
+      "refs": [
+        "c-dict-091"
+      ],
+      "line": "茶菁才离树，若雨再下大些，便得先铺开透气。",
+      "lineKind": "示例",
+      "lineSpeaker": "方茶农",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "头春茶",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "春季较早采摘制作的茶。",
+      "aliases": [],
+      "art": "方茶农满篮新芽及春茶箱。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "杀青",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "绿茶等制作中以加热等手段制止鲜叶酶活性的重要工序。",
+      "aliases": [],
+      "art": "铁锅炒茶、茶香和少量蒸气。",
+      "refs": [
+        "c-tea",
+        "c-green"
+      ],
+      "line": "客人都等着喝茶呢。鲜叶送到锅边，一会儿该杀青了。",
+      "lineKind": "示例",
+      "lineSpeaker": "方茶农",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "揉捻",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "将茶叶揉压成形、改变细胞组织等的制茶工序。",
+      "aliases": [],
+      "art": "竹匾上双手掌轻压茶叶。",
+      "refs": [
+        "c-tea",
+        "c-green"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "焙火",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "茶制作中采用热源烘焙的阶段，具体作用视茶类而变。",
+      "aliases": [],
+      "art": "炭炉上有茶焙篮或烘架。",
+      "refs": [
+        "c-tea"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "萎凋",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "使鲜叶失去部分水分，形成合适状态的工序。",
+      "aliases": [],
+      "art": "竹匾铺开鲜叶，通风环境。",
+      "refs": [
+        "c-tea"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "蒸青",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "用蒸汽加热进行杀青的制茶方式。",
+      "aliases": [],
+      "art": "蒸屉、冒汽的茶作坊。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "炒青",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "通过炒热等方式制成绿色茶叶的一类制茶工艺。",
+      "aliases": [],
+      "art": "铜或铁锅边手势轻，热气上升。",
+      "refs": [
+        "c-green"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "茶砖",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "紧压成砖形的茶。",
+      "aliases": [
+        "砖茶",
+        "紧压茶"
+      ],
+      "art": "千里茶镖货物中有茶砖，按游戏剧情封藏田契；实物外形可参考砖茶的压叶纹理。",
+      "refs": [
+        "c-bricktea"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "茶盏",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "饮茶使用的较小杯盏。",
+      "aliases": [
+        "茶盞",
+        "茶杯"
+      ],
+      "art": "方茶农持青瓷小碗，听泉茶棚。",
+      "refs": [
+        "c-dict-b036"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "茶寮",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "供人饮茶或歇息的小亭或简屋。",
+      "aliases": [],
+      "art": "两岸第一碗茶免费的茶棚可参考。",
+      "refs": [
+        "c-dict-092"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "茶筒",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "盛茶的筒形容器。",
+      "aliases": [],
+      "art": "云茶原画为朱褐漆圆筒。",
+      "refs": [],
+      "related": [
+        "c-art-wares-wares.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "笼屉",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "盛放食物、利用蒸汽蒸制的器具。",
+      "aliases": [],
+      "art": "客栈早餐及粮舟厨房。",
+      "refs": [
+        "c-dict-b037"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "甑",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "古代蒸食用器，有带孔底结构或配釜。",
+      "aliases": [
+        "zèng"
+      ],
+      "art": "器物剖面表现蒸汽从下方入上部。",
+      "refs": [
+        "c-dict-b038"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "石磨",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "用于研磨谷物、豆类等的工具。",
+      "aliases": [],
+      "art": "一上一下两片圆盘，豆浆流出口。",
+      "refs": [
+        "c-dict-093"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "食担",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "以担挑运食物、茶饮的用具组合。",
+      "aliases": [],
+      "art": "驿道移动小贩，扁担与两侧容器。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "糍粑",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "用糯米蒸熟、捣制成黏糯团块的食物。",
+      "aliases": [],
+      "art": "木槌、米团、包叶，适合民俗市集概念。",
+      "refs": [
+        "c-dict-b039"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "粥棚",
+      "group": "农商与茶食",
+      "kind": "通用",
+      "meaning": "集体煮粥济困或施粥所用棚屋。",
+      "aliases": [],
+      "art": "洪灾赈粮故事中可出现近粮仓的大锅及队列。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "药师",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "传统语境可指识药、制药或授药者。",
+      "aliases": [],
+      "art": "苏药师带药篓与药草，职业辨识。",
+      "refs": [
+        "c-dict-b040"
+      ],
+      "related": [
+        "c-art-towns-su.png",
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "郎中",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "本条取民间医者称呼这一词义，历史上另有官职、亲随等用法。",
+      "aliases": [
+        "大夫（医者语境）"
+      ],
+      "art": "行脚郎中作为商客原画携药物，日后可用此称呼称其。",
+      "refs": [
+        "c-dict-094"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "药圃",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "栽种药草的田园。",
+      "aliases": [],
+      "art": "西坡药圃分畦、药棚、竹篱。",
+      "refs": [],
+      "line": "药圃西畦还有几株新芽，小心别把根踩坏。",
+      "lineKind": "示例",
+      "lineSpeaker": "苏药师",
+      "related": [
+        "c-task"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "药徒",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "学习或协助药师采药制药的人。",
+      "aliases": [],
+      "art": "竹山悬赏中失踪的徒弟。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "药篓",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "采药携带用背篓或提篓。",
+      "aliases": [],
+      "art": "竹编筐、外露药枝。",
+      "refs": [],
+      "related": [
+        "c-task",
+        "c-arttown"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "药匣",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "装载药丸、药材或随身医疗物的匣子。",
+      "aliases": [],
+      "art": "红棕木匣、铜扣，行脚郎中可斜背。",
+      "refs": [],
+      "related": [
+        "c-pharmacy",
+        "c-artwares"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "药柜",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "分格分类贮存药材的柜子。",
+      "aliases": [],
+      "art": "中药铺小抽屉和标签。",
+      "refs": [],
+      "related": [
+        "c-pharmacy"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "药臼",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "药材捣碎用的臼。",
+      "aliases": [],
+      "art": "石或金属碗，配杵。",
+      "refs": [
+        "c-mortar"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "药碾",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "沿碾槽以滚轮将药材研碎的工具，又称药船。",
+      "aliases": [
+        "药船",
+        "碾轮"
+      ],
+      "art": "拟扩写百草堂场景可以画窄长槽与碾轮。",
+      "refs": [
+        "c-medicinegrind"
+      ],
+      "line": "药碾给你擦干净了，先将这一味药分开放好。",
+      "lineKind": "示例",
+      "lineSpeaker": "苏药师",
+      "related": [
+        "c-pharmacy"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "炮制",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "按照传统技术对中药材进行净选、切制、加工等处理。",
+      "aliases": [],
+      "art": "药工刀案、筛子、锅及药材。",
+      "refs": [
+        "c-herb",
+        "c-herb2"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "切制",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "将药材切成合适片段，便于后续使用。",
+      "aliases": [],
+      "art": "刀具及成排同向饮片。",
+      "refs": [
+        "c-zhangshu"
+      ],
+      "related": [
+        "c-herb2"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "饮片",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "经加工成为可用于调剂或相关制剂的药材片块。",
+      "aliases": [],
+      "art": "药柜抽屉和竹筛所陈列的薄片。",
+      "refs": [
+        "c-herb2"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "汤剂",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "传统中药剂型之一，用合适方法煎煮所得的药液。",
+      "aliases": [],
+      "art": "药罐、过滤和温药，避免将丹丸画成液体。",
+      "refs": [
+        "c-dict-095"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "药丸",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "丸形药物制剂。",
+      "aliases": [],
+      "art": "回春丸图标朱红珠圆，游戏数值为虚构。",
+      "refs": [
+        "c-dict-096"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "丹炉",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "作为炼制丹药的器具名，常见传统炼丹和幻想语境。",
+      "aliases": [],
+      "art": "云露丹房铜炉、炉盖与火口。",
+      "refs": [],
+      "related": [],
+      "basis": "创作释义"
+    },
+    {
+      "term": "药葫芦",
+      "group": "药材与医药器具",
+      "kind": "通用",
+      "meaning": "葫芦形容器，用于药材或幻想药物携带。",
+      "aliases": [],
+      "art": "苏药师腰挂白瓷葫芦瓶。",
+      "refs": [],
+      "related": [
+        "c-pharmacy",
+        "c-arttown"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "衙署",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "传统官府处理事务及办公所在。",
+      "aliases": [],
+      "art": "县衙台阶、仪门、文书案。",
+      "refs": [
+        "c-dict-b041"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "捕快",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "传统衙役中负责捕缉者的常用称呼。",
+      "aliases": [],
+      "art": "林捕头手持卷宗和短刀。",
+      "refs": [
+        "c-dict-097"
+      ],
+      "related": [
+        "c-art-towns-lin.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "捕头",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "捕缉队伍负责人的常用称谓，具体制度因时代而异。",
+      "aliases": [],
+      "art": "林捕头与巡捕队。",
+      "refs": [
+        "c-dict-098"
+      ],
+      "related": [
+        "c-task",
+        "c-art-towns-lin.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "都尉",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "古代官名之一，职责和品秩随时代不同。秦置郡尉掌军务，汉景帝改称都尉。白都尉的守关身份属于本作设定。",
+      "aliases": [
+        "武都尉（历史称谓）"
+      ],
+      "art": "白都尉在游戏中是雁回关守关将领。",
+      "refs": [
+        "c-dict-b042"
+      ],
+      "related": [
+        "c-task",
+        "c-art-towns-bai.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "司丞",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "用于游戏称呼司署中负责事务的官员。具体时代的官职要据各别官署制度核查。",
+      "aliases": [
+        "河务司丞（本作）"
+      ],
+      "art": "严司丞为本作河务司官员，不映射固定真实朝廷官阶。",
+      "refs": [],
+      "related": [
+        "c-task",
+        "c-art-towns-yan.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "城主",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "城池主事者的一般叙事称呼。",
+      "aliases": [],
+      "art": "四城世界难题榜奖励主持人。",
+      "refs": [
+        "c-dict-b043"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "关隘",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "地势险要、用于防守或交通管制的关口。",
+      "aliases": [],
+      "art": "雁回关城墙横断山道。",
+      "refs": [
+        "c-dict-099"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "岗哨",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "巡查和警戒的守卫地点或人员。",
+      "aliases": [],
+      "art": "北门持令旗和值哨记号。",
+      "refs": [
+        "c-dict-100"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "通关文牒",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "传奇和通俗叙事中指通行关卡的证明。历史上具体制度文书名称各异，隋唐可见过所。",
+      "aliases": [
+        "凭牒",
+        "通行凭证",
+        "过所",
+        "路引"
+      ],
+      "art": "如在雁回关追加文书谜题，可参考按印过关的过所实物。",
+      "refs": [
+        "c-travelpass"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "符节",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "古代用于证明身份、使命或授权的凭信器物。",
+      "aliases": [],
+      "art": "持节者与关口核验，可作文书剧情。",
+      "refs": [
+        "c-dict-b044"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "虎符",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "虎形兵符，可分合两部分来核验军令。",
+      "aliases": [],
+      "art": "山君所持半块青铜虎符，拼合有对应纹线。",
+      "refs": [
+        "c-dict-101",
+        "c-tally"
+      ],
+      "line": "虎符既合，今夜的守船便听你的调遣。",
+      "lineKind": "示例",
+      "lineSpeaker": "山君",
+      "related": [
+        "c-art-towns-shan.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "印信",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "机关组织等用来证明身份、权力的印章凭信。",
+      "aliases": [],
+      "art": "云津港通关印，青玉方印与兽钮。",
+      "refs": [
+        "c-dict-102"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "印绶",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "印章与所系绶带。",
+      "aliases": [],
+      "art": "紫色印穗为飞贼追踪线索。",
+      "refs": [
+        "c-dict-103"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "印钮",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "印章顶上供抓握或穿带的突出部件。",
+      "aliases": [],
+      "art": "通关印顶部伏卧铜兽钮。",
+      "refs": [
+        "c-dict-b045"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "印泥",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "形成印文所用的有色材料。",
+      "aliases": [],
+      "art": "通关印的朱砂色盖印痕迹。",
+      "refs": [
+        "c-inkpad"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "封泥",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "古代封缄文书、容器等的泥质封缄物，常留印痕。",
+      "aliases": [],
+      "art": "茶砖埋藏契据的封泥可有明显破损。",
+      "refs": [
+        "c-dict-104",
+        "c-sealclay"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "公文",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "官署传递公务的文书。",
+      "aliases": [],
+      "art": "严司丞黄绢批文与林捕头卷宗。",
+      "refs": [
+        "c-dict-105"
+      ],
+      "related": [
+        "c-art-towns-lin.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "告示",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "向众人公开发布事务、规则或求助的文书。",
+      "aliases": [],
+      "art": "山海悬赏榜和难题榜木牌。",
+      "refs": [
+        "c-dict-106"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "令牌",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "用于发令、传令或核对授权的牌状凭信，军令牌与法事令牌各具语境。",
+      "aliases": [
+        "军令牌",
+        "水令牌",
+        "法令牌"
+      ],
+      "art": "东岸水署青蓝水令、军队令旗可采用不同形制。",
+      "refs": [
+        "c-dict-107"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "驿站",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "古代公文、官员等交通接待和传递系统的节点。",
+      "aliases": [],
+      "art": "东驿马厩、驿灯、邮袋等道具。",
+      "refs": [
+        "c-dict-108",
+        "c-post"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "驿使",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "承担驿传送达职责的人。",
+      "aliases": [],
+      "art": "许驿使十九岁骑装，斜挎大邮袋。",
+      "refs": [
+        "c-post"
+      ],
+      "related": [
+        "c-task",
+        "c-art-towns-xu.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "驿马",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "供传递、交通使用的马匹。",
+      "aliases": [],
+      "art": "更换疲惫坐骑的马厩场景。",
+      "refs": [
+        "c-post"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "急递铺",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "古代递送文书的传送机构类型，各朝制度有差别。",
+      "aliases": [],
+      "art": "边关递站设里程方向牌及快速交接。",
+      "refs": [
+        "c-dict-109"
+      ],
+      "line": "过了下一座急递铺，就会有人接这封家书。",
+      "lineKind": "示例",
+      "lineSpeaker": "许驿使",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "邮袋",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "运送邮件的袋状容器。",
+      "aliases": [],
+      "art": "许驿使焦糖色皮袋、黄铜插扣。",
+      "refs": [],
+      "related": [
+        "c-task",
+        "c-art-towns-xu.png"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "烽火",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "边关报警、传信相关的火烟信号。",
+      "aliases": [],
+      "art": "雪岭传烽三盏烽灯及真假信号。",
+      "refs": [
+        "c-dict-b046"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "更鼓",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "旧时用于夜间报更等用途的鼓声或鼓具。",
+      "aliases": [],
+      "art": "窃烽铜鸢模仿更鼓的节拍情节。",
+      "refs": [
+        "c-dict-b047"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "客栈",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "为路人提供食宿的店所。",
+      "aliases": [],
+      "art": "驿道行旅场景、门前系马木桩。",
+      "refs": [
+        "c-dict-110"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "行脚",
+      "group": "官署、驿传与行旅",
+      "kind": "通用",
+      "meaning": "走访多地、靠行路从事修行或生意等。",
+      "aliases": [],
+      "art": "行脚郎中及云游道人衣摆有长途磨损。",
+      "refs": [
+        "c-dict-111"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "梨园",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "传统戏曲演艺行业的称谓。",
+      "aliases": [],
+      "art": "云班主梨园班、戏台演出布景。",
+      "refs": [
+        "c-dict-112"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "戏班",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "组织排演戏曲的表演人员团体。",
+      "aliases": [],
+      "art": "返乡戏船载服饰、锣鼓、班中孩童。",
+      "refs": [
+        "c-dict-113"
+      ],
+      "related": [
+        "c-art-towns-yun.png",
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "班主",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "戏班负责人。",
+      "aliases": [],
+      "art": "云班主服装及调度众人的动作。",
+      "refs": [
+        "c-dict-114"
+      ],
+      "related": [
+        "c-art-towns-yun.png",
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "青衣",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "戏曲语境中又称正旦，常扮演沉静端庄的成年女性。旧词还可指青黑色衣服及古代婢仆等身份。",
+      "aliases": [
+        "正旦",
+        "旦角",
+        "qīng yī"
+      ],
+      "art": "云班主的青衣角色行当以唱念和水袖身段区分，桃红戏衣属本作画稿。",
+      "refs": [
+        "c-dict-115"
+      ],
+      "line": "今夜唱的是青衣，水袖先理好，锣声起了便上台。",
+      "lineKind": "示例",
+      "lineSpeaker": "云班主",
+      "related": [
+        "c-opera",
+        "c-art-towns-yun.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "花旦",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "旦角类型之一，常表现活泼年轻的女性。",
+      "aliases": [],
+      "art": "适合新增灯河城伶人，动作轻快。",
+      "refs": [
+        "c-dict-116"
+      ],
+      "related": [
+        "c-opera"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "武生",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "以武艺、身段表现男性角色的行当。",
+      "aliases": [],
+      "art": "持道具长兵器、武打身段。",
+      "refs": [
+        "c-dict-117",
+        "c-opera"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "净角",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "京剧净行，俗称花脸，通常以脸谱表现具有显著性格、身份和外貌特征的角色。",
+      "aliases": [
+        "净行",
+        "花脸"
+      ],
+      "art": "拟扩写灯河戏班时用花脸、唱腔、步态表现人物；具体戏路按剧种查证。",
+      "refs": [
+        "c-opera"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "丑角",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "京剧等戏曲的一类行当，适合机敏或诙谐角色，也分文丑、武丑等。",
+      "aliases": [
+        "丑行",
+        "文丑",
+        "武丑"
+      ],
+      "art": "拟扩写灯河戏班时按行当加入身段。",
+      "refs": [
+        "c-opera"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "水袖",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "戏曲服装袖端接长的白绸袖段，用来表现身段与情绪。",
+      "aliases": [
+        "水袖功"
+      ],
+      "art": "云班主水白袖的甩袖动作可突出软绸的惯性。",
+      "refs": [
+        "c-dict-118"
+      ],
+      "line": "水袖轻摆，台下才听得清归舟的词。",
+      "lineKind": "示例",
+      "lineSpeaker": "云班主",
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "行头",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "戏曲演出使用的服装、饰物等。",
+      "aliases": [],
+      "art": "梨园班随船衣箱内分层放置头面和戏衣。",
+      "refs": [
+        "c-dict-119"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "靠",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "传统戏曲扮演武将的戎装，又称甲，有男女靠、硬靠与软靠等。",
+      "aliases": [
+        "戏靠",
+        "靠旗",
+        "软靠",
+        "硬靠"
+      ],
+      "art": "拟扩写戏班时可设计四面靠旗和绘绣甲片，区分舞台行头的艺术形体。",
+      "refs": [
+        "c-kao"
+      ],
+      "related": [
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "折子戏",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "从完整戏曲作品中独立演出一折或片段。",
+      "aliases": [],
+      "art": "云班主的压轴《归舟》可作为一折。",
+      "refs": [
+        "c-dict-121"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "唱念做打",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "戏曲表演常说的四种技艺。",
+      "aliases": [],
+      "art": "台上唱腔、对白、身段、武戏四类表演。",
+      "refs": [
+        "c-dict-122"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "锣鼓",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "戏曲与民俗中常用的打击乐器组合。",
+      "aliases": [],
+      "art": "开场由后台传出声音，前台身段配合。",
+      "refs": [],
+      "related": [
+        "c-task"
+      ],
+      "basis": "创作释义"
+    },
+    {
+      "term": "皮影",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "操纵绘制雕刻的半透明影人，借灯光投在幕上演故事。",
+      "aliases": [],
+      "art": "后台影人、竹签、影窗、油灯的位置关系。",
+      "refs": [
+        "c-shadow"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "影窗",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "皮影戏透光白幕。",
+      "aliases": [],
+      "art": "清楚勾出影人剪影，注意光源位于幕后。",
+      "refs": [
+        "c-shadow"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "宫灯",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "传统灯类，常以木、竹等框架配饰面、光源。",
+      "aliases": [],
+      "art": "顾灯师手提杏黄绢纱宫灯，红灯穗。",
+      "refs": [
+        "c-lantern"
+      ],
+      "related": [
+        "c-art-towns-gu.png"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "花灯",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "节令、庆典与民俗使用的装饰灯彩。",
+      "aliases": [],
+      "art": "灯河城街景多样灯型，外形与光源结构清楚。",
+      "refs": [
+        "c-lantern"
+      ],
+      "related": [
+        "c-art-towns-gu.png",
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "河灯",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "民俗中放置水面、随水漂流的灯，含祈愿、追思等不同用途。",
+      "aliases": [
+        "放河灯",
+        "水灯"
+      ],
+      "art": "灯河城莲花灯携愿望和消息的剧情为本作设定。",
+      "refs": [
+        "c-riverlight"
+      ],
+      "line": "这盏河灯送给归来的人，把心愿写在莲瓣上。",
+      "lineKind": "示例",
+      "lineSpeaker": "顾灯师",
+      "related": [
+        "c-art-towns-gu.png",
+        "c-task"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "灯芯",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "油灯中负责引燃燃料的纤维部件。",
+      "aliases": [
+        "灯心",
+        "灯炷",
+        "灯草"
+      ],
+      "art": "顾灯师换灯芯的原有情节，可表现旧芯短、焦黑和新芯。",
+      "refs": [
+        "c-wick"
+      ],
+      "related": [
+        "c-art-towns-gu.png",
+        "c-task",
+        "c-artwares"
+      ],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "灯骨",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "支撑灯纸或绢纱的框架。",
+      "aliases": [],
+      "art": "细竹篾成组弯折并扎紧。",
+      "refs": [
+        "c-lantern"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "灯罩",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "包围灯源的透光或遮光外壳。",
+      "aliases": [],
+      "art": "红色绢纱、竹木框架和下垂灯穗。",
+      "refs": [
+        "c-lantern"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "灯谜",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "写在灯面或伴灯设置的谜语。",
+      "aliases": [],
+      "art": "难题榜可参考悬挂纸条的现场活动。",
+      "refs": [
+        "c-dict-b048"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    },
+    {
+      "term": "剪纸",
+      "group": "戏曲、灯彩与民俗",
+      "kind": "通用",
+      "meaning": "以剪刀或刻刀等加工纸张的民间美术。",
+      "aliases": [],
+      "art": "花灯彩纸图案、皮影造型可参考。",
+      "refs": [
+        "c-paper-cut"
+      ],
+      "related": [],
+      "basis": "有直接依据"
+    }
+  ]
+}

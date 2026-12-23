@@ -1,0 +1,100 @@
+@font-face{font-family:Ma; src:url("@font@") format("woff2"); font-display:swap}
+:root{
+  --red:#a63721; --ink:#1c3634; --sub:#6b6257; --line:#d8cdbb; --pale:#f6ecdf;
+  --song:"Songti SC",STSong,"Noto Serif SC",serif;
+  background:#f4efe4; color:var(--ink); font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif
+}
+*{box-sizing:border-box}
+body{margin:auto; max-width:1340px; padding:0 clamp(18px,4vw,64px) 20px}
+button,input,select{font:inherit; color:inherit; background:transparent; border:0; margin:0; padding:0}
+button,select,a{cursor:pointer}
+a{color:inherit; text-decoration:none}
+a:hover,button:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red); outline-offset:-2px}
+header,.name,nav,.bar,.meta,.heading,h2,.find,.row,#filters{display:flex; align-items:center}
+header{height:89px; justify-content:space-between}
+.name{gap:16px; font-family:Ma,var(--song)}
+.name span{background:var(--red); color:#fff9e9; padding:3px 1px; font-size:21px; line-height:1; writing-mode:vertical-rl;
+  border:1px solid #fff4e3; outline:1px solid var(--red); border-radius:3px; transform:rotate(-3deg)}
+.name strong{font-size:40px; letter-spacing:5px; font-weight:400}
+nav{gap:clamp(14px,2.6vw,40px); font:600 16px var(--song); letter-spacing:2px}
+nav a{padding:12px 0}
+main{height:calc(100dvh - 110px); min-height:465px; display:grid; grid-template-columns:clamp(310px,30%,375px) 1fr;
+  border-block:1px solid var(--ink); background:#fffbf3; box-shadow:0 5px 25px #6d55220c}
+aside{min-height:0; display:flex; flex-direction:column; border-right:1px solid var(--line); background:#fbf6eb}
+.find{gap:10px; margin:23px 19px 14px; padding:8px 12px; background:#fffdf9; border:1px solid #c5b8a1; border-radius:5px}
+.find:focus-within{border-color:var(--ink)}
+input{min-width:0; width:100%; flex:1; outline:none!important}
+#filters{margin:0 19px 14px; gap:4px}
+#filters button{flex:1; padding:5px 0; font-size:14px; border-radius:4px}
+#filters [aria-pressed=true]{background:var(--ink); color:#fffaf0}
+.bar{padding:12px 20px; border-block:1px solid var(--line); color:var(--sub); justify-content:space-between; font-size:13px}
+select{font-size:14px; font-weight:550; max-width:75%; color:var(--ink)}
+#results,#reader{overflow:auto; scrollbar-width:thin; scrollbar-color:#c5b8a1 transparent; position:relative}
+#results{flex:1}
+#results>p,.reset{padding-inline:20px; font-size:14px}
+.reset{color:var(--red)}
+.row{min-height:51px; gap:10px; padding:9px 20px; justify-content:space-between; border-bottom:1px solid #eae1d2}
+.row strong{font-weight:500; overflow-wrap:anywhere}
+.row small{font-size:12px; color:var(--sub); text-align:right; max-width:52%}
+.row:hover{background:#f8eee0}
+.row[aria-current]{background:#f2e4cf; color:var(--red); box-shadow:inset 4px 0 var(--red)}
+.row[aria-current] strong{font-weight:650}
+#reader{min-width:0}
+article{max-width:835px; margin:auto; padding:clamp(22px,3vw,45px) clamp(22px,4.6vw,62px) 55px; overflow-wrap:anywhere}
+.meta{gap:12px; font-size:13px; color:var(--sub); flex-wrap:wrap}
+.stamp{color:var(--red); border:1px solid #ba7258; border-radius:3px; line-height:1.8; padding:0 7px; letter-spacing:1px}
+.copy{margin-left:auto; font-size:13px; color:#42635a; font-weight:400; font-family:inherit; letter-spacing:0; padding:3px}
+.copy:hover,.other:hover,.sources a:hover{text-decoration:underline; text-underline-offset:4px}
+.heading{gap:10px; flex-wrap:wrap; margin:15px 0 4px}
+h1{font:400 clamp(38px,4.4vw,60px)/1.17 Ma,var(--song); margin:0; color:#182e2a}
+.other{margin-left:auto; font-size:14px; color:var(--red); padding:4px}
+.aliases{font-size:14px; color:var(--sub); margin:7px 0 14px}
+.meaning{font:500 19px/1.8 var(--song); margin:14px 0 20px}
+figure,.picture{margin:0 0 18px; border-radius:4px; width:100%; background:#f6f1e5}
+figure{padding:12px 10px 9px}
+figure svg{width:100%; display:block; overflow:visible}
+figure a{color:#3e5f5a; font:500 21px var(--song)}
+figure a:hover,figure a[aria-current]{color:var(--red); font-weight:800}
+figcaption{text-align:center; font-size:12px; letter-spacing:1px; color:var(--sub)}
+.picture{display:block; cursor:zoom-in; overflow:hidden}
+.picture img{width:100%; max-height:300px; display:block; object-fit:contain}
+.detail,.sources{padding:15px 0; border-top:1px solid var(--line)}
+h2{font-size:15px; margin:0 0 5px; font-weight:600; letter-spacing:1px; color:var(--red)}
+.detail p{margin:0; font:16px/1.85 var(--song); white-space:pre-wrap}
+.sources a{display:block; padding:5px 0; width:fit-content; color:#365d55; font-size:14px}
+code{margin-left:8px; font-size:11px; color:var(--sub)}
+.clipboard{position:fixed; top:0; left:-2000px}
+dialog{color:var(--ink); background:#faf5e9; border:0; max-width:92vw; max-height:92dvh; padding:36px 16px 10px; border-radius:6px}
+dialog::backdrop{background:#131b19da}
+dialog img{display:block; width:75vw; max-height:73dvh; object-fit:contain}
+#close{font-size:26px; position:absolute; right:8px; top:0; line-height:34px; width:36px}
+#original{font-size:14px; margin:12px auto 0; text-align:center; display:block; color:var(--red)}
+@media(max-width:760px) {
+  body{padding:0}
+  header{height:63px; padding:0 13px}
+  .name{gap:9px}
+  .name span{font-size:14px}
+  .name strong{font-size:26px; letter-spacing:0}
+  nav{font-size:13px; gap:10px; letter-spacing:0}
+  nav a{padding:12px 0}
+  main{height:auto; min-height:0; display:block}
+  aside{border:0; border-bottom:1px solid var(--line)}
+  .find{margin:10px 12px 6px; padding:5px 10px}
+  input{font-size:16px}
+  #filters{margin:0 12px 6px}
+  .bar{padding:6px 14px}
+  #results{max-height:120px; flex:none}
+  .row{min-height:40px; padding:5px 14px}
+  #results>p{margin:5px 0; display:inline-block}
+  article{padding:19px 16px 55px}
+  .meta{font-size:12px; gap:6px}
+  .aliases{font-size:13px}
+  .heading{margin:10px 0 4px}
+  .meaning{font-size:17px; margin:8px 0 16px}
+  .detail p{font-size:16px}
+  figure{padding:10px 1px 7px}
+  figure a{font-size:25px}
+  figcaption{font-size:11px; letter-spacing:0}
+}
+@media(max-width:365px){nav{gap:7px; font-size:12px}.name strong{font-size:22px}}
