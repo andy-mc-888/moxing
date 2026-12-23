@@ -229,6 +229,7 @@ async function martial(page){
         check(f.bursts.length===f.times.indexOf(at),'提前命中 '+i)
         advancePeakSkill(d,.002)
         check(f.bursts.length===f.times.indexOf(at)+1,'错过击点 '+i)
+        check(f.bursts.at(-1).at===at,'实战余光未对齐演招击点 '+i)
         paintPort()
         advancePeakSkill(d,.072);paintPort()
         beats++

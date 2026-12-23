@@ -52,7 +52,7 @@ function sampleFlow(f,t,silent=false){
 function flowStageButtons(s){
  return [
   ...lightDemos.map(([,name],j)=>[487+j*111,63,105,(j+1)+' '+name,'Digit'+(j+1)]),
-  ...(lightPlay.ready?[[1078,63,157,s.compare?'L 新光影':'L 看旧版','KeyL']]:[]),
+  ...(lightPlay.ready?[[1078,63,157,s.compare?'L 光影版':'L 笔墨版','KeyL']]:[]),
   [1301,63,236,peakBook.fromMenu?'V　返回主界面':'V　返回传承谱','KeyV'],
   [326,830,184,'←  上一式','ArrowLeft'],
   [542,830,207,s.rate===1?'S　慢放':'S　恢复原速','KeyS'],
@@ -98,7 +98,7 @@ function flowStagePulse(f,n,silent=false){
   let end=flowPt(m,v.x*travel,v.y*travel);
   end.y=clamp(end.y,397,627);
   // 劲风向内收时以吸入处为落点，向外震时以受击处为落点。
-  hits.push({...(pull?end:start),start,end,height:62});
+  hits.push({...(pull?end:start),start,end,height:peakHitHeight(m)});
   if(i===13||i===16&&!n){
    m.ice=i===16;m.release=f.age+(m.ice?3:2)
   }

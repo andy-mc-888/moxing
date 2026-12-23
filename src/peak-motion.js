@@ -51,9 +51,8 @@ const flowTracks=[
  [[0,-337,134],[.13,-283,152],[.25,-238,179],[.52,-241,183],[.79,-267,193],[1.16,-255,180],[1.54,-254,164],[2.3,-256,161],[2.62,-248,176],[2.87,-241,208],[3.1,-214,201],[3.26,-158,150],[3.56,-217,145],[3.9,-244,128]],
  [[0,-279,131],[.15,-263,178],[.26,-245,227],[.41,-203,233],[.54,-97,212,.22],[.75,62,154,.47],[.82,69,154,.62],[1,-116,182,.41],[1.1,-183,231,.22],[1.31,-228,230],[1.48,-206,186],[1.57,-93,154,.31],[1.86,162,185,.82],[2.21,307,293,.97]]
 ];
-function flowFrame(id,time,x,y,size,dir){
- const name=keeperStride(id);
- let k=playFrame(name,time);
+function flowFrameIndex(id,time){
+ let k=playFrame(keeperStride(id),time);
  // 旋龟抬甲落地是第 11 帧。夔每次踏雷各走完一个独脚起落。
  if(id===1)k=Math.min(15,Math.round(time*10/.42));
  if(id===5){
@@ -62,8 +61,14 @@ function flowFrame(id,time,x,y,size,dir){
   else if(!next)k=Math.round(time*7/hits[0]);
   else k=(7+Math.round(12*flowBeat(time,hits[next-1],hits[next])))%12
  }
- fitFigure(name,k,x,y,1.53*size,1.25*size,dir,.5)
+ return k
 }
+function flowFrame(id,time,x,y,size,dir,k=flowFrameIndex(id,time)){
+ fitFigure(keeperStride(id),k,x,y,1.53*size,1.25*size,dir,.5)
+}
+// 凤凰抬头时喙尖也在移动。记录 312×312 原帧坐标，和当前姿势一起交给各画法。
+const phoenixTips=[[233,36],[235,42],[236,47],[236,53],[236,58],[238,60],[239,62],[241,63],
+ [240,62],[239,62],[235,58],[234,54],[233,50],[232,47],[232,44],[232,41]];
 function spiritPath(f,view){
  let {i,age:t,dir,origin:o}=f,track=flowTracks[i],k=0;
  while(k+2<track.length&&track[k+1][0]<=t)k++;
@@ -82,7 +87,12 @@ function spiritPath(f,view){
  x=clamp(x,view.x+167/view.z,view.x+(W-153)/view.z);
  let headroom=f.stage?130+53*peakEase((574-x)/144):130;
  y=Math.max(view.y+headroom/view.z+scale*.47,y);
- return {x,y,face,size:scale,strength}
+ const frame=flowFrameIndex(i,t),pose={x,y,face,size:scale,strength,frame};
+ if(i===9){
+  const [bx,by]=phoenixTips[frame],h=1.25*scale;
+  pose.mouth=point(x+face*h*(bx/312-.5),y+h*(by/312-.5))
+ }
+ return pose
 }
 function flowSpirit(f,spirit){
  let {age:t,i}=f,{x,y,face,size,strength}=spirit,[lit,low]=flowPalettes[i];
@@ -103,8 +113,8 @@ function flowSpirit(f,spirit){
   ctx.moveTo(-size,-size);
   for(let j=0;j<=31;j++)ctx.lineTo(-size+width*rev+23*Math.sin(j*53+t*14),mix(-size,size,j/31));
   ctx.lineTo(-size,size);ctx.closePath();ctx.clip();ctx.scale(face,1);ctx.translate(-x,-y);
-  flowFrame(i,t,x,y,size,face);ctx.restore()
- }else flowFrame(i,t,x,y,size,face);
+  flowFrame(i,t,x,y,size,face,spirit.frame);ctx.restore()
+ }else flowFrame(i,t,x,y,size,face,spirit.frame);
  if(!lightPlay.active)for(let j=0;j<25;j++){
   let v=(j*.618+t*.87)%1,dx=Math.sin(j*13)*size*.6,dy=Math.cos(j*41)*size*.4;
   let px=x+dx-face*v*93,py=y+dy-98*v;
@@ -177,17 +187,9 @@ function flowBackdrop(f,view){
  let alpha=flowFade(t,last+.61,.15,.32);
  if(i===16)alpha*=1-.58*peakEase((t-.74)/.69)*peakEase((3.27-t)/.51);
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ const spirit=spiritPath(f,view);
  if(lightPlay.active){
-  const spirit=spiritPath(f,view);
   lightPlay.peak(f,spirit);
-  lightPlay.actors(()=>flowSpirit(f,spirit));
-  // 身法、四道拳影和既有的笔锋跟着出招动作。烟雾、火花等由场景光影统一绘制。
-  if([0,4,6,8,10,15].includes(i)){
-   inkFX.begin();
-   if(i===4||i===15)flowCharge(f,spirit);
-   else for(const b of f.bursts)if(t-b.at<.56)flowEcho(f,b,t-b.at);
-   inkFX.flush()
-  }
   ctx.restore();return
  }
  let shade=ctx.createRadialGradient(p.x,p.y-92,61,p.x,p.y-92,908/view.z);
@@ -196,7 +198,6 @@ function flowBackdrop(f,view){
  ctx.save();ctx.globalAlpha*=alpha*.91;ctx.fillStyle=shade;ctx.fillRect(view.x-40,view.y-40,W/view.z+80,H/view.z+80);
  if(eclipse){ctx.fillStyle='#02051e';ctx.globalAlpha*=eclipse*.65;ctx.fillRect(view.x-40,view.y-40,W/view.z+80,H/view.z+80)}
  ctx.restore();
- const spirit=spiritPath(f,view);
  if(inkFX.begin())summonAura(f,spirit);
  flowGround(f);inkFX.flush();
  flowSpirit(f,spirit);

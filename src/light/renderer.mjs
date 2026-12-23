@@ -129,7 +129,7 @@ export function create(canvas,back,front){
     const b={mesh,data,attr,limit,n:0}
     bunches[name]=b
     return (...values)=>{
-      if(b.n>=limit)return
+      if(b.n>=limit){dropped++;return}
       const j=b.n++*24
       data.set(values,j)
       if(values.length<24)data.fill(0,j+values.length,j+24)
@@ -162,7 +162,9 @@ export function create(canvas,back,front){
       pixelSize:{value:new Vector2(1/src.width,1/src.height)},firstPass:{value:i===0?1:0}})
   })
   const combine=post(composite,common)
+  let dropped=0
   function reset(){
+    dropped=0
     for(const group of groups)group.n=0
     common.scene.value.set(0,0,0,0)
     common.weather.value.set(0,0,0,0)
@@ -233,7 +235,7 @@ export function create(canvas,back,front){
   return {render,compile,reset,quality,put,common,
     hasEffects:()=>groups.some(b=>b.n>0),
     get ready(){return ready&&!failed&&!gl.isContextLost()},
-    stats:()=>({three:REVISION,frames,ready:ready&&!failed,failed,coarse,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
+    stats:()=>({three:REVISION,frames,ready:ready&&!failed,failed,coarse,dropped,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
       effects:Object.fromEntries(Object.entries(bunches).map(([k,b])=>[k,b.n]))})
   }
 }

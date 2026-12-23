@@ -1,6 +1,10 @@
 // 动作和判定共用时间轴，暂停时都停下。地面坐标只在绘制时转换。
 let visions=[];
 const spiritNames=['朱雀焚川','白虎惊蛰','青龙回澜'];
+// 召灵的判定、场景光影和笔墨画法共用。距离一律是战场坐标。
+const phoenixBreath={start:.76,end:1.96,hits:[.94,1.27,1.61]};
+const tigerArrival=(i,n)=>.65+.82*i/Math.max(1,n-1);
+const tideDistance=t=>(t-.49)*1540;
 const poses={
  crags:[[0,0,766,503],[779,0,757,513],[0,520,762,504],[779,524,757,500]],
  wildprops:[[0,0,507,490],[520,0,494,488],[1031,0,505,494],[0,495,512,529],[516,490,501,534],[1032,520,504,504]]
@@ -17,6 +21,7 @@ function invokeSpirit(k,target,grand=false){
  let at=target||source;
  if(k===1)list.sort((a,b)=>dist(a,at)-dist(b,at));
  let f={k,grand,air:!duel,age:0,life:[2.38,1.92,2.13][k],origin:point(source.x,source.y),at,list,hits:new Set(),marks:[],pulses:0};
+ if(k===0)f.fireSide=(f.air?at:toScreen(at)).x<W*.43?-1:1;
  visions.push(f);
  tone([170,116,74][k],.54,.065,46,'triangle');tone(216,.56,.045,773,'sine',.1);
  if(duel){duel.inv=Math.max(duel.inv,k===2?1.38:.78);duel.pose=.55}
@@ -62,7 +67,7 @@ function advanceSpirits(dt){
   f.age+=dt;
   let t=f.age;
   if(f.k===0){
-   if(f.pulses<3&&t>=[.94,1.27,1.61][f.pulses]){
+   while(f.pulses<phoenixBreath.hits.length&&t>=phoenixBreath.hits[f.pulses]){
     f.pulses++;tone(132,.43,.07,40,'triangle');
     if(f.at.hp<=0)f.at=f.list.find(m=>m.hp>0)||f.at;
     for(let m of f.list)if(f.grand||dist(f.at,m)<255)spiritHit(f,m);
@@ -70,16 +75,18 @@ function advanceSpirits(dt){
    }
   }else if(f.k===1){
    let n=f.list.length;
-   while(f.pulses<n&&t>=.65+.82*f.pulses/Math.max(1,n-1)){
-    let m=f.list[f.pulses++];f.marks.push({x:m.x,y:m.y,t});spiritHit(f,m)
+   while(f.pulses<n&&t>=tigerArrival(f.pulses,n)){
+    const i=f.pulses++,m=f.list[i];
+    f.marks.push({x:m.x,y:m.y,t:tigerArrival(i,n)});spiritHit(f,m)
    }
   }else{
-   if(t>.49&&!f.pulses){
+   const distance=tideDistance(t);
+   if(distance>0&&!f.pulses){
     f.pulses=1;
     if(f.air&&!f.grand)heal(Math.round(24*craft.skill)+5*guild.tonics[2]);
     tone(60,.98,.11,196,'triangle')
    }
-   for(let m of f.list)if(!f.hits.has(m)&&Math.abs(m.x-f.origin.x)<(t-.49)*1540){
+   for(let m of f.list)if(!f.hits.has(m)&&Math.abs(m.x-f.origin.x)<distance){
     f.hits.add(m);spiritHit(f,m)
    }
   }
@@ -88,10 +95,11 @@ function advanceSpirits(dt){
 }
 // 喷口在帧内的 (6,191)。火舌沿喙与目标的连线展开，三个峰值与灼烧判定同步。
 function flameJet(a,b,t){
- const spread=sat((t-.76)/.14)*sat((1.96-t)/.22);
+ const {start,end,hits}=phoenixBreath;
+ const spread=sat((t-start)/.14)*sat((end-t)/.22);
  const len=Math.max(25,dist(a,b))*spread;
- const pulse=.5+.5*Math.cos((t-.94)*PI*6);
- const k=Math.floor(((t-.76)*3%1)*12);
+ const pulse=.5+.5*Math.cos((t-hits[0])*PI*6);
+ const k=Math.floor(((t-start)*3%1)*12);
  ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));
  const span=len*1.14,h=Math.min(span*.77,347);
  paintFrame(ctx,imgs.birdFlame,figures.birdFlame.rects[k],-span*6/352,-h*191/352,span,h);
@@ -101,7 +109,7 @@ function flameJet(a,b,t){
 }
 function phoenixScene(f,screen){
  const t=f.age,u=1-(1-sat(t/.56))**3;
- const dir=f.fireSide??=(screen(f.at).x<W*.43?-1:1);
+ const dir=f.fireSide;
  const x=(dir>0?275:W-275)-dir*(1-u)*521,y=326+(1-u)*179+Math.sin(t*6)*8;
  const k=playFrame('vermilionFlight',t),w=442+44*u;
  const beak=point(x+dir*w*.424,y+w*([100,100,101,102,106,107,108,109,111,110,109,108,107,104,103,101][k]/312-.5));
@@ -115,7 +123,7 @@ function phoenixScene(f,screen){
  halo(x,y,281,'#ff66196b');
  drawFigure('vermilionFlight',k,x,y,w,dir,.5,.5);
  if(t>.52&&t<.78)halo(beak.x,beak.y,49*sat((t-.52)*5),'#fffbaada');
- if(t>=.76&&t<1.96){
+ if(t>=phoenixBreath.start&&t<phoenixBreath.end){
   flameJet(beak,goal,t)
  }
 }
@@ -126,7 +134,10 @@ function tigerScene(f,screen){
   halo(p.x,p.y,155*size,'#643f895e');
   drawFigure('tigerWind',playFrame('tigerWind',t),p.x,p.y,268*size,1,.5,.5)
  }
- let line=[{...p,t:.25},...f.list.map((m,i)=>{let q=screen(f.marks[i]||m);return {x:q.x,y:q.y-(f.air?0:opponentHeight(m)*.48),t:.65+.82*i/Math.max(1,f.list.length-1)}})];
+ let line=[{...p,t:.25},...f.list.map((m,i)=>{
+  let q=screen(f.marks[i]||m);
+  return {x:q.x,y:q.y-(f.air?0:opponentHeight(m)*.48),t:tigerArrival(i,f.list.length)}
+ })];
  let end=line.at(-1);
  line.push({x:end.x+(end.x>800?514:-514),y:end.y-118,t:end.t+.45});
  if(lightPlay.active)lightPlay.tiger(f,line);
@@ -169,10 +180,10 @@ function breaker(x,y,t,dir,scale){
  drawFigure('riverBreak',k,x,y,384*scale,dir,.74,.86)
 }
 function dragonScene(f,screen){
- const t=f.age,p=screen(f.origin),u=sat(t/.65),d=(t-.49)*1540;
+ const t=f.age,p=screen(f.origin),u=sat(t/.65),d=tideDistance(t)*(f.air?1:camera.z);
  const x=clamp(p.x,362,1220),y=544-peakEase(u)*187;
  const dive=peakEase((t-.97)*1.22);
- if(lightPlay.active)lightPlay.dragon(f,p,x,y,d*(f.air?1:camera.z));
+ if(lightPlay.active)lightPlay.dragon(f,p,x,y,d);
  else tideLight(f,p,x,y,d);
  ctx.save();ctx.globalAlpha*=sat((1.95-t)*2.6);
  ctx.translate(x+dive*184,y+dive*dive*302);ctx.rotate(-.18*(1-u)+dive*.63);

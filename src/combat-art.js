@@ -199,22 +199,23 @@ function floodSignature(){
 function phoenixLight(f,beak,goal,x,y,dir){
  const t=f.age,q=inkFX;
  if(!q.begin())return;
+ const {start,end,hits}=phoenixBreath;
  q.wash(x,y,457,363,-.3*dir,t,'#3e121b','#ab2615',.94,7);
  q.glow(x+dir*35,y,349,'#ff751a',.63);
  const v=sat((t-.22)/.61);
- q.ring(x,y,203*v,.91,-t,'#af3113','#ffd370',.71*(1-sat((t-1.27)/.63)),.48);
+ q.ring(x,y,203*v,.91,-t,'#af3113','#ffd370',.71*(1-sat((t-hits[1])/.63)),.48);
  for(let i=0;i<3;i++){
   const s=(t*1.56+i/3)%1;
   q.spray(x,y+82,s,-1.54,3.41,330,3.2,-94,23,'#aa3413','#ffd968',.91,i)
  }
- if(t>.44&&t<1.96){
-  const power=flowFade(t-.44,1.52,.28,.19);
+ if(t>.44&&t<end){
+  const power=flowFade(t-.44,end-.44,.28,.19);
   q.star(beak.x,beak.y,84,45,t*.66,'#ffb522',power);
-  if(t>.76){
-   const mid=flowMix(beak,goal,.52),arrive=sat((t-.76)/.155);
+  if(t>start){
+   const mid=flowMix(beak,goal,.52),arrive=sat((t-start)/(hits[0]-start));
    q.stroke(beak,flowPt(mid,0,-41),goal,86,'#b52113','#ffcc41',power*.81,3*t,13,.83,0,arrive);
-   for(let j=0;j<3;j++){
-    const u=(t-[.94,1.27,1.61][j])/.52;
+   for(const [j,hit] of hits.entries()){
+    const u=(t-hit)/.52;
     if(u<0||u>=1)continue;
     const a=1-u*u;
     q.wash(goal.x,goal.y,251,164,0,u,'#461529','#ec2906',a*.75,j);

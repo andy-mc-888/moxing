@@ -4,7 +4,6 @@ const lightPlay=(()=>{
  const lights=[],bodies=[];
  const fire=[1,.213,.028],ember=[1,.36,.049],hot=[1,.64,.18],thunder=[.34,.23,1],
    bolt=[.209,.307,1],water=[.043,.64,1],jade=[.045,.97,.74],frost=[.32,.81,1],violet=[.72,.18,1];
- const colors=[jade,hot,water,[1,.089,.067],jade,thunder,ember,water,violet,fire,hot,fire,water,hot,frost,hot,frost,ember];
  const elements=[fire,thunder,water];
  const hash=i=>{let n=Math.sin(i*121.13+71.9)*41319.731;return n-Math.floor(n)};
  const stageCanvas=document.createElement('canvas');
@@ -345,28 +344,127 @@ const lightPlay=(()=>{
   glow(x,y-68*z,133*z,128*z,0,t,1,p,c,.66);
   lamp(x,y-71*z,218*z,c,.51*p,79*z,.46)
  }
- function peak(f,spirit){
-  if(!running)return;
-  const {i,age:t,last,origin,hero,dir,times,bursts}=f;
-  const z=scale(),o=at(origin.x,origin.y),s=at(spirit.x,spirit.y),p=at(hero.x,hero.y);
-  const life=flowFade(t,last+.62,.16,.44),col=colors[i];
-  const size=spirit.size*z,a=spirit.strength;
-  mood(.37*life);
-  lamp(s.x,s.y,size*1.39,col,.67*a,Math.max(66,o.y-s.y),.65,.67);
-  glow(s.x,s.y,size,size*.85,0,t,4,.47*a,col,0,3,.23);
-  particles(s.x,s.y,t%.82,123,dir>0?-2.48:-.64,1.82,-142,col,3.8*a,4+i,76,.74,2,0,size,0,.27,191,.018,size*.68);
-  const x=o.x+dir*143*z,ground=o.y+11;
-  if(i===5){
-   stormSky(t,life);
-   if(times[f.beat]-t<.14){
-    for(const [j,m] of flowTargets(f,f.beat).entries()){
-     const a=at(m.x,m.y-62);
-     strike(a.x,a.y,t-times[f.beat],59*f.beat+17*j+3,z,1,62*z)
+ // 传承招式只在 peakLights 中选画法。所有回调按游戏时间重画，暂停和倒拖都不累积状态。
+ // 预兆用当前目标，命中后用战斗记录的位置。两段共用高度与种子，闪电才不会突然换路。
+ function contact(m,n,j,z,height=peakHitHeight(m)){
+  const {x,y}=at(m.x,m.y-height);
+  return {x,y,foot:at(m.x,m.y),height:height*z,seed:59*n+17*j+3}
+ }
+ function impactHit({z,col,dir},{x,y,v,seed,fin,empty}){
+  if(!empty)impactLight(x,y,v,seed,z*(fin?1:.79),col,dir)
+ }
+ function blade(frame,hit,count,base=hit.n%2?-.62:.62){
+  const {z,dir,col}=frame,{x,y,fin,v}=hit;
+  const g=alpha(1-v/.36),span=flowOut((v+.04)/.26);
+  for(let j=0;j<count;j++){
+   slash(x,y+(j-.5*(count-1))*27*z,(fin?199:147)*z,base*dir,(dir<0?PI:0)-dir*(1.51-span),dir*span*2.62,.52,.21,v,dir,col,g)
+  }
+ }
+ function sparks({z,t,col},{x,y,v,seed,foot,fin}){
+  let k=flowOut(v/.58);
+  ring(foot.x,foot.y,(fin?447:259)*z*k,col,t,1-k,.39,.17);
+  particles(x,y,v,639,-1.6,3.18,1371,ember,8.4*z,seed,51,.6,4,foot.y,97,0,.093,344,.011)
+ }
+ function slam(frame,hit){
+  sparks(frame,hit);
+  impactHit(frame,hit)
+ }
+ function splash(frame,hit){
+  const {x,y,v,seed,foot,fin}=hit;
+  particles(x,y,v,514,-1.56,3.65,1680,frost,4.62,seed,48,.45,1,foot.y,79,0,.079,282,.008);
+  if(fin)impactHit(frame,hit)
+ }
+ function quake({p,z},{v,fin},center=p,speed=1098){
+  shock(center.x,center.y-69*z,36+v*z*speed,alpha(1-v/.52)*(fin?1.18:.81))
+ }
+ function burn({z,dir},{foot,v,seed,fin},size=.85,power=1){
+  ignition(foot.x,foot.y,v,seed,z*(fin?1.17:size),power,dir)
+ }
+ function echoes(f){
+  for(const b of f.bursts)if(f.age-b.at<.56)flowEcho(f,b,f.age-b.at)
+ }
+ // 山号沿用 peakArts。cast 画整招，beat 每个击点画一次，hit 逐个画落点，brush 补人物笔锋。
+ // 只选本招需要的部分。空挥会留下轨迹落点（empty），默认受击光和回春都跳过它。
+ const peakLights={
+  0:{ // 踏风惊尘
+   tint:jade,brush:echoes,
+   hit(frame,h){blade(frame,h,1);impactHit(frame,h)}
+  },
+  1:{tint:hot,beat:quake,hit:slam}, // 玄甲镇山
+  2:{ // 双泉映月
+   tint:water,hit:splash,
+   cast({x,ground,z,t,life,dir}){
+    mood(.48*life,0,0,.97*life);
+    for(let j=0;j<2;j++){
+     const b=t-.06-j*.32,w=flowOut(b/.27)*alpha((.81-b)/.38);
+     funnel(x+(j?172:-51)*dir*z,ground-57*j,259*z*w,87*z,b,w,j?1:-1)
     }
+    if(t>.88)breaker(x+dir*flowOut((t-.88)/.6)*602*z,ground,319*z*life,dir,t,life)
    }
-  }else if(i===9||i===11||i===3){
-   mood(.53*life,.94*life);
-   if(i===9){
+  },
+  3:{ // 九焰追魂
+   tint:[1,.089,.067],
+   cast({f,t,z,dir,col,life}){
+    const {hero,times}=f;
+    mood(.53*life,.94*life);
+    for(let j=f.beat;j<times.length;j++){
+     const a=j*2*PI/times.length+t*2.5-PI*.55,r=61+135*flowOut(t/.23);
+     const source=at(hero.x+Math.cos(a)*r,hero.y-163+Math.sin(a)*r*.69);
+     const target=flowTargets(f,j)[0]||f.aim,b=at(target.x,target.y-63);
+     const u=1-alpha((times[j]-t)/.238),q=flowCurve(source,flowPt(flowMix(source,b,.5),0,-104+32*(j%3)),b,u*u);
+     const g=flowOut(t/.18);
+     plume(q.x,q.y,dir*(-31-129*u),-114+69*u,53*z,t,j,g,2,.52);
+     flare(q.x,q.y,96*z,t,col,g*.94,.37);
+     lamp(q.x,q.y,129*z,col,.71*g,48,.35)
+    }
+   },
+   hit(frame,h){burn(frame,h,.54,.73)}
+  },
+  4:{ // 青羽返生
+   tint:jade,brush:flowCharge,
+   beat({p,z},{v,n}){
+    particles(p.x,p.y-64*z,v,651*z,-1.53,4.17,459,jade,11.3*z,17+n,33,.75,5,0,164,0,.087,473,.015,83);
+    lamp(p.x,p.y-104*z,311*z,jade,.87*alpha(1-v/.44),98*z,.81)
+   }
+  },
+  5:{ // 夔雷震野 · 雷雨跟整招走，预闪只跟下一击走。
+   tint:thunder,
+   cast({f,t,life,z}){
+    stormSky(t,life);
+    const n=f.beat;
+    if(n>=f.times.length||f.times[n]-t>=.14)return;
+    for(const [j,m] of flowTargets(f,n).entries()){
+     const {x,y,seed,height}=contact(m,n,j,z);
+     strike(x,y,t-f.times[n],seed,z,1,height)
+    }
+   },
+   hit({z},{x,y,v,seed,fin,height}){
+    strike(x,y,v,seed,z,fin?1.14:.94,height)
+   }
+  },
+  6:{ // 四影崩云
+   tint:ember,brush:echoes,hit:slam,
+   beat(frame,b){const h=b.hits[0];quake(frame,b,at(h.x,h.y))}
+  },
+  7:{ // 飞鳞逐浪
+   tint:water,hit:splash,
+   cast({o,x,ground,z,t,life,dir}){
+    mood(.48*life,0,0,.97*life);
+    const u=flowOut(t/.85),v=flowOut((t-.76)/.61);
+    const k=flowOut(t/.31)*alpha((1.57-t)/.41);
+    breaker(o.x+dir*(81+603*u-627*v)*z,ground,268*z*k,t<.79?dir:-dir,t,k,51,265);
+    ripple(x,ground,(122+399*u)*z,76*z,t,8,life*.56)
+   }
+  },
+  8:{ // 玄豹掠影
+   tint:violet,brush:echoes,
+   hit(frame,h){blade(frame,h,2);impactHit(frame,h)}
+  },
+  9:{ // 丹凤燎原 · 喙尖跟姿势走，回春每一击只画一次。
+   tint:fire,
+   cast({f,t,dir,o,ground,life,z,spirit}){
+    const {last}=f;
+    mood(.53*life,.94*life);
     // 火墙从施术者脚下向前卷去。每次命中再向上炸出一轮独立火舌。
     let front=flowOut((t-.16)/.76),n=inkFX.coarse?5:8;
     let tip=o.x+dir*(111+465*front)*z;
@@ -380,87 +478,16 @@ const lightPlay=(()=>{
     lamp(tip,ground-26,275*z,ember,.66*life,40,.88);
     if(t>.17){
      const dest=at(f.aim.x+57*dir,f.aim.y-58);
-     // 凤凰抬头与收翼时，喙尖在 312×312 的原帧里上下起伏约 30 像素。
-     const k=playFrame('stride9',t);
-     const tipX=[233,235,236,236,236,238,239,241,240,239,235,234,233,232,232,232][k];
-     const tipY=[36,42,47,53,58,60,62,63,62,62,58,54,50,47,44,41][k];
-     const mouth={x:s.x+spirit.face*size*1.25*(tipX/312-.5),y:s.y+size*1.25*(tipY/312-.5)};
+     const mouth=at(spirit.mouth.x,spirit.mouth.y);
      const v=alpha((t-.17)/.13);
      jet(mouth,flowMix(mouth,dest,v),t,.94*life,123*z,113)
     }
-   }
-   if(i===11)for(const [j,m] of f.marks.entries()){
-    let a=at(m.x,m.y),q=alpha((t-.1*j)/.34)*alpha((times[j]+.092-t)/.091);
-    ring(a.x,a.y,152*z,ember,t,q,.34,.19);
-    glow(a.x,a.y-133*z,91*z,199*z,.04,t,5,q*1.28,fire,0,3+j);
-    lamp(a.x,a.y-18,235*z,fire,.69*q,24,1)
-   }
-   if(i===3)for(let j=f.beat;j<9;j++){
-    const a=j*2*PI/9+t*2.5-PI*.55,r=61+135*flowOut(t/.23);
-    const source=at(hero.x+Math.cos(a)*r,hero.y-163+Math.sin(a)*r*.69);
-    const target=flowTargets(f,j)[0]||f.aim,b=at(target.x,target.y-63);
-    const u=1-alpha((times[j]-t)/.238),q=flowCurve(source,flowPt(flowMix(source,b,.5),0,-104+32*(j%3)),b,u*u);
-    const g=flowOut(t/.18);
-    plume(q.x,q.y,dir*(-31-129*u),-114+69*u,53*z,t,j,g,2,.52);
-    flare(q.x,q.y,96*z,t,col,g*.94,.37);
-    lamp(q.x,q.y,129*z,col,.71*g,48,.35)
-   }
-  }else if(i===2||i===7||i===12){
-   mood(.48*life,0,0,.97*life);
-   if(i===12){
-    let rise=flowOut(t/.55)*alpha((1.57-t)/.32);
-    funnel(x,ground,391*z*rise,(77+136*rise)*z,t,rise,dir);
-    if(t>1.17)for(const side of [-1,1]){
-     let b=t-1.17,k=flowOut(b/.3)*alpha((.74-b)/.32);
-     breaker(x+side*b*1169*z,ground+26,331*z*k,side,t,k,2+side,214)
-    }
-   }else if(i===7){
-    const u=flowOut(t/.85),v=flowOut((t-.76)/.61);
-    const k=flowOut(t/.31)*alpha((1.57-t)/.41);
-    breaker(o.x+dir*(81+603*u-627*v)*z,ground,268*z*k,t<.79?dir:-dir,t,k,51,265);
-    ripple(x,ground,(122+399*u)*z,76*z,t,8,life*.56)
-   }else{
-    for(let j=0;j<2;j++){
-     const b=t-.06-j*.32,w=flowOut(b/.27)*alpha((.81-b)/.38);
-     funnel(x+(j?172:-51)*dir*z,ground-57*j,259*z*w,87*z,b,w,j?1:-1)
-    }
-    if(t>.88)breaker(x+dir*flowOut((t-.88)/.6)*602*z,ground,319*z*life,dir,t,life)
-   }
-  }else if(i===16){
-   mood(.5*life,0,.24*life,.83*life);
-   if(bursts.length)for(let [j,h] of bursts[0].hits.entries()){
-    if(h.empty)continue;
-    const m=at(h.x,h.y);
-    freeze(m.x,m.y,Math.max(h.height*2,125)*z,t-times[0],last-t,39+j,z)
-   }
-   let frostA=flowOut(t/.33)*alpha((1.58-t)/.52);
-   shell(p.x,p.y,z,t,frostA*.71,frost)
-  }else if(i===17)eclipse(x+39*dir,Math.max(261,o.y-264*z),t,dir,life);
-  else if(i===13){
-   for(let j=0;j<3;j++){
-    const u=alpha((t-.21-.087*j)/.53);
-    ring(o.x,o.y-53*z,z*853*flowOut(u),hot,t,(1-u)*1.43,.53,.069,.32)
-   }
-  }else if(i===15){
-   const h=flowOut(t/.58);
-   glow(x,ground-87-223*h,351*z,351*z,0,t,2,life,hot,0,-1);
-   glow(x,ground-164,489*z,544*z,.26,t,5,1.22*life,hot,0,3);
-   lamp(x,ground-278,685*z,hot,life*.96,267,.81)
-  }
-  for(const b of bursts){
-   const v=t-b.at,n=b.n,fin=n===times.length-1;
-   if(v<0||v>.8)continue;
-   if(i===4){
-    particles(p.x,p.y-64*z,v,651*z,-1.53,4.17,459,jade,11.3*z,17+n,33,.75,5,0,164,0,.087,473,.015,83);
-    lamp(p.x,p.y-104*z,311*z,jade,.87*alpha(1-v/.44),98*z,.81)
-   }
-   if([1,6,10,12,13,15].includes(i)&&(i!==12||fin)){
-    const q=i===6?at(b.hits[0].x,b.hits[0].y):p;
-    shock(q.x,q.y-69*z,36+v*z*(i===13?1472:1098),alpha(1-v/.52)*(fin?1.18:.81))
-   }
-   if(i===9&&b.hits.some(h=>!h.empty)&&v<.43){
+   },
+   beat({f,t,dir,z},{hits,v}){
+    if(v>=.43||hits[0].empty)return;
+    const {hero}=f;
     // 命中回春，光点从第一位中招者飞回沈砚手中。
-    const a=at(b.hits[0].x,b.hits[0].y-b.hits[0].height),q=at(hero.x+dir*47,hero.y-83);
+    const a=at(hits[0].x,hits[0].y-hits[0].height),q=at(hero.x+dir*47,hero.y-83);
     const mid=flowPt(flowMix(a,q,.52),0,-166*z),u=peakEase(v/.43);
     const life=alpha(v/.079)*alpha((.43-v)/.14);
     for(let j=0;j<19;j++){
@@ -468,38 +495,110 @@ const lightPlay=(()=>{
      flare(b.x,b.y,(j===0?94:26-j)*z,t,jade,life*(j===0?1:.5-j*.026),-.21,.43)
     }
     lamp(q.x,q.y,168*z,jade,life*u*.88)
+   },
+   hit(frame,h){if(h.v<.33||h.fin)burn(frame,h)}
+  },
+  10:{tint:hot,beat:quake,hit:slam,brush:echoes}, // 金犀破阵
+  11:{ // 毕方天火
+   tint:fire,hit:burn,
+   cast({f,t,z,life}){
+    const {times}=f;
+    mood(.53*life,.94*life);
+    for(const [j,m] of f.marks.entries()){
+     let a=at(m.x,m.y),q=alpha((t-.1*j)/.34)*alpha((times[j]+.092-t)/.091);
+     ring(a.x,a.y,152*z,ember,t,q,.34,.19);
+     glow(a.x,a.y-133*z,91*z,199*z,.04,t,5,q*1.28,fire,0,3+j);
+     lamp(a.x,a.y-18,235*z,fire,.69*q,24,1)
+    }
    }
-   for(const [j,h] of b.hits.entries()){
-    const foot=at(h.x,h.y),{x,y}=at(h.x,h.y-h.height),seed=59*n+17*j+3;
-    if(i===5){strike(x,y,v,seed,z,fin?1.14:.94,h.height*z);continue}
-    if(i===9||i===11||i===3){
-     const main=fin?1.17:i===3?.54:.85;
-     if(v<.33||fin||i!==9)ignition(foot.x,foot.y,v,seed,z*main,i===3?.73:1,dir);
-     continue
+  },
+  12:{ // 龙卷沧澜
+   tint:water,hit:splash,
+   cast({x,ground,z,t,life,dir}){
+    mood(.48*life,0,0,.97*life);
+    let rise=flowOut(t/.55)*alpha((1.57-t)/.32);
+    funnel(x,ground,391*z*rise,(77+136*rise)*z,t,rise,dir);
+    if(t>1.17)for(const side of [-1,1]){
+     let b=t-1.17,k=flowOut(b/.3)*alpha((.74-b)/.32);
+     breaker(x+side*b*1169*z,ground+26,331*z*k,side,t,k,2+side,214)
     }
-    if([0,8,14,17].includes(i)){
-     const base=i===17?-.2:(n%2?-.62:.62);
-     const g=alpha(1-v/.36),span=flowOut((v+.04)/.26);
-     const count=i===14?3:i===8?2:1;
-     for(let j=0;j<count;j++){
-      slash(x,y+(j-.5*(count-1))*27*z,(fin?199:147)*z,base*dir,(dir<0?PI:0)-dir*(1.51-span),dir*span*2.62,.52,.21,v,dir,col,g)
-     }
+   },
+   beat(frame,b){if(b.fin)quake(frame,b)}
+  },
+  13:{ // 狻猊震魄
+   tint:hot,
+   cast({o,t,z}){
+    for(let j=0;j<3;j++){
+     const u=alpha((t-.21-.087*j)/.53);
+     ring(o.x,o.y-53*z,z*853*flowOut(u),hot,t,(1-u)*1.43,.53,.069,.32)
     }
-    if(i===2||i===7||i===12){
-     particles(x,y,v,514,-1.56,3.65,1680,frost,4.62,seed,48,.45,1,foot.y,79,0,.079,282,.008);
-     if(!fin)continue
+   },
+   beat(frame,b){quake(frame,b,frame.p,1472)}
+  },
+  14:{ // 白虎断雪
+   tint:frost,
+   hit(frame,h){blade(frame,h,3);impactHit(frame,h)}
+  },
+  15:{ // 重明破晓
+   tint:hot,beat:quake,brush:flowCharge,
+   cast({x,ground,z,t,life}){
+    const h=flowOut(t/.58);
+    glow(x,ground-87-223*h,351*z,351*z,0,t,2,life,hot,0,-1);
+    glow(x,ground-164,489*z,544*z,.26,t,5,1.22*life,hot,0,3);
+    lamp(x,ground-278,685*z,hot,life*.96,267,.81)
+   }
+  },
+  16:{ // 玄武凝霜
+   tint:frost,
+   cast({p,f,t,z,life}){
+    const {bursts,times,last}=f;
+    mood(.5*life,0,.24*life,.83*life);
+    if(bursts.length)for(let [j,h] of bursts[0].hits.entries()){
+     if(h.empty)continue;
+     const m=at(h.x,h.y);
+     freeze(m.x,m.y,Math.max(h.height*2,125)*z,t-times[0],last-t,39+j,z)
     }
-    if(i===6||i===10||i===1||i===17&&fin){
-     let k=flowOut(v/.58);
-     ring(foot.x,foot.y,(fin?447:259)*z*k,col,t,1-k,.39,.17);
-     particles(x,y,v,639,-1.6,3.18,1371,ember,8.4*z,seed,51,.6,4,foot.y,97,0,.093,344,.011)
-    }
-    if(!h.empty)impactLight(x,y,v,seed,z*(fin?1:.79),col,dir)
+    let frostA=flowOut(t/.33)*alpha((1.58-t)/.52);
+    shell(p.x,p.y,z,t,frostA*.71,frost)
+   }
+  },
+  17:{ // 烛龙开天
+   tint:ember,
+   cast({x,dir,o,z,t,life}){eclipse(x+39*dir,Math.max(261,o.y-264*z),t,dir,life)},
+   hit(frame,h){
+    blade(frame,h,1,-.2);
+    if(h.fin)sparks(frame,h);
+    impactHit(frame,h)
    }
   }
  }
-
-
+ function peak(f,spirit){
+  if(!running)return;
+  const move=peakLights[f.i],col=move.tint;
+  const {i,age:t,last,origin,hero,dir,times,bursts}=f;
+  const z=scale(),o=at(origin.x,origin.y),s=at(spirit.x,spirit.y),p=at(hero.x,hero.y);
+  const life=flowFade(t,last+.62,.16,.44);
+  const size=spirit.size*z,a=spirit.strength;
+  mood(.37*life);
+  lamp(s.x,s.y,size*1.39,col,.67*a,Math.max(66,o.y-s.y),.65,.67);
+  glow(s.x,s.y,size,size*.85,0,t,4,.47*a,col,0,3,.23);
+  particles(s.x,s.y,t%.82,123,dir>0?-2.48:-.64,1.82,-142,col,3.8*a,4+i,76,.74,2,0,size,0,.27,191,.018,size*.68);
+  const frame={f,spirit,t,z,dir,o,p,col,life,x:o.x+dir*143*z,ground:o.y+11};
+  move.cast?.(frame);
+  for(const {n,hits,at:time} of bursts){
+   const v=t-time,fin=n===times.length-1;
+   if(v<0||v>.8)continue;
+   move.beat?.(frame,{v,n,fin,hits});
+   const hit=move.hit||impactHit;
+   for(const [j,h] of hits.entries()){
+    hit(frame,{...contact(h,n,j,z,h.height),v,n,fin,empty:h.empty})
+   }
+  }
+  actors(()=>flowSpirit(f,spirit));
+  if(move.brush){
+   inkFX.begin();move.brush(f,spirit);inkFX.flush()
+  }
+ }
 
  // 召灵以战斗的嘴部、虎扑路径、潮头判定为准，和空战、地面战斗共用。
  function phoenix(f,beak,goal,x,y,dir){
@@ -509,16 +608,17 @@ const lightPlay=(()=>{
   lamp(x,y,396,fire,.86*a,233,.79);
   glow(x,y,382,316,0,t,4,.44*a,ember,0,77,.2);
   particles(x,y+137,t%.73,323,dir===1?-2.18:-.96,2.08,-283,ember,5.3*a,71,83,.69,2,0,417,0,.13,182,.008,176);
-  const breath=alpha((t-.51)/.28)*alpha((1.96-t)/.17);
+  const {start,end,hits}=phoenixBreath;
+  const breath=alpha((t-.51)/.28)*alpha((end-t)/.17);
   flare(beak.x,beak.y,137*breath,t,hot,breath*1.33,.08);
   lamp(beak.x,beak.y,299,ember,breath*.99,109,.77);
-  if(t>.76&&t<1.96){
-   const u=alpha((t-.76)/.18),pulse=.85+.15*Math.cos((t-.94)*PI*6);
+  if(t>start&&t<end){
+   const u=alpha((t-start)/(hits[0]-start)),pulse=.85+.15*Math.cos((t-hits[0])*PI*6);
    const r=Math.min(186,67+.139*dist(beak,goal))*g;
    jet(beak,flowMix(beak,goal,u),t,pulse*breath,r*pulse,38);
   }
-  for(const [j,at] of [.94,1.27,1.61].entries()){
-   const age=t-at;
+  for(const [j,hit] of hits.entries()){
+   const age=t-hit;
    if(age<0||age>.56)continue;
    ignition(goal.x,goal.y+76,age,j+18,g*1.06,.89,dir);
    if(f.grand)for(let k=0;k<Math.min(f.list.length,7);k++){
@@ -682,7 +782,7 @@ const lightPlay=(()=>{
   const a=at(p.x,p.y);
   shell(a.x,a.y,scale(),t,flowFade(t,2.45,.27,.41),hot)
  }
- return {prepare,begin,actors,body,composite,finish,peak,guard,phoenix,tiger,dragon,flight,melee,
+ return {prepare,begin,actors,body,composite,finish,peak,peakLights,guard,phoenix,tiger,dragon,flight,melee,
   get active(){return enabled},get ready(){return !!stage?.ready&&!failed&&inkFX.ready},
   stats:()=>stage?.stats()||{ready:false,failed,frames:0}
  }

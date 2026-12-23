@@ -93,7 +93,8 @@ function flowTargets(f,n){
  if(i===1)return foes.filter(m=>dist(m,hero)<340);
  return foes
 }
-// 演招用同一份位移，避开真实战斗中的碰撞、伤害、掉落和存档。
+// 预兆、实战与演招共用受击高度和位移。演招不触发伤害、掉落和存档。
+const peakHitHeight=m=>m.peakBoss?peakBodyHeight(m)*.48:62;
 function peakImpulse(i,n,last){
  let pull=i===2&&!last||i===7&&last||(i===12||i===17)&&!last;
  let force=pull?0:i===7?154:last?[54,163,136,35,124,32,126,0,67,42,171,64,159,18,71,134,91,184][i]:i===4?58:4;
@@ -122,7 +123,7 @@ function peakPulse(d,f,n){
    m.guard=m.armor=m.combo=m.wind=0;
    if(i===5)m.wait=.46
   }
-  let hit={x:m.x,y:m.y,start,height:m.peakBoss?peakBodyHeight(m)*.48:62};
+  let hit={x:m.x,y:m.y,start,height:peakHitHeight(m)};
   martialStrike(m,Math.round(damage*artPower(i)),last?.52:.12,force,c,true);
   if(m.hp&&(i===13||i===16&&!n)){
    m.bound=i===13?2:3;m.ice=i===16;m.wind=m.combo=m.guard=0;
@@ -143,7 +144,8 @@ function recordPeakBeat(f,n,from,hits,silent=false){
   let p=f.i===11&&n<3?f.marks[n]:point(center.x+f.dir*160,center.y);
   hits.push({...p,start:p,end:p,height:62,empty:true})
  }
- f.bursts.push({n,at:f.age,from,hits,center});
+ // 一帧可能跨过击点，余光从招式规定的时刻开始算，和拖动演招时一致。
+ f.bursts.push({n,at:f.times[n],from,hits,center});
  if(!silent)flowChord(f,n)
 }
 function advancePeakSkill(d,dt){

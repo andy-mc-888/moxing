@@ -314,7 +314,7 @@ function flowCharge(f,spirit){
   }
  }else if(i===9||i===4||i===15){
   let v=1-sat((next-t)/.28);
-  let q=flowPt(spirit,spirit.size*dir*.35,-spirit.size*.16);
+  let q=spirit.mouth||flowPt(spirit,spirit.size*dir*.35,-spirit.size*.16);
   for(let [j,m] of list.entries()){
    let b=flowPt(m,0,-65),mid=flowPt(flowMix(q,b,.45),0,-83-j%3*22);
    let pos=flowCurve(q,mid,b,v);
