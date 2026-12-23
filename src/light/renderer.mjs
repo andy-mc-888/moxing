@@ -217,7 +217,18 @@ export function create(canvas,back,front){
     frames=before
     reset()
   }
-  canvas.addEventListener('webglcontextlost',()=>{ready=false})
+  canvas.addEventListener('webglcontextlost',()=>{
+    ready=false
+    // 恢复时 Three.js 会重新分配资源。先解除旧上下文的释放回调，
+    // 避免第一次调整画质时用新上下文删除旧的纹理和帧缓冲。
+    for(const resource of [ground,emissive,...pyramid,base,actors,density])resource.dispose()
+    for(const scene of [fields,effects,...passes]){
+      for(const mesh of scene.children){
+        mesh.geometry.dispose()
+        mesh.material.dispose()
+      }
+    }
+  })
   canvas.addEventListener('webglcontextrestored',()=>compile().catch(()=>{failed=true}))
   return {render,compile,reset,quality,put,common,
     hasEffects:()=>groups.some(b=>b.n>0),
