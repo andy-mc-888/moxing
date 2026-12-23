@@ -1,6 +1,7 @@
 {
   "restLu": {
     "src": "lu.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,
@@ -19,6 +20,7 @@
   },
   "restJiang": {
     "src": "jiang.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,
@@ -42,6 +44,7 @@
   },
   "restLin": {
     "src": "lin.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,
@@ -58,6 +61,7 @@
   },
   "restSu": {
     "src": "su.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       1,
@@ -80,18 +84,21 @@
   },
   "restFang": {
     "src": "fang.gif",
+    "nearLossless": 40,
     "max": 236,
     "hold": 1380,
     "small": 118
   },
   "restJing": {
     "src": "jing.gif",
+    "nearLossless": 40,
     "max": 236,
     "hold": 2560,
     "small": 118
   },
   "restTie": {
     "src": "tie.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,
@@ -116,12 +123,14 @@
   },
   "restXu": {
     "src": "xu.gif",
+    "nearLossless": 40,
     "max": 236,
     "hold": 1810,
     "small": 118
   },
   "restBai": {
     "src": "bai.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,
@@ -145,6 +154,7 @@
   },
   "restGu": {
     "src": "gu.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       1,
@@ -167,6 +177,7 @@
   },
   "restYan": {
     "src": "yan.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,
@@ -187,6 +198,7 @@
   },
   "restYun": {
     "src": "yun.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,
@@ -203,6 +215,7 @@
   },
   "restLuWork": {
     "src": "lu-work.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,
@@ -227,6 +240,7 @@
   },
   "restFangWork": {
     "src": "fang-work.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       1,
@@ -250,6 +264,7 @@
   },
   "restTieWork": {
     "src": "tie-work.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,
@@ -270,6 +285,7 @@
   },
   "restGuWork": {
     "src": "gu-work.gif",
+    "nearLossless": 40,
     "max": 236,
     "take": [
       0,

@@ -85,61 +85,73 @@
   },
   "guestTeaWalk": {
     "src": "tea-walk.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestWeaverWalk": {
     "src": "weaver-walk.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestMedicineWalk": {
     "src": "medicine-walk.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestCaravanWalk": {
     "src": "caravan-walk.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestMysticWalk": {
     "src": "mystic-walk.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestBrokerWalk": {
     "src": "broker-walk.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestTeaGreet": {
     "src": "tea-greet.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestWeaverGreet": {
     "src": "weaver-greet.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestMedicineGreet": {
     "src": "medicine-greet.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestCaravanGreet": {
     "src": "caravan-greet.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestMysticGreet": {
     "src": "mystic-greet.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   },
   "guestBrokerGreet": {
     "src": "broker-greet.gif",
+    "nearLossless": 40,
     "max": 186,
     "small": 90
   }
