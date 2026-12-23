@@ -6,7 +6,7 @@ const {pathToFileURL}=require('node:url')
 const {chromium}=require('playwright-core')
 const software=process.env.MOXING_SOFTWARE_GL==='1'
 
-async function gamePage(browser,url,{fallback=false,manual=true}={}){
+async function gamePage(browser,url,{fallback=false,manual=true,classic=false}={}){
   const page=await browser.newPage({viewport:{width:1600,height:900},offline:url.startsWith('file:'),
     reducedMotion:fallback?'reduce':'no-preference'})
   if(software)page.setDefaultTimeout(120000)
@@ -54,16 +54,17 @@ async function gamePage(browser,url,{fallback=false,manual=true}={}){
   },{disable:fallback,rate:software&&!fallback?16:60})
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:75000})
   await page.waitForFunction(()=>!document.querySelector('#loading'),null,{timeout:30000})
-  await page.evaluate(async ()=>{
+  await page.evaluate(async classic=>{
     await document.fonts.ready
     for(const family of ['brush','wild']){
       if(![...document.fonts].some(f=>f.family===family&&f.status==='loaded'))throw Error('字体未加载 '+family)
     }
     sound=false
+    if(classic)return
     inkFX.prepare()
     if(typeof lightPlay!=='undefined')await lightPlay.prepare()
-  })
-  if(manual){
+  },classic)
+  if(manual&&!classic){
     assert.equal(await page.evaluate(()=>inkFX.ready),!fallback,'显卡特效状态与测试环境不符')
     assert.equal(await page.evaluate(()=>lightPlay.ready),!fallback,'场景光影未按预期开启或降级')
   }
