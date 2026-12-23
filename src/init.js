@@ -4,14 +4,26 @@ async function init(){
   // 将第一屏的解码和其他资源的读取重叠。其余图集仍在封面或切场的空闲时间准备。
   const firstPaint=new Set(location.hash==='#wind'?['field','jetSwallow','windBrushRide','windBargeRide','windQingRide']:
     [...townAssets(),'flowCourt','stride9','skillIcons'])
+  async function fetchArt(file,name){
+    // 切换部署或网络断流时，只补取失败的这一张，已经拿到的图仍然可用。
+    for(let attempt=0;attempt<2;attempt++){
+      if(attempt)await new Promise(resolve=>setTimeout(resolve,600))
+      try{
+        const response=await fetch(file)
+        if(response.ok)return await response.blob()
+        if(response.status<500)break
+      }catch{
+        // 连接也可能在读取图片内容的过程中被关闭。
+      }
+    }
+    throw new Error('图片未能载入 · '+name)
+  }
   async function loadImage(image){
     const {asset:name,file} = image.dataset
     if (file) {
       if (location.protocol === 'file:') image.src = file
       else {
-        const response = await fetch(file)
-        if (!response.ok) throw new Error('图片未能载入 · ' + name)
-        const bytes = await response.blob()
+        const bytes = await fetchArt(file,name)
         artFiles.set(image, bytes)
         image.src = URL.createObjectURL(bytes)
       }
@@ -23,8 +35,17 @@ async function init(){
     imgs[name] = image
     if(firstPaint.has(name))await image.decode().catch(()=>{})
   }
+  function loadArt(){
+    const images=document.querySelectorAll('[data-asset]')
+    if(location.protocol==='file:')return Promise.all(Array.from(images,loadImage))
+    // 网页有两百多张图。共用一个队列，任一下载完成即可接下一个。
+    const pending=images.values()
+    return Promise.all(Array.from({length:8},async()=>{
+      for(const image of pending)await loadImage(image)
+    }))
+  }
   const loaded = Promise.all([
-    ...Array.from(document.querySelectorAll('[data-asset]'), loadImage),
+    loadArt(),
     document.fonts.load('40px brush').catch(() => []),
     document.fonts.load('240px wild').catch(() => [])
   ])
