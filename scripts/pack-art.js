@@ -104,7 +104,17 @@ async function originals(dir,spec) {
     if(spec.hold)ms[0]+=spec.hold
     // 同一张画在起势和收势中都可使用，图集里只放一次。
     const pages=new Map()
-    for(const page of order)if(!pages.has(page))pages.set(page,sharp(file,{page}))
+    for(const page of order)if(!pages.has(page)){
+      let frame=sharp(file,{page})
+      if(spec.skipBorder){
+        // 白虎破空的外围有切格残线。先隔离最外一圈，缩小前恢复透明留边和原坐标。
+        const {width,height}=meta
+        const inner=await frame.extract({left:1,top:1,width:width-2,height:height-2})
+          .extend({top:1,bottom:1,left:1,right:1,background:'#00000000'}).png().toBuffer()
+        frame=sharp(inner)
+      }
+      pages.set(page,frame)
+    }
     return {frames:order.map(i=>pages.get(i)),ms}
   }
   const {data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true})

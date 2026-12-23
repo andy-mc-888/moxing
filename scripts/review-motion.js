@@ -60,6 +60,16 @@ async function inspect(file,spec={},loop=false,side=false) {
   const {pages,width:w,pageHeight:h,delay}=await src.metadata()
   if(!pages||pages<2||!h||!delay)throw Error(file+' 需要多帧 GIF')
   const alpha=await src.ensureAlpha().extractChannel('alpha').raw().toBuffer()
+  if(spec.skipBorder){
+    for(let page=0;page<pages;page++){
+      const mask=alpha.subarray(page*w*h,(page+1)*w*h)
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        const edge=Math.min(x,y,w-1-x,h-1-y)
+        if(edge===1&&mask[y*w+x])throw Error(file+' 内容接近边界，请重新核对切格')
+        if(edge===0)mask[y*w+x]=0
+      }
+    }
+  }
   const source=spec.take||Array.from({length:pages},(_,i)=>i)
   const order=source.slice(0,spec.loopFrames??source.length)
   if(!order.length||order.some(i=>!Number.isInteger(i)||i<0||i>=pages))throw Error(file+' 帧序越界')

@@ -191,7 +191,9 @@
   "skyFangsFlight": {
     "src": "fangs-move.gif",
     "max": 314,
-    "small": 141
+    "small": 141,
+    "skipBorder": true,
+    "loopFrames": 14
   },
   "skyScarletFlight": {
     "src": "scarlet-move.gif",
