@@ -86,31 +86,61 @@
   "guestTeaWalk": {
     "src": "tea-walk.gif",
     "max": 186,
-    "small": 92
+    "small": 90
   },
   "guestWeaverWalk": {
     "src": "weaver-walk.gif",
     "max": 186,
-    "small": 92
+    "small": 90
   },
   "guestMedicineWalk": {
     "src": "medicine-walk.gif",
     "max": 186,
-    "small": 92
+    "small": 90
   },
   "guestCaravanWalk": {
     "src": "caravan-walk.gif",
     "max": 186,
-    "small": 92
+    "small": 90
   },
   "guestMysticWalk": {
     "src": "mystic-walk.gif",
     "max": 186,
-    "small": 92
+    "small": 90
   },
   "guestBrokerWalk": {
     "src": "broker-walk.gif",
     "max": 186,
-    "small": 92
+    "small": 90
+  },
+  "guestTeaGreet": {
+    "src": "tea-greet.gif",
+    "max": 186,
+    "small": 90
+  },
+  "guestWeaverGreet": {
+    "src": "weaver-greet.gif",
+    "max": 186,
+    "small": 90
+  },
+  "guestMedicineGreet": {
+    "src": "medicine-greet.gif",
+    "max": 186,
+    "small": 90
+  },
+  "guestCaravanGreet": {
+    "src": "caravan-greet.gif",
+    "max": 186,
+    "small": 90
+  },
+  "guestMysticGreet": {
+    "src": "mystic-greet.gif",
+    "max": 186,
+    "small": 90
+  },
+  "guestBrokerGreet": {
+    "src": "broker-greet.gif",
+    "max": 186,
+    "small": 90
   }
 }

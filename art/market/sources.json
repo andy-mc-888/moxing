@@ -39,37 +39,37 @@
     "refs": [
       "tea.png"
     ],
-    "prompt": "以附图中同一人的造型为准，取左上和右上行走全身形象中的人物，输出一段原生透明 GIF 动画。主人公是临水茶客。身形颀长的年轻男文人，二十七岁，清俊眉眼，神情开朗，淡青白交领直裰，外罩石绿色无袖半臂，腰带墨青，一枚小玉鱼。头戴简朴的黑色软巾，鬓发两绺，青布鞋。右手握一把合起的天青洒金折扇，左手提一只盛茶叶的精巧竹提盒。\n画面仅有一名全身人物，维持完全相同的五官、发式、体型、服装和手上道具。面朝屏幕右方，严格侧身，正常走路的一个完整无缝循环，十二帧恰好走两步，双腿交替越过站立的脚，脚跟着地，抬脚离地，手臂和随身物件自然摆动，重心平稳地升落，衣摆随步伐前后交替。镜头锁死，身体始终保持画布正中，角色始终向右原地行走，头顶和鞋底完整入镜，身高占画布九成。中国彩色连环画原画，真实而灵动的造型，精细而有轻重的墨线顺着形体走，明暗归纳成连贯、舒展、干净的大面，细节来自有意的衣饰结构与动势，平整处保留完整本色，哑光质感，丰润而沉着的传统矿物色，柔和的自然光。极清晰的手绘轮廓，人物完整入镜，各自四周留透明空隙，画幅内只有角色本身，透明底，无文字、标号、格线、地面、投影、发光和特效。",
+    "prompt": "Animate ONLY the full-length Chinese traveler in the TOP RIGHT of the supplied design, preserving precisely this character and the drawn style, as one clean native transparent animated GIF. Slim young Chinese tea scholar in moss-green sleeveless overcoat over ankle-length ivory robes, navy sash and soft black scholar cap. Keep the closed blue fan in the hand nearest us and the bamboo basket in the far hand. He walks with long even strides. His eyes always look ahead towards the right edge.\nPure right-facing profile, treadmill walk cycle for a side-scrolling game. We see them already walking briskly and evenly when the loop begins and still walking at exactly that pace when it ends. No starting or stopping. ONE repeating stride (two distinct alternating footfalls), 16 unique evenly spaced phases in a circle.\nBegin directly in a wide heel-strike as in the top right art. Frame 1 = near heel well forward touching ground, far toe back. Frame 5 = passing, far knee bent swinging past the supporting near foot under the hips. Frame 9 = opposite wide heel-strike, far heel at the front and near toe back. Frame 13 = near knee passes. Final frame = near heel stretched well forward just BEFORE its next touchdown so the next phase is frame 1. Walk on through the splice. The planted sole moves BACK smoothly and continuously under the centered pelvis. Small natural rise and fall. Swing arms opposite to legs. Robe hem and carried object gently follow the motion.\nFull body fixed at the very center throughout, head near 6% from top, feet on the same invisible floor 95% from top, exact same scale, angle, clothes, objects and palette in every frame. Fine confident ink line, broad luminous matte colours, controlled low-detail fabric, expressive face. Only the character. Transparent outside the silhouette, no platform or shadow, no captions. ",
     "gif": {
-      "frame_count": 12,
-      "frame_duration_ms": 80
+      "frame_count": 16,
+      "frame_duration_ms": 60
     }
   },
   "weaver-walk.gif": {
     "refs": [
       "weaver.png"
     ],
-    "prompt": "以附图中同一人的造型为准，取左上和右上行走全身形象中的人物，输出一段原生透明 GIF 动画。主人公是织金娘子。三十出头的丰润江南女织工，椭圆脸，高挽双环髻，一支螺钿簪和两粒耳坠，烟紫色交领短襦斜带，米杏色长裙，胭脂色披帛，袖口一线古金忍冬纹。臂弯抱着一匹卷起来的丹红色锦缎，留出端头一枚金团花。目光从容精明。\n画面仅有一名全身人物，维持完全相同的五官、发式、体型、服装和手上道具。面朝屏幕右方，严格侧身，正常走路的一个完整无缝循环，十二帧恰好走两步，双腿交替越过站立的脚，脚跟着地，抬脚离地，手臂和随身物件自然摆动，重心平稳地升落，衣摆随步伐前后交替。镜头锁死，身体始终保持画布正中，角色始终向右原地行走，头顶和鞋底完整入镜，身高占画布九成。中国彩色连环画原画，真实而灵动的造型，精细而有轻重的墨线顺着形体走，明暗归纳成连贯、舒展、干净的大面，细节来自有意的衣饰结构与动势，平整处保留完整本色，哑光质感，丰润而沉着的传统矿物色，柔和的自然光。极清晰的手绘轮廓，人物完整入镜，各自四周留透明空隙，画幅内只有角色本身，透明底，无文字、标号、格线、地面、投影、发光和特效。",
+    "prompt": "Animate ONLY the full-length Chinese traveler in the TOP RIGHT of the supplied design, preserving precisely this character and the drawn style, as one clean native transparent animated GIF. Elegant silk weaver facing right with hair in pearl flower bun, mulberry jacket, ivory ankle-length skirt, flowing red shawl flying gently behind her and purple shoes. Both hands continuously cradle her roll of red brocade in her arms, elbows rock very slightly. Show the two feet and the sway of the skirt at every step.\nPure right-facing profile, treadmill walk cycle for a side-scrolling game. We see them already walking briskly and evenly when the loop begins and still walking at exactly that pace when it ends. No starting or stopping. ONE repeating stride (two distinct alternating footfalls), 16 unique evenly spaced phases in a circle.\nBegin directly in a wide heel-strike as in the top right art. Frame 1 = near heel well forward touching ground, far toe back. Frame 5 = passing, far knee bent swinging past the supporting near foot under the hips. Frame 9 = opposite wide heel-strike, far heel at the front and near toe back. Frame 13 = near knee passes. Final frame = near heel stretched well forward just BEFORE its next touchdown so the next phase is frame 1. Walk on through the splice. The planted sole moves BACK smoothly and continuously under the centered pelvis. Small natural rise and fall. Swing arms opposite to legs. Robe hem and carried object gently follow the motion.\nFull body fixed at the very center throughout, head near 6% from top, feet on the same invisible floor 95% from top, exact same scale, angle, clothes, objects and palette in every frame. Fine confident ink line, broad luminous matte colours, controlled low-detail fabric, expressive face. Only the character. Transparent outside the silhouette, no platform or shadow, no captions. ",
     "gif": {
-      "frame_count": 12,
-      "frame_duration_ms": 80
+      "frame_count": 16,
+      "frame_duration_ms": 60
     }
   },
   "medicine-walk.gif": {
     "refs": [
       "medicine.png"
     ],
-    "prompt": "以附图中同一人的造型为准，取左上和右上行走全身形象中的人物，输出一段原生透明 GIF 动画。主人公是行脚郎中。五十岁的江湖郎中，细长竹竿身形，略有些驼背，黑中夹白的山羊胡子，长眉和善，额间扎一条熟褐布巾。灰蓝长衫，浅灰卷袖，熟褐腰带和黑布鞋。肩上斜挂朱漆竹药箱，箱侧绑一只小葫芦，背带环绕到另一侧肩膀。手持一支长竹节杖。\n画面仅有一名全身人物，维持完全相同的五官、发式、体型、服装和手上道具。面朝屏幕右方，严格侧身，正常走路的一个完整无缝循环，十二帧恰好走两步，双腿交替越过站立的脚，脚跟着地，抬脚离地，手臂和随身物件自然摆动，重心平稳地升落，衣摆随步伐前后交替。镜头锁死，身体始终保持画布正中，角色始终向右原地行走，头顶和鞋底完整入镜，身高占画布九成。中国彩色连环画原画，真实而灵动的造型，精细而有轻重的墨线顺着形体走，明暗归纳成连贯、舒展、干净的大面，细节来自有意的衣饰结构与动势，平整处保留完整本色，哑光质感，丰润而沉着的传统矿物色，柔和的自然光。极清晰的手绘轮廓，人物完整入镜，各自四周留透明空隙，画幅内只有角色本身，透明底，无文字、标号、格线、地面、投影、发光和特效。",
+    "prompt": "Animate ONLY the full-length Chinese traveler in the TOP RIGHT of the supplied design, preserving precisely this character and the drawn style, as one clean native transparent animated GIF. A lean graying Chinese itinerant doctor, long grey tunic and hair tied in a brown head wrap, a brick red medical box with a yellow gourd at his hip, his far hand using a straight bamboo walking staff. Long brisk stride. The staff is lifted, swings forward with his far arm, plants, travels towards the back, then swings forward again once per cycle.\nPure right-facing profile, treadmill walk cycle for a side-scrolling game. We see them already walking briskly and evenly when the loop begins and still walking at exactly that pace when it ends. No starting or stopping. ONE repeating stride (two distinct alternating footfalls), 16 unique evenly spaced phases in a circle.\nBegin directly in a wide heel-strike as in the top right art. Frame 1 = near heel well forward touching ground, far toe back. Frame 5 = passing, far knee bent swinging past the supporting near foot under the hips. Frame 9 = opposite wide heel-strike, far heel at the front and near toe back. Frame 13 = near knee passes. Final frame = near heel stretched well forward just BEFORE its next touchdown so the next phase is frame 1. Walk on through the splice. The planted sole moves BACK smoothly and continuously under the centered pelvis. Small natural rise and fall. Swing arms opposite to legs. Robe hem and carried object gently follow the motion.\nFull body fixed at the very center throughout, head near 6% from top, feet on the same invisible floor 95% from top, exact same scale, angle, clothes, objects and palette in every frame. Fine confident ink line, broad luminous matte colours, controlled low-detail fabric, expressive face. Only the character. Transparent outside the silhouette, no platform or shadow, no captions. ",
     "gif": {
-      "frame_count": 12,
-      "frame_duration_ms": 80
+      "frame_count": 16,
+      "frame_duration_ms": 60
     }
   },
   "caravan-walk.gif": {
     "refs": [
       "caravan.png"
     ],
-    "prompt": "以附图中同一人的造型为准，取左上和右上行走全身形象中的人物，输出一段原生透明 GIF 动画。主人公是沙海驼商。来自丝路的中年男商人，厚重浓密的棕色卷胡须，鹰钩鼻，深色眉毛，高大粗壮，肤色为古铜色。米白色卷边缠头巾，墨蓝翻领窄袖长袍，驼色坎肩，暗红色织带固定腰部，褐色软靴。肩头扛杏色包袱，一只手牢牢抓住包袱前端绳结，另一手握住一串大而饱满的南海珍珠。\n画面仅有一名全身人物，维持完全相同的五官、发式、体型、服装和手上道具。面朝屏幕右方，严格侧身，正常走路的一个完整无缝循环，十二帧恰好走两步，双腿交替越过站立的脚，脚跟着地，抬脚离地，手臂和随身物件自然摆动，重心平稳地升落，衣摆随步伐前后交替。镜头锁死，身体始终保持画布正中，角色始终向右原地行走，头顶和鞋底完整入镜，身高占画布九成。中国彩色连环画原画，真实而灵动的造型，精细而有轻重的墨线顺着形体走，明暗归纳成连贯、舒展、干净的大面，细节来自有意的衣饰结构与动势，平整处保留完整本色，哑光质感，丰润而沉着的传统矿物色，柔和的自然光。极清晰的手绘轮廓，人物完整入镜，各自四周留透明空隙，画幅内只有角色本身，透明底，无文字、标号、格线、地面、投影、发光和特效。",
+    "prompt": "Animate ONLY the full-length Chinese traveler in the TOP RIGHT of the supplied design, preserving precisely this character and the drawn style, as one clean native transparent animated GIF. A stocky bearded porter in a white turban, russet and navy travelling outfit, high boots, only knee length to show his two legs walking. He carries the one sack from the image in place over his shoulder with his right hand and a loop of prayer beads in the far hand. He is walking purposefully.\nPure right-facing profile, treadmill walk cycle for a side-scrolling game. We see them already walking briskly and evenly when the loop begins and still walking at exactly that pace when it ends. No starting or stopping. ONE repeating stride (two distinct alternating footfalls), 12 unique evenly spaced phases in a circle.\nBegin directly in a wide heel-strike as in the top right art. Frame 1 = near heel well forward touching ground, far toe back. Frame 4 = passing, far knee bent swinging past the supporting near foot under the hips. Frame 7 = opposite wide heel-strike, far heel at the front and near toe back. Frame 10 = near knee passes. Final frame = near heel stretched well forward just BEFORE its next touchdown so the next phase is frame 1. Walk on through the splice. The planted sole moves BACK smoothly and continuously under the centered pelvis. Small natural rise and fall. Swing arms opposite to legs. Robe hem and carried object gently follow the motion.\nFull body fixed at the very center throughout, head near 6% from top, feet on the same invisible floor 95% from top, exact same scale, angle, clothes, objects and palette in every frame. Fine confident ink line, broad luminous matte colours, controlled low-detail fabric, expressive face. Only the character. Transparent outside the silhouette, no platform or shadow, no captions. The rhythm is strictly even, SIX phases per footfall, heel to toe. His two boots trade places every six frames. His planted foot travels the same amount horizontally each frame.",
     "gif": {
       "frame_count": 12,
       "frame_duration_ms": 80
@@ -79,19 +79,79 @@
     "refs": [
       "mystic.png"
     ],
-    "prompt": "以附图中同一人的造型为准，取左上和右上行走全身形象中的人物，输出一段原生透明 GIF 动画。主人公是云游道人。一位圆脸微胖的老道长，左眉旁一颗小痣，眉白，胡须银灰，头戴墨青莲花冠，一根乌木簪。太极领宽袖黛青色道袍垂到脚踝，洁白内领，腰扎浅褐色绳带，黑色布履白袜。手臂托着白马尾拂尘，腰后挂着一只橙黄酒葫芦。气质洒脱，眼神灵动。\n画面仅有一名全身人物，维持完全相同的五官、发式、体型、服装和手上道具。面朝屏幕右方，严格侧身，正常走路的一个完整无缝循环，十二帧恰好走两步，双腿交替越过站立的脚，脚跟着地，抬脚离地，手臂和随身物件自然摆动，重心平稳地升落，衣摆随步伐前后交替。镜头锁死，身体始终保持画布正中，角色始终向右原地行走，头顶和鞋底完整入镜，身高占画布九成。中国彩色连环画原画，真实而灵动的造型，精细而有轻重的墨线顺着形体走，明暗归纳成连贯、舒展、干净的大面，细节来自有意的衣饰结构与动势，平整处保留完整本色，哑光质感，丰润而沉着的传统矿物色，柔和的自然光。极清晰的手绘轮廓，人物完整入镜，各自四周留透明空隙，画幅内只有角色本身，透明底，无文字、标号、格线、地面、投影、发光和特效。",
+    "prompt": "Animate ONLY the full-length Chinese traveler in the TOP RIGHT of the supplied design, preserving precisely this character and the drawn style, as one clean native transparent animated GIF. Portly white-bearded Chinese Taoist with an amused expression in blue-black robes, dark lotus cap, yellow gourd at the waist, white fly whisk clutched with both hands, grey-black cloth shoes with white leggings. His whisk flows gently. Brisk springy strides, feet clearly visible under his robe.\nPure right-facing profile, treadmill walk cycle for a side-scrolling game. We see them already walking briskly and evenly when the loop begins and still walking at exactly that pace when it ends. No starting or stopping. ONE repeating stride (two distinct alternating footfalls), 16 unique evenly spaced phases in a circle.\nBegin directly in a wide heel-strike as in the top right art. Frame 1 = near heel well forward touching ground, far toe back. Frame 5 = passing, far knee bent swinging past the supporting near foot under the hips. Frame 9 = opposite wide heel-strike, far heel at the front and near toe back. Frame 13 = near knee passes. Final frame = near heel stretched well forward just BEFORE its next touchdown so the next phase is frame 1. Walk on through the splice. The planted sole moves BACK smoothly and continuously under the centered pelvis. Small natural rise and fall. Swing arms opposite to legs. Robe hem and carried object gently follow the motion.\nFull body fixed at the very center throughout, head near 6% from top, feet on the same invisible floor 95% from top, exact same scale, angle, clothes, objects and palette in every frame. Fine confident ink line, broad luminous matte colours, controlled low-detail fabric, expressive face. Only the character. Transparent outside the silhouette, no platform or shadow, no captions. ",
     "gif": {
-      "frame_count": 12,
-      "frame_duration_ms": 80
+      "frame_count": 16,
+      "frame_duration_ms": 60
     }
   },
   "broker-walk.gif": {
     "refs": [
       "broker.png"
     ],
-    "prompt": "以附图中同一人的造型为准，取左上和右上行走全身形象中的人物，输出一段原生透明 GIF 动画。主人公是驿路掌柜。四十岁的女掌柜，精明麻利，结实健康，眼角笑纹，细长眉眼，黑发用赤金小梳梳成发髻，末端绕一圈赭红发带。赭红对襟褙子和秋香色交领衫，深棕色褶裙，腰间缀一枚玉算盘挂饰，黑鞋微翘。手里捧着一本蓝皮账本，身侧挂褐色革囊。\n画面仅有一名全身人物，维持完全相同的五官、发式、体型、服装和手上道具。面朝屏幕右方，严格侧身，正常走路的一个完整无缝循环，十二帧恰好走两步，双腿交替越过站立的脚，脚跟着地，抬脚离地，手臂和随身物件自然摆动，重心平稳地升落，衣摆随步伐前后交替。镜头锁死，身体始终保持画布正中，角色始终向右原地行走，头顶和鞋底完整入镜，身高占画布九成。中国彩色连环画原画，真实而灵动的造型，精细而有轻重的墨线顺着形体走，明暗归纳成连贯、舒展、干净的大面，细节来自有意的衣饰结构与动势，平整处保留完整本色，哑光质感，丰润而沉着的传统矿物色，柔和的自然光。极清晰的手绘轮廓，人物完整入镜，各自四周留透明空隙，画幅内只有角色本身，透明底，无文字、标号、格线、地面、投影、发光和特效。",
+    "prompt": "Animate ONLY the full-length Chinese traveler in the TOP RIGHT of the supplied design, preserving precisely this character and the drawn style, as one clean native transparent animated GIF. A cheerful woman merchant, neatly tied bun with a gold comb and vermilion ribbon, persimmon jacket with dark skirt and black flat shoes, belt pouch. Holds a closed single blue ledger against her chest with the near hand throughout, the free arm swings with her steady, decisive stride. Let both shoes be clearly visible below the hem.\nPure right-facing profile, treadmill walk cycle for a side-scrolling game. We see them already walking briskly and evenly when the loop begins and still walking at exactly that pace when it ends. No starting or stopping. ONE repeating stride (two distinct alternating footfalls), 16 unique evenly spaced phases in a circle.\nBegin directly in a wide heel-strike as in the top right art. Frame 1 = near heel well forward touching ground, far toe back. Frame 5 = passing, far knee bent swinging past the supporting near foot under the hips. Frame 9 = opposite wide heel-strike, far heel at the front and near toe back. Frame 13 = near knee passes. Final frame = near heel stretched well forward just BEFORE its next touchdown so the next phase is frame 1. Walk on through the splice. The planted sole moves BACK smoothly and continuously under the centered pelvis. Small natural rise and fall. Swing arms opposite to legs. Robe hem and carried object gently follow the motion.\nFull body fixed at the very center throughout, head near 6% from top, feet on the same invisible floor 95% from top, exact same scale, angle, clothes, objects and palette in every frame. Fine confident ink line, broad luminous matte colours, controlled low-detail fabric, expressive face. Only the character. Transparent outside the silhouette, no platform or shadow, no captions. ",
     "gif": {
-      "frame_count": 12,
+      "frame_count": 16,
+      "frame_duration_ms": 60
+    }
+  },
+  "tea-greet.gif": {
+    "refs": [
+      "tea.png"
+    ],
+    "prompt": "From this traveler model sheet animate a single full-body character in a short native transparent GIF for a side-scrolling Chinese adventure game. Match the face, age, proportions, colors, clothing and everything they carry precisely. One quiet action: this shopper has just reached the shop, plants both feet, turns a little toward us and greets the shopkeeper.\nStart in strict right-facing profile, like the upper right of the reference but feet close together, torso already centered, at the instant the raised foot comes down by the standing foot. In the first four frames place the foot flat and turn the head and shoulders slightly toward us, looking screen-right throughout. Then give a subtle smile or nod, in the final frame rest in the natural standing pose exactly as in the top LEFT full-body reference. Feet stay planted. The slim tea scholar in green and ivory brings his closed pale blue fan up to his chest as he settles. His far hand carries the bamboo tea basket all the time.\nA single arrival and settle. Match the live walking sprite: camera absolutely locked, center of gravity at the horizontal center, shoulders at x=50%, feet at y=97%, head at y=4%, body height 93% throughout. Show the entire figure with margins throughout. Transparent empty field. Only him or her, no text, frame borders, scenery, ground, props outside those carried or shadow. Classical Chinese hand-inked colored illustration with spare purposeful contours and broad quietly shaded robe folds, delicate lifelike face, crisp and calm, same as the reference.",
+    "gif": {
+      "frame_count": 10,
+      "frame_duration_ms": 80
+    }
+  },
+  "weaver-greet.gif": {
+    "refs": [
+      "weaver.png"
+    ],
+    "prompt": "From this traveler model sheet animate a single full-body character in a short native transparent GIF for a side-scrolling Chinese adventure game. Match the face, age, proportions, colors, clothing and everything they carry precisely. One quiet action: this shopper has just reached the shop, plants both feet, turns a little toward us and greets the shopkeeper.\nStart in strict right-facing profile, like the upper right of the reference but feet close together, torso already centered, at the instant the raised foot comes down by the standing foot. In the first four frames place the foot flat and turn the head and shoulders slightly toward us, looking screen-right throughout. Then give a subtle smile or nod, in the final frame rest in the natural standing pose exactly as in the top LEFT full-body reference. Feet stay planted. The woman keeps both hands around the bolt of red brocade; the flowing red shawl falls naturally against her dress as she stops. Keep the embroidered roll at chest height.\nA single arrival and settle. Match the live walking sprite: camera absolutely locked, center of gravity at the horizontal center, shoulders at x=50%, feet at y=97%, head at y=4%, body height 93% throughout. Show the entire figure with margins throughout. Transparent empty field. Only him or her, no text, frame borders, scenery, ground, props outside those carried or shadow. Classical Chinese hand-inked colored illustration with spare purposeful contours and broad quietly shaded robe folds, delicate lifelike face, crisp and calm, same as the reference.",
+    "gif": {
+      "frame_count": 10,
+      "frame_duration_ms": 80
+    }
+  },
+  "medicine-greet.gif": {
+    "refs": [
+      "medicine.png"
+    ],
+    "prompt": "From this traveler model sheet animate a single full-body character in a short native transparent GIF for a side-scrolling Chinese adventure game. Match the face, age, proportions, colors, clothing and everything they carry precisely. One quiet action: this shopper has just reached the shop, plants both feet, turns a little toward us and greets the shopkeeper.\nStart in strict right-facing profile, like the upper right of the reference but feet close together, torso already centered, at the instant the raised foot comes down by the standing foot. In the first four frames place the foot flat and turn the head and shoulders slightly toward us, looking screen-right throughout. Then give a subtle smile or nod, in the final frame rest in the natural standing pose exactly as in the top LEFT full-body reference. Feet stay planted. The doctor in blue-grey plants his bamboo staff at his side, his free hand settling near the red medicine box. His face lights up.\nA single arrival and settle. Match the live walking sprite: camera absolutely locked, center of gravity at the horizontal center, shoulders at x=50%, feet at y=97%, head at y=4%, body height 93% throughout. Show the entire figure with margins throughout. Transparent empty field. Only him or her, no text, frame borders, scenery, ground, props outside those carried or shadow. Classical Chinese hand-inked colored illustration with spare purposeful contours and broad quietly shaded robe folds, delicate lifelike face, crisp and calm, same as the reference.",
+    "gif": {
+      "frame_count": 10,
+      "frame_duration_ms": 80
+    }
+  },
+  "caravan-greet.gif": {
+    "refs": [
+      "caravan.png"
+    ],
+    "prompt": "From this traveler model sheet animate a single full-body character in a short native transparent GIF for a side-scrolling Chinese adventure game. Match the face, age, proportions, colors, clothing and everything they carry precisely. One quiet action: this shopper has just reached the shop, plants both feet, turns a little toward us and greets the shopkeeper.\nStart in strict right-facing profile, like the upper right of the reference but feet close together, torso already centered, at the instant the raised foot comes down by the standing foot. In the first four frames place the foot flat and turn the head and shoulders slightly toward us, looking screen-right throughout. Then give a subtle smile or nod, in the final frame rest in the natural standing pose exactly as in the top LEFT full-body reference. Feet stay planted. The bearded man in white turban keeps the heavy sack over his near shoulder. The white beads stay in his other hand. Give him a cheerful grin as he catches his breath.\nA single arrival and settle. Match the live walking sprite: camera absolutely locked, center of gravity at the horizontal center, shoulders at x=50%, feet at y=97%, head at y=4%, body height 93% throughout. Show the entire figure with margins throughout. Transparent empty field. Only him or her, no text, frame borders, scenery, ground, props outside those carried or shadow. Classical Chinese hand-inked colored illustration with spare purposeful contours and broad quietly shaded robe folds, delicate lifelike face, crisp and calm, same as the reference.",
+    "gif": {
+      "frame_count": 10,
+      "frame_duration_ms": 80
+    }
+  },
+  "mystic-greet.gif": {
+    "refs": [
+      "mystic.png"
+    ],
+    "prompt": "From this traveler model sheet animate a single full-body character in a short native transparent GIF for a side-scrolling Chinese adventure game. Match the face, age, proportions, colors, clothing and everything they carry precisely. One quiet action: this shopper has just reached the shop, plants both feet, turns a little toward us and greets the shopkeeper.\nStart in strict right-facing profile, like the upper right of the reference but feet close together, torso already centered, at the instant the raised foot comes down by the standing foot. In the first four frames place the foot flat and turn the head and shoulders slightly toward us, looking screen-right throughout. Then give a subtle smile or nod, in the final frame rest in the natural standing pose exactly as in the top LEFT full-body reference. Feet stay planted. The amused portly elderly Daoist clasps the white fly whisk at his chest. Let the yellow gourd and his long sleeves settle by his sides.\nA single arrival and settle. Match the live walking sprite: camera absolutely locked, center of gravity at the horizontal center, shoulders at x=50%, feet at y=97%, head at y=4%, body height 93% throughout. Show the entire figure with margins throughout. Transparent empty field. Only him or her, no text, frame borders, scenery, ground, props outside those carried or shadow. Classical Chinese hand-inked colored illustration with spare purposeful contours and broad quietly shaded robe folds, delicate lifelike face, crisp and calm, same as the reference.",
+    "gif": {
+      "frame_count": 10,
+      "frame_duration_ms": 80
+    }
+  },
+  "broker-greet.gif": {
+    "refs": [
+      "broker.png"
+    ],
+    "prompt": "From this traveler model sheet animate a single full-body character in a short native transparent GIF for a side-scrolling Chinese adventure game. Match the face, age, proportions, colors, clothing and everything they carry precisely. One quiet action: this shopper has just reached the shop, plants both feet, turns a little toward us and greets the shopkeeper.\nStart in strict right-facing profile, like the upper right of the reference but feet close together, torso already centered, at the instant the raised foot comes down by the standing foot. In the first four frames place the foot flat and turn the head and shoulders slightly toward us, looking screen-right throughout. Then give a subtle smile or nod, in the final frame rest in the natural standing pose exactly as in the top LEFT full-body reference. Feet stay planted. The smiling woman with her hair in a high bun is in a russet jacket and dark skirt. She holds the indigo ledger to her chest, patting it with her free hand.\nA single arrival and settle. Match the live walking sprite: camera absolutely locked, center of gravity at the horizontal center, shoulders at x=50%, feet at y=97%, head at y=4%, body height 93% throughout. Show the entire figure with margins throughout. Transparent empty field. Only him or her, no text, frame borders, scenery, ground, props outside those carried or shadow. Classical Chinese hand-inked colored illustration with spare purposeful contours and broad quietly shaded robe folds, delicate lifelike face, crisp and calm, same as the reference.",
+    "gif": {
+      "frame_count": 10,
       "frame_duration_ms": 80
     }
   }

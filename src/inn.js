@@ -12,6 +12,8 @@ const shopPeople=[
  ['驿路掌柜','guestBroker',0,'我要赶黄昏的渡船。开个价，合适咱们就成交。']
 ];
 const shopState={line:[],leaving:[],spawn:0,msg:''};
+// 每跨过一个排队位置正好走三步，到站时双脚合拢。折返时先转回侧身。
+const counterX=stallPoint.x+119, queueGap=120, strideLength=queueGap*2/3;
 function countWare(i){return i<3?guild.goods[i]:guild.wares[i-3]}
 function addWare(i,n){if(i<3)guild.goods[i]+=n;else guild.wares[i-3]+=n}
 function shopDesk(message=''){
@@ -46,7 +48,21 @@ function newCustomer(n){
  let actor=shopPeople[n%shopPeople.length];
  let stock=[3,4,5,1,3,5,4,0,5,3,4,2][n%12];
  let cost=[19,17,21,71,104,82][stock]+(n*13%19);
- return {x:2180,y:866,actor,n,offer:stock,cost,step:0,served:false}
+ return {x:counterX+3*queueGap,y:866,actor,n,offer:stock,cost,turn:0,served:false}
+}
+function walkCustomer(a,goal,dt,leaving=false){
+ const dx=a.x-goal;
+ if(dx<=0){
+  a.turn=Math.min(.8,a.turn+dt);
+  return
+ }
+ if(a.turn>0){
+  a.turn=Math.max(0,a.turn-dt*3);
+  return
+ }
+ a.x-=Math.min(dx,dt*(leaving?167:150));
+ const lane=leaving?23*sat((counterX-a.x)/72):0;
+ a.y=roadFoot(point(a.x,871)).q.y+lane
 }
 function quoteCustomer(a){
  // 到柜台时才看库存。队伍前面的人可能已经买走了最后一件货。
@@ -66,21 +82,13 @@ function tickStore(dt){
   t.line.push(newCustomer(guild.visitors+t.line.length));t.spawn=2.85
  }
  for(let [i,a] of t.line.entries()){
-  let x=stallPoint.x+119+i*121,dx=a.x-x;
-  a.walking=dx>.5;
-  if(a.walking){
-   const step=Math.min(dx,dt*195);
-   a.x-=step;a.step+=step/117;
-   a.y=roadFoot(point(a.x,871)).q.y
-  }
-  if(!i&&dx<=.5&&!a.served){
+  walkCustomer(a,counterX+i*queueGap,dt);
+  if(!i&&a.x===counterX&&!a.served){
    a.served=true;quoteCustomer(a);
    if(overlay==='stall'){showStall();tone(645,.21,.043,895)}
   }
  }
- for(let a of t.leaving){
-  a.walking=true;a.x-=dt*240;a.step+=dt*240/117;a.y=roadFoot(point(a.x,871)).q.y+23
- }
+ for(let a of t.leaving)walkCustomer(a,920,dt,true);
  t.leaving=t.leaving.filter(a=>a.x>920)
 }
 function showStall(){
@@ -122,12 +130,11 @@ function drawStall(){
  textAt(guild.shop?'江南商行':'十字驿',x,y-23,21,'#822710');
  if(!guild.shop){sign(x,p.y-246,'十字驿 · 开店',225,true);return}
  for(let a of [...t.line,...t.leaving]){
-  const base=a.actor[1],walk=base+'Walk';
+  const sheet=a.actor[1]+(a.turn?'Greet':'Walk');
   ellipse(a.x,a.y-3,28,7,'#3826113c');
-  if(a.walking){
-   const frame=Math.floor(a.step%1*figures[walk].rects.length);
-   drawFigure(walk,frame,a.x,a.y,91,-1,.5,.956)
-  }else drawFigure(base,0,a.x,a.y,84,-1);
+  const step=.75+(counterX+3*queueGap-a.x)/strideLength;
+  const frame=a.turn?playFrame(sheet,a.turn,false):Math.floor(step%1*figures[sheet].rects.length);
+  drawFigure(sheet,frame,a.x,a.y,89,-1,.5,.972)
   if(a.served&&t.line[0]===a)sign(a.x,a.y-122,a.actor[0],163)
  }
  if(overlay==='stall'){
