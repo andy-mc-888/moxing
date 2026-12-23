@@ -5,7 +5,7 @@ function entry(section, name, caption, group, pages) {
     ({label, once, path: file.includes('/') ? file : group + '/' + file})) })
 }
 
-entry('人物', '沈砚', '飞墨一号 · 少年侠客', 'shen', [
+entry('人物', '沈砚', '御风少年 · 沈砚', 'shen', [
   ['角色定稿','anchor.png'], ['六面转身','turn.png'], ['喜怒神态','faces.png'],
   ['凝神','zen.png'], ['开眼','gaze.png'], ['起身贯拳','fist.png'],
   ['待机','idle.gif'], ['侧跑','dash.gif'], ['迎面跑','toward.gif'], ['向远处跑','away.gif'],
@@ -17,7 +17,7 @@ for (const [id, name, where, other] of [
   ['su','苏药师','青竹镇 · 西坡药圃'], ['fang','方茶农','青竹镇 · 南岸茶帮','泉社'], ['jing','净远师父','青竹镇 · 竹林古寺'],
   ['tie','鲁铁匠','雁回关 · 西炉铁坊','修桥社'], ['xu','许驿使','雁回关 · 东驿马厩'], ['bai','白都尉','雁回关 · 北城守军'],
   ['gu','顾灯师','灯河城 · 西市灯棚','渡灯会'], ['yan','严司丞','灯河城 · 东岸水署'], ['yun','云班主','灯河城 · 北街戏台'],
-  ['qing','青羽','僚机'], ['shan','山君','玄天号']
+  ['qing','青羽','孔雀翎'], ['shan','山君','玄天号']
 ]) {
   const pages = [['转面与神态',id + '.png']]
   if (id === 'lu') pages.push(['角色底稿','lu-anchor.png'])
@@ -73,8 +73,20 @@ entry('百物','行旅','山路 · 四城 · 江南商行','wares',[
   ['行囊随身物','supplies.png'],['货品','wares.png'],['摊位与器物','civics.png'],['宝箱与奖励','chest.png'],
   ['开启传承宝匣','opening.gif',true]
 ])
-entry('机库','护航机群','七阶座机 · 僚机 · 敌机','fleet',[
+for (const [id, name, move, level] of [
+  ['brush','飞墨','御笔',1], ['sword','赤霄','御剑',3], ['crane','青鸾','乘鹤',6],
+  ['bird','金凰','机关木凤',9], ['kirin','玉麟','麒麟踏云',12], ['dragon','紫蛟','驭龙',15], ['kun','天枢','负星神鲲',18]
+]) entry('御风',name,'沈砚 · '+move+' · '+level+' 级','wind',[
+  ['飞行原画',id+'.png'],['御风',id+'-move.gif']
+])
+for (const [id, name, story, action] of [
+  ['qing','青羽','一翎渡江','乘翎'], ['barge','金帆云舟','护送稻种','扬帆'],
+  ['crow','机关隼','拦路先锋','掠空'], ['bat','魇蝠','紫翼追兵','振翅'],
+  ['tortoise','玄铁兽舟','披甲迎敌','划桨'], ['citadel','玄天号','山君的虎首楼船','破云']
+]) entry('御风',name,story,'skyway',[['飞行原画',id+'.png'],[action,id+'-move.gif']])
+entry('御风','御笔凌云','封面与城中入口','skyway',[['封面','cover.png'],['御风阁','gate.png']])
+entry('御风','旧版对照','旧版飞机 · 原画留存','fleet',[
   ['飞墨与机群','skycast.png'],['赤霄 · 青鸾 · 金凰','planes.png'],['玉麟 · 紫蛟 · 天枢','elite.png']
 ])
-entry('机库','朱帆商船','云津港 · 江上护航','fleet',[['船身侧视','boat.png']])
+entry('御风','朱帆商船','云津港 · 江上护航','fleet',[['船身侧视','boat.png']])
 module.exports = catalog
