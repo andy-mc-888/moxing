@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "art": "node scripts/pack-art.js",
+    "art:motion": "node scripts/review-motion.js",
     "artbook": "node scripts/artbook.js",
     "lexicon": "node scripts/lexicon.js",
     "check": "find src scripts \\( -name \"*.js\" -o -name \"*.mjs\" \\) -print0 | xargs -0 -n 1 node --check",

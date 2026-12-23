@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨行 · 动作复查</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:20px;color:#1b352f;background:#f6f0e2;font:16px/1.55 system-ui,sans-serif}
+h1{font:700 30px 'Songti SC',serif}nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,select{max-width:100%;padding:7px 10px;background:transparent;border:1px solid #897859;border-radius:5px;font:inherit;color:inherit;cursor:pointer}
+button:hover,#play{background:#204b41;color:#fff}canvas{display:block;width:min(100%,50vh);margin:auto}
+figure{background:#fffaf0;margin:16px 0}input{flex:1;min-width:95px;accent-color:#a53927}
+b,output{color:#a13020}small{display:block;margin-top:10px}
+</style>
+<h1>墨行 · 动作复查</h1>
+<nav><select id="action" aria-label="图集"></select><button id="flag">下一个标记</button><button id="last">停在末格</button></nav>
+<figure><canvas id="screen" width="840" height="840"></canvas></figure>
+<section><button id="play">暂停</button><button id="prev">←</button><button id="next">→</button>
+<input id="seek" type="range" min="1" aria-label="画格"><output id="counter"></output>
+<select id="speed" aria-label="速度"><option value="1">原速</option><option value="0.5">½ 速</option><option value="0.25">¼ 速</option></select></section>
+<p id="notes"></p>
+<small>← → 逐格，空格播放。读取本地游戏图集，复查原画顺序。时间按素材时长预览，侧跑按行进比例。实机移动速度与命中判定以游戏为准。</small>
+<script>
+const actions=REVIEW_DATA
+const $=id=>document.getElementById(id),select=$('action'),g=$('screen').getContext('2d')
+let sheet,item,k=0,running=true,elapsed=0,stamp=performance.now()
+for(const [name,a] of Object.entries(actions))select.add(new Option((a.flags.length?'● ':'')+a.file+' · '+name,name))
+function draw(){
+ const f=item.frames[k],r=item.rects[k]
+ $('counter').textContent=(k+1)+' / '+item.frames.length+'　原格 '+f.source
+ $('seek').value=k+1
+ $('play').textContent=running?'暂停':'播放'
+ g.clearRect(0,0,840,840)
+ if(!sheet.naturalWidth)return
+ const [sx,sy,w,h,x=0,y=0,fw=w,fh=h]=r
+ const z=800/Math.max(fw,fh),[,dx,dy]=item.stride?.[k]||[0,0,0]
+ g.drawImage(sheet,sx,sy,w,h,420+(x-fw/2+dx*fw/item.width)*z,420+(y-fh/2+dy*fh/item.width)*z,w*z,h*z)
+}
+function jump(i,play=false){
+ k=(i+item.frames.length)%item.frames.length;elapsed=0;running=play;draw()
+}
+function load(){
+ item=actions[select.value]
+ $('seek').max=item.frames.length
+ $('notes').textContent=(item.loop?'循环 · ':'单次 · ')+(item.flags.join('，')||'未触发轮廓标记')
+ sheet=new Image()
+ sheet.onload=()=>{stamp=performance.now();draw()}
+ sheet.onerror=()=>{$('notes').textContent='图集无法读取，请在本机项目内打开此页。'}
+ sheet.src='../assets/actors/'+select.value+'.webp'
+ jump(0,true)
+}
+function tick(t){
+ if(running&&sheet.naturalWidth){
+  elapsed+=Math.min(t-stamp,100)*Number($('speed').value)
+  while(elapsed>=item.frames[k].duration){
+   elapsed-=item.frames[k].duration
+   if(k===item.frames.length-1&&!item.loop){running=false;draw();break}
+   k=(k+1)%item.frames.length;draw()
+  }
+ }
+ stamp=t;requestAnimationFrame(tick)
+}
+select.onchange=()=>{load();select.blur()}
+$('play').onclick=()=>jump(!running&&!item.loop&&k===item.frames.length-1?0:k,!running)
+$('next').onclick=()=>jump(k+1)
+$('prev').onclick=()=>jump(k-1)
+$('last').onclick=()=>jump(-1)
+$('seek').oninput=e=>jump(Number(e.target.value)-1)
+$('flag').onclick=()=>{
+ const ids=Object.keys(actions)
+ for(let i=1;i<=ids.length;i++){
+  const id=ids[(select.selectedIndex+i)%ids.length]
+  if(actions[id].flags.length){select.value=id;load();break}
+ }
+}
+onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return
+ const id={ArrowLeft:'prev',ArrowRight:'next',Space:'play'}[e.code]
+ if(id){e.preventDefault();$(id).click()}
+}
+select.value='shenRun';load();requestAnimationFrame(tick)
+</script></html>
