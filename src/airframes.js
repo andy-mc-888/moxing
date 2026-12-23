@@ -20,7 +20,7 @@ const formOrder=[...jets.map((_,i)=>firstJet+i),...Array.from({length:firstJet},
 const formSheet=i=>rides[i].art+(i<firstJet?'Ride':'');
 function makeFlight(){
  const jet=rehearsal?firstJet:jetId(),mount=rehearsal?0:(ship.ride??tier());
- return {jet,mount,index:rehearsal?jet:departureForm(),change:null,echo:null,screen:null,
+ return {jet,mount,index:rehearsal?jet:departureForm(),change:null,changedAt:-Infinity,echo:null,screen:null,
   edge:null,drones:[{ready:0},{ready:0}],throttle:.24}
 }
 function currentRide(){
@@ -32,15 +32,19 @@ function pairedForm(){
  return f.index<firstJet?f.jet:f.mount
 }
 function chooseRide(i){
- if(mode!=='fight'||ult||drawing||!unlockedForm(i))return;
+ if(overlay==='forms')closePanel();
+ if(mode!=='fight'||overlay||drawing||!unlockedForm(i))return;
  const p=hero,f=p.flight,old=f.index;
  if(old===i)return;
- const points=wakePoints(p);
- // 先把飞过的那一笔留下。墨墙跟着世界走，翼后的余墨还会乘风飞开。
- if(old<firstJet&&i>=firstJet&&points.length>1){
-  f.screen={points,ink:rides[old].ink,end:elapsed+2.4};
- }else if(points.length>1)f.echo={points,dir:p.dir,end:elapsed+.38,form:rides[old]};
- f.change={old,at:elapsed};f.changedAt=elapsed;
+ // 收笔只把路径交给护阵。残影仅用于转向，不能带到新机身上。
+ if(old<firstJet&&i>=firstJet){
+  const points=wakePoints(p);
+  if(points.length>1)f.screen={points,end:elapsed+2.4}
+ }
+ f.echo=null;
+ // 变形未完又选了新机，直接落到最后一架。泼墨慢动作也不拖慢换机。
+ f.change=ult||elapsed-f.changedAt<.44?null:{old,at:elapsed};
+ f.changedAt=elapsed;
  f.index=i;if(i<firstJet)f.mount=i;else f.jet=i;
  p.trail.length=0;
  warmArt(formSheet(i),formSheet(pairedForm()));
@@ -89,6 +93,10 @@ function wakePoints(p,join=true){
   points.push(point(origin.x-back*a.dir,a.y+Math.sin(a.time*8)*t*24))
  }
  return points
+}
+// 墨锋扫到机尾后再接通新的喷流，避免让新机的火焰穿过旧形态。
+function wakeVisible(p){
+ return !p.flight.change||elapsed-p.flight.change.at>=.22
 }
 function shiftFlight(shift){
  const f=hero.flight;

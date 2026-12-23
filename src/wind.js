@@ -39,7 +39,7 @@ function drawFlyer(sheet,x,y,w,dir,pitch=0,hit=false,phase=0,center=.51){
 $('windBtn').onclick=()=>{tap();startRehearsal()}
 $('rides').onclick=e=>{
  const tile=e.target.closest('button');
- if(tile&&!overlay){tap();chooseRide(+tile.value)}
+ if(tile){tap();chooseRide(+tile.value)}
 }
 function startRehearsal(){
  rehearsal={job};job=0;
@@ -66,5 +66,5 @@ function endRehearsal(){
 }
 function rehearsalHud(){
  ctx.drawImage(black,440,-12,958,128);
- textAt('J 连射 · V 快切 · X 选形 · Esc 退出',248,102,19,'#ffdfa3','center','serif')
+ textAt('J 连射 · V 快切 · Shift+V 换机 · X 选形 · Esc 退出',246,102,18,'#ffdfa3','center','serif')
 }

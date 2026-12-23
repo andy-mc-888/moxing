@@ -77,22 +77,24 @@ function paintSlipstream(form,points,rush,loose=false){
 }
 function drawScreen(s){
  const left=s.end-elapsed,a=s.points;
- ctx.save();ctx.globalAlpha*=Math.min(1,left*3.5);ctx.lineJoin=ctx.lineCap='round';
- const age=2.4-left,pressure=1+Math.max(0,1-age*3)*.7;
- flightRibbon(a,'#fff6ddb8',20*pressure,0,true);
- flightRibbon(a,s.ink+'a0',17*pressure,-2,true);
- flightRibbon(a,'#231823',11*pressure,0,true);
- flightRibbon(a,'#b12515',4*pressure,-2,true);
- flightRibbon(a,'#60221acf',1.7,16,true);
- path(a,'#ffe5a4',2.5);
- const u=clamp(age/2.4,0,1)*(a.length-1),i=Math.floor(u);
- const p=flowMix(a[i],a[i+1]||a[i],u-i);
- halo(p.x,p.y,29,'#ffe4a4ef');
- // 落款在笔锋处，卷尾保留飞白。
- ctx.translate(a[0].x,a[0].y);ctx.rotate(-.13);
- ctx.fillStyle='#a62213';ctx.fillRect(-12,-12,24,24);
- ctx.strokeStyle='#ffe09a';ctx.lineWidth=1.5;ctx.strokeRect(-10,-10,20,20);
- textAt('守',0,0,17,'#ffecb5')
+ const age=2.4-left;
+ // 收笔时短暂落印。平飞时把重叠的护印让给尾焰，飞离后才显出护阵范围。
+ const source=wakeSource(hero,rides[hero.flight.index]);
+ const apart=sat((dist(a[0],source)-44)/74);
+ const opacity=Math.max(apart,sat((.23-age)/.13))*Math.min(1,left*3.5);
+ if(!opacity)return;
+ ctx.save();ctx.globalAlpha*=opacity;
+ if(apart>0){
+  ctx.lineJoin=ctx.lineCap='round';
+  flightRibbon(a,'#258d822f',15,0,true);
+  flightRibbon(a,'#175e649a',2,0,true);
+  path(a,'#ffedb4',1.3);
+ }
+ const mid=a[a.length>>1];
+ ctx.translate(mid.x,mid.y);ctx.rotate(-.09);
+ const r=15+6*Math.max(0,1-age*3);
+ ellipse(0,0,r,r,'#134750');ellipse(0,0,r-2,r-2,'#ffdd98',1.4);
+ textAt('守',0,0,19,'#fff2c2')
  ctx.restore()
 }
 function drawFangEdge(e){
@@ -126,15 +128,14 @@ function drawDrones(p){
  }
 }
 function drawFlightInk(p){
- const f=p.flight,form=rides[f.index],{edge,echo,screen}=f;
- if(screen)drawScreen(screen);
+ const {index,edge,echo}=p.flight;
  if(edge)drawFangEdge(edge);
  if(echo){
   const q=(echo.end-elapsed)/.38;
   ctx.save();ctx.globalAlpha*=q;ctx.translate(-(1-q)*echo.dir*132,0);
   paintSlipstream(echo.form,echo.points,0,true);ctx.restore()
  }
- if(form===jets[2])drawDrones(p)
+ if(rides[index]===jets[2])drawDrones(p)
 }
 function jetRush(p){return clamp(1-(craft.dash-p.dash)/.44,0,1)}
 function drawForm(i,x,y,w,dir,pitch,hit){
@@ -190,7 +191,7 @@ function jetLight(p){
    q.spray(p.x,p.y,t,p.dir>0?PI:0,2.7,246,4.6,28,14,form.ink,light,.91,3+s)
   }
  }
- if(!form.nozzles)return;
+ if(!form.nozzles||!wakeVisible(p))return;
  const boost=jetRush(p),power=.54+f.throttle*.31+boost*.55;
  const h=jetHeight(form,form.width),angle=p.dir>0?PI+p.pitch:-p.pitch;
  for(const [i,[u,v]] of form.nozzles.entries()){

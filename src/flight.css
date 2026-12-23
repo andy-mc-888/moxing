@@ -3,6 +3,9 @@
 #rides button:nth-child(-n+3){font-size:21px;color:#ffdd9f}
 #rides button span{line-height:24px}
 #rides button[aria-pressed=true]{color:#fff5d9}
+/* 选形时，试飞栏和图谱都是可点的入口，不能让遮罩截走试飞栏的点击。 */
+#stage:has(#shade:not([hidden]) .forms) #rides{z-index:1;background:#211b16eb}
+#rides:not([hidden])~#shade #panel:has(.forms){top:27px}
 .strip.flightStrip{gap:6px}
 .flightStrip button{min-width:0;white-space:nowrap;font-size:19px}
 .flightStrip canvas{width:87px;height:43px}
@@ -21,7 +24,7 @@
 .forms b{font:32px brush;color:#491e0c}
 .forms small{display:block;font:600 20px/1.45 'Songti SC',serif;width:280px}
 .forms kbd{font:600 19px Georgia,serif;display:inline-grid;place-content:center;color:#94301c;width:26px;height:26px;border:1px solid #a13018;vertical-align:4px}
-.forms p kbd{vertical-align:1px}
+.forms p kbd{width:auto;min-width:26px;padding:0 5px;white-space:nowrap;vertical-align:1px}
 .forms canvas{width:294px;height:113px}
 .forms .mounts canvas{width:111px;height:56px}
 .forms .mounts b{font-size:21px}

@@ -115,7 +115,7 @@ function panel(id){
  if(id==='guide'){
  title='招式谱';
  body=`<div id="guide">
- <div><h3><kbd>W A S D</kbd> 飞行 · 冲刺</h3>空格冲刺。V 往返战机与御风，X 暂停选形。4、5、6 直换玄燕、白虎、鲲鹏。</div>
+ <div><h3><kbd>W A S D</kbd> 飞行 · 冲刺</h3>空格冲刺。V 往返战机与御风，Shift+V 轮换战机，X 暂停选形。4、5、6 直换玄燕、白虎、鲲鹏。</div>
  <div><h3><kbd>左键</kbd> 飞墨三连</h3>瞄准连射，第三击贯穿，青羽同时出招。按住 J 可自动瞄准最近的敌人。</div>
  <div><h3><kbd>右键</kbd> 凌空画封</h3>按住右键，围着敌人画圈再松开。圈内敌人定身，无法攻击，持续 5 秒。</div>
  <div><h3><kbd>右键</kbd> 落笔成墙</h3>按住右键横划或竖划，松开筑墙，拦住敌人与飞弹 5 秒。与封圈共用冷却。</div>
@@ -124,7 +124,7 @@ function panel(id){
  <footer><strong style="color:#b93419">一 · 火</strong>朱雀定空吐焰，连续灼烧目标周围的敌人。<br><strong style="color:#653bab">二 · 雷</strong>白虎逐敌奔袭，打断蓄力并眩晕。<br><strong style="color:#08798c">三 · 水</strong>青龙掀浪击退敌人，恢复沈砚气血和护送目标的耐久。</footer></div>`;
  }else if(rehearsal&&id==='pause'){
   title='试飞暂停';
-  body='<div id="results">点选上方十式，按 V 往返战机与御风，按 X 展开图谱。<br>试飞期间保留行囊和委托进度。</div><button class="stroke" id="primary">继续试飞</button><div class="links"><button id="learn">招式谱</button><b></b><button id="leave">退出试飞</button></div>'
+  body='<div id="results">点选上方十式，V 往返战机与御风，Shift+V 换机，X 展开图谱。<br>试飞期间保留行囊和委托进度。</div><button class="stroke" id="primary">继续试飞</button><div class="links"><button id="learn">招式谱</button><b></b><button id="leave">退出试飞</button></div>'
  }else if(id==='map'){
  title='委托簿';body=directory()
  }else{
@@ -157,7 +157,7 @@ $('panel').onclick=e=>{
   for(let row of document.querySelectorAll('[data-chapter]'))row.setAttribute('aria-pressed',+row.dataset.chapter===chosenChapter);
   $('pay').textContent=bounty(0,chosenChapter);$('difficulty').textContent=difficulty(0,chosenChapter)
  }
- else if(b.dataset.form!=null&&overlay==='forms'){closePanel();chooseRide(+b.dataset.form)}
+ else if(b.dataset.form!=null&&overlay==='forms')chooseRide(+b.dataset.form);
  else if(b.dataset.ride!=null)equipRide(+b.dataset.ride);
  else if(b.dataset.tune!=null){focusMod=+b.dataset.tune;garage()}
  else if(b.id==='upgrade')upgrade();
@@ -617,7 +617,7 @@ function drawHero(){
  let p=hero,x=p.x,y=riderHeight(),k=p.element,c=tones[k],v=p.dir;
  let w=p.wing;
  drawFlightInk(p);
- if(!inkFX.ready)paintSlipstream(rides[p.flight.index],wakePoints(p),jetRush(p));
+ if(!inkFX.ready&&wakeVisible(p))paintSlipstream(rides[p.flight.index],wakePoints(p),jetRush(p));
  if(guild.runes.some(n=>n)){
   let color=['#ff8834','#ffeab6','#4aeae0','#bc8bff'][guild.runes.indexOf(Math.max(...guild.runes))];
   for(let s of [-1,1]){
@@ -856,6 +856,7 @@ function render(dt){
    if(lightPlay.begin('air',elapsed))lightPlay.flight();
    else if(ult)splash()
   }
+  if(hero.flight.screen)drawScreen(hero.flight.screen);
   airBrushwork();showApparitions();
   for(let m of mobs)telegraph(m);
   wallArt(wall)
@@ -909,10 +910,11 @@ $('world').onpointerdown=e=>{
  if(overlay==='skyChart'){skyChartPick(locate(e));return}
  if(overlay==='atlas'){atlasPick(locate(e));return}
  if(mode==='port'&&!overlay){if(duel)martialPointer(e,locate(e));else groundClick(locate(e));return}
- if(mode!=='fight'||overlay||ult)return;
+ if(mode!=='fight'||overlay)return;
  e.preventDefault();tune();let pos=locate(e);
- if(sky&&e.button===0&&skyPointer(pos))return;
+ if(!ult&&sky&&e.button===0&&skyPointer(pos))return;
  if(e.button===0&&formClick(pos))return;
+ if(ult)return;
  if(!rehearsal&&supplyClick(pos))return;
  if(e.pointerType==='touch'&&pos.x<225&&pos.y>545&&pos.y<767&&!pen){joystick={...pos,id:e.pointerId,dx:0,dy:0};$('world').setPointerCapture(e.pointerId);return}
  if(activePointer!=null)return;
@@ -981,7 +983,7 @@ onkeydown=e=>{
  }
  if(mode==='cinema'){if(['Escape','Enter','Space'].includes(code))endFilm();return}
  if(sky&&mode==='fight'&&!overlay&&skyKey(code))return;
- if(flightKey(code))return;
+ if(flightKey(code,e.shiftKey))return;
  if(rehearsal&&!overlay&&code==='Escape'){home();return}
  if(!overlay&&!rehearsal&&(duel||mode==='fight')&&useGood(code))return;
  if(duel&&!overlay){

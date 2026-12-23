@@ -37,6 +37,7 @@ function inkArc(a,b,t,seed,strength=1){
 }
 // 御风时沿真正的飞行历史采样，不把掉头前后的轨迹接成一条折线。
 function flyingBrush(p){
+ if(!wakeVisible(p))return;
  const form=rides[p.flight.index],tail=wakePoints(p);
  if(tail.length<3)return;
  const q=inkFX,jet=!!form.nozzles,boost=jetRush(p),dir=p.dir;
