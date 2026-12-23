@@ -3,10 +3,10 @@
 const jets=[
  {name:'玄燕',style:'追风',art:'jetSwallow',speed:1.17,width:202,ink:'#b82615',light:'#ff9133',
   nozzles:[[.167,.418],[.105,.591]],radius:.017,nose:.59,
-  skill:'双燕回旋',hint:'锁定敌人后，每三击追加两枚追踪弹'},
+  skill:'双燕回旋',hint:'锁定后每三击追加两枚追踪弹'},
  {name:'白虎',style:'破阵',art:'jetFang',speed:1.04,width:204,ink:'#34273a',light:'#ffbf43',
   nozzles:[[.014,.422],[.014,.587]],radius:.029,nose:.49,
-  skill:'虎翼开锋',hint:'空格冲刺，切开飞弹并斩伤沿途敌人'},
+  skill:'虎翼开锋',hint:'空格冲刺，劈开飞弹并斩敌'},
  {name:'鲲鹏',style:'护航',art:'jetRoc',speed:.92,width:222,ink:'#14375a',light:'#45eeeb',
   nozzles:[[.136,.397],[.13,.543]],radius:.023,nose:.469,
   skill:'游鲲护阵',hint:'两架僚机替你和船队拦截来弹'}
