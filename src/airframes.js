@@ -8,7 +8,7 @@ const jets=[
   nozzles:[[.014,.422],[.014,.587]],radius:.029,nose:.49,
   skill:'虎翼开锋',hint:'空格冲刺，劈开飞弹并斩敌'},
  {name:'鲲鹏',style:'护航',art:'jetRoc',speed:.92,width:222,ink:'#14375a',light:'#45eeeb',
-  nozzles:[[.136,.397],[.13,.543]],radius:.023,nose:.469,
+  nozzles:[[.143,.417],[.114,.529]],radius:.014,nose:.512,recessed:true,
   skill:'游鲲护阵',hint:'两架僚机替你和船队拦截来弹'}
 ];
 const firstJet=rides.length;

@@ -8,6 +8,8 @@ function engineFire(g,form,w,h,k,t,thrust,boost){
  const wave=t*19+k*3.7,heat=form.light,accent=form===jets[0]?'#ee3821':form===jets[1]?'#de6219':'#098fb9';
  const len=w*(.19+.18*thrust+.24*boost+.014*Math.sin(wave)+.009*Math.sin(wave*.61));
  g.save();g.translate((u-.5)*w,(v-.5)*h);
+ // 预览的投影只属于机身，不能让近侧喷焰的阴影盖暗另一束火。
+ g.shadowColor='transparent';
  // 颜色从燃烧的白芯过渡到彩墨。两股焰的明暗、焰尖没有整齐同步。
  const aura=g.createRadialGradient(0,0,0,0,0,r*4.8);
  aura.addColorStop(0,'#fffce7');aura.addColorStop(.28,heat+'ad');aura.addColorStop(1,heat+'00');
@@ -42,7 +44,8 @@ function drawJet(g,form,x,y,w,t,thrust=.24,boost=0){
  g.save();g.translate(x,y);
  for(let k=0;k<2;k++)engineFire(g,form,w,h,k,t,thrust,boost);
  drawFigure(form.art,0,0,0,h,1,.5,.5,g);
- for(const [u,v] of form.nozzles){
+ // 鲲鹏的喷口藏在后缘下，机身遮住火道，只露出喷流。
+ if(!form.recessed)for(const [u,v] of form.nozzles){
   const r=w*form.radius;
   ellipse((u-.5)*w,(v-.5)*h,r*.48,r,form.light,0,g);
   ellipse((u-.5)*w,(v-.5)*h,r*.29,r*.78,'#ffffe6',0,g)

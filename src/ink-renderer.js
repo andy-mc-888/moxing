@@ -155,10 +155,11 @@ const inkFX=(()=>{
      float pressure=pow(max(0.,4.*x*(1.-x)),.76)*(.27+.49*x);
      float n=grain(vec2(x*7.-t*1.6,seed+3.*y));
      float warp=grain(vec2(x*13.-t,seed+11.*y));
-     float fiber=grain(vec2(x*3.5-t*2.,y*69.+seed+2.*n));
+     // 按笔迹在屏幕上的宽度限制毛丝密度，避免斜向飞行时飞白变成一排锯齿。
+     float fiber=grain(vec2(x*3.5-t*2.,y*min(69.,prop.z*.28)+seed+2.*n));
      float z=y+.065*n+.036*warp;
      float r=abs(z)+pressure*(.38*fiber+.16*warp);
-     float aa=clamp(1./prop.z,.009,.26);
+     float aa=clamp(fwidth(y),.009,.32);
      float body=line(r,pressure*.83,aa);
      float thread=line(z-pressure*(1.1+.3*warp),.012,aa)*smoothstep(.14,.78,x);
      float crest=line(z+pressure*.36,pressure*.126,aa);
