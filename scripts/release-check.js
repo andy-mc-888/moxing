@@ -48,6 +48,7 @@ const expected = sums()
 if (!process.argv.includes('--package-only')) {
   run('scripts/effects-check.js')
   run('scripts/effects-check.js', '--web')
+  run('scripts/effects-review.js','--built')
   assert.ok(sums() === expected, '试玩期间成品已改变')
 }
 assert.equal(revision(), commit, '构建期间版本已改变')

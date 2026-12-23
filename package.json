@@ -11,6 +11,7 @@
     "lexicon": "node scripts/lexicon.js",
     "check": "find src scripts \\( -name \"*.js\" -o -name \"*.mjs\" \\) -print0 | xargs -0 -n 1 node --check",
     "test:effects": "node scripts/effects-check.js",
+    "effects:review": "node scripts/effects-review.js",
     "build:release": "node scripts/release-check.js --package-only",
     "release:check": "node scripts/release-check.js",
     "build:web": "node scripts/build.js --web"

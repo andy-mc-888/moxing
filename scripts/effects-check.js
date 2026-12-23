@@ -60,7 +60,41 @@ async function gamePage(browser,url,{fallback=false,manual=true}={}){
   page.verify()
   return page
 }
-// 同一时刻来回切换，比较画面差异，同时检查演招时钟、命中和 GPU 批次。
+// 独立读取游戏画面，避开控制条和文字，不把主画布切换到软件绘制。
+async function lightSample(page,reference=false){
+  return page.evaluate(reference=>{
+    const s=peakBook.stage
+    const sample=document.createElement('canvas')
+    sample.width=700;sample.height=267
+    const g=sample.getContext('2d',{willReadFrequently:true})
+    g.drawImage($('world'),100,150,1400,534,0,0,700,267)
+    const data=g.getImageData(0,0,700,267).data
+    if(reference)window.referenceLight=data
+    let delta=0
+    for(let j=0;j<data.length;j++)delta+=Math.abs(referenceLight[j]-data[j])
+    return {age:s.time,beat:s.f.beat,compare:s.compare,frames:lightPlay.stats().frames,delta:delta/(700*267*3)}
+  },reference)
+}
+async function toggleLight(page,gpu,click=false){
+  const a=await lightSample(page,true)
+  await page.keyboard.press('l')
+  const b=await lightSample(page)
+  assert.equal(b.age,a.age)
+  assert.equal(b.beat,a.beat)
+  assert.equal(b.compare,gpu)
+  assert.equal(b.frames,a.frames)
+  if(!gpu)return
+  assert.ok(b.delta>3,'场景光影没有产生可见变化')
+  if(click)await page.mouse.click(1078,63)
+  else await page.keyboard.press('l')
+  const c=await lightSample(page)
+  assert.equal(c.age,a.age)
+  assert.equal(c.beat,a.beat)
+  assert.equal(c.compare,false)
+  assert.ok(c.delta<1,'重画同一帧时光影发生漂移')
+  assert.ok(c.frames>a.frames)
+}
+// 切换笔墨画法用来查分层与回退。版本之间的对照见 effects:review。
 async function compareLight(page){
   const gpu=await page.evaluate(()=>lightPlay.ready)
   for(const [key,i,age,batch] of [['1',9,.96,'flame'],['2',5,.67,'line'],['3',12,.89,'wave'],['4',16,.78,'ice'],['5',17,1.09,'aura']]){
@@ -68,50 +102,28 @@ async function compareLight(page){
     await page.evaluate(([i,age,batch,gpu])=>{
       const s=peakBook.stage
       check(i===peakBook.i&&!s.paused,'演招快捷键 '+i)
+      const before=lightPlay.stats().frames
       tickFlowStage(age-s.time)
       if(!gpu)return
-      const {effects,failed,ready,calls}=lightPlay.stats()
-      check(ready&&!failed&&effects[batch]>0&&effects.light&&effects.shadow&&effects.particles,'缺少光照或招式 '+batch)
-      check(calls>5&&calls<=13&&testThree.getError()===testThree.NO_ERROR,'绘制批次异常或着色器报错 '+i)
+      const {effects,failed,ready,calls,frames,dropped}=lightPlay.stats()
+      check(ready&&!failed&&frames>before&&effects[batch]>0&&effects.light&&effects.shadow&&effects.particles,'缺少光照或招式 '+batch)
+      check(!dropped&&calls>5&&calls<=13&&testThree.getError()===testThree.NO_ERROR,'绘制超限或着色器报错 '+i)
     },[i,age,batch,gpu])
+    await toggleLight(page,gpu)
   }
   await page.mouse.click(598,63)
   await page.mouse.move(1200,767)
   await page.mouse.down()
   await page.mouse.move(715,767,{steps:7})
   await page.mouse.up()
-  const snapshot=()=>page.evaluate(()=>{
+  await page.evaluate(()=>{
     const s=peakBook.stage
     check(s.paused&&s.f.i===5&&s.f.beat===2,'演招拖动未停在第二击')
-    // 独立读取画面，避免 Chrome 因频繁回读把游戏画布转为软件绘制。
-    const sample=document.createElement('canvas')
-    sample.width=700;sample.height=267
-    const g=sample.getContext('2d',{willReadFrequently:true})
-    g.drawImage($('world'),100,150,1400,534,0,0,700,267)
-    const data=g.getImageData(0,0,700,267).data
-    if(!window.referenceLight)window.referenceLight=data
-    let delta=0
-    for(let i=0;i<data.length;i++)delta+=Math.abs(referenceLight[i]-data[i])
-    return {age:s.time,delta:delta/(700*267*3),compare:s.compare,frames:lightPlay.stats().frames}
   })
-  const a=await snapshot()
-  await page.keyboard.press('l')
-  const b=await snapshot()
-  assert.equal(b.age,a.age)
-  assert.equal(b.compare,gpu)
-  if(gpu){
-    assert.equal(b.frames,a.frames)
-    assert.ok(b.delta>3,'同帧新旧画面没有明显变化')
-    await page.mouse.click(1078,63)
-    const c=await snapshot()
-    assert.equal(c.age,a.age)
-    assert.equal(c.compare,false)
-    assert.ok(c.delta<1,'重画同一帧不应改变光影')
-    assert.ok(c.frames>a.frames)
-  }
+  await toggleLight(page,gpu,true)
   await page.keyboard.press('p')
   await page.evaluate(()=>{stepGame(.29);check(peakBook.stage.f.beat===3,'拖动后继续命中')})
-  console.log('✓ 五种演招、点击切换、拖动回看'+(gpu?'、同一帧光影对照及 GPU 批次':'、画布兼容回放'))
+  console.log('✓ 五种演招、点击切换、拖动回看'+(gpu?'、同帧往返对照及 GPU 批次':'、画布兼容回放'))
 }
 async function exhibition(page){
   const before=await page.evaluate(()=>JSON.stringify(localStorage))
@@ -140,26 +152,35 @@ async function exhibition(page){
   })
   await page.keyboard.press('Space')
   await page.keyboard.press('s')
-  const count=await page.evaluate(()=>{
+  const {count,arts}=await page.evaluate(()=>{
     let count=0
-    for(let i=0;i<18;i++){
+    check(peakArts.length>=18,'已有传承招式缺失')
+    const draw=(dt,name)=>{
+      const before=lightPlay.stats().frames
+      tickFlowStage(dt)
+      if(!window.testThree)return
+      const {frames,dropped,ready,effects}=lightPlay.stats()
+      check(ready&&frames>before&&effects.light,name+' 光影中断')
+      check(dropped===0,name+' 的光影有 '+dropped+' 项超过容量')
+    }
+    for(const {i,name} of peakArts){
       startFlowStage(i)
       const s=peakBook.stage,f=s.f
-      for(const at of f.times){
-        tickFlowStage(at-s.time+.001)
-        check(f.bursts.at(-1)?.at===at,peakArts[i].name+' 演招击点错位')
-        tickFlowStage(.086)
+      for(const [n,at] of f.times.entries()){
+        draw(at-s.time+.001,name)
+        check(f.bursts.at(-1)?.at===at,name+' 演招击点错位')
+        draw(Math.min(.086,((f.times[n+1]??Infinity)-s.time)/2),name)
         count++
       }
       check(f.beat===f.times.length,'漏演 '+i)
       tickFlowStage(.33)
     }
-    return count
+    return {count,arts:peakArts.length}
   })
   await page.keyboard.press('Escape')
   assert.equal(await page.evaluate(()=>!$('menu').hidden&&!overlay&&mode==='menu'),true)
   assert.equal(await page.evaluate(()=>JSON.stringify(localStorage)),before,'演招不可改动存档')
-  console.log('✓ 主界面演招、18 式共 '+count+' 次击点、慢放、重演、暂停和存档隔离')
+  console.log('✓ 主界面演招、'+arts+' 式共 '+count+' 次击点、慢放、重演、暂停和存档隔离')
 }
 async function martial(page){
   await page.click('#start')
@@ -211,10 +232,10 @@ async function martial(page){
     check(overlay==='duelPause'&&duel.cd[6]===cd,'暂停时冷却变化')
   })
   await page.keyboard.press('Escape')
-  const count=await page.evaluate(()=>{
+  const {count,arts}=await page.evaluate(()=>{
     let beats=0
-    guild.peakArts=(1<<18)-1
-    for(let i=0;i<18;i++){
+    guild.peakArts=(1<<peakArts.length)-1
+    for(const {i} of peakArts){
       guild.peakEquip=i+1
       const d=duel
       Object.assign(runner,{x:800,y:539,dir:i%2?1:-1})
@@ -224,14 +245,14 @@ async function martial(page){
       castPeakSkill()
       const f=d.peakCast
       check(f?.i===i&&d.peakWait>0,'未施展 '+i)
-      for(const at of f.times){
+      for(const [n,at] of f.times.entries()){
         advancePeakSkill(d,at-f.age-.001)
-        check(f.bursts.length===f.times.indexOf(at),'提前命中 '+i)
+        check(f.bursts.length===n,'提前命中 '+i)
         advancePeakSkill(d,.002)
-        check(f.bursts.length===f.times.indexOf(at)+1,'错过击点 '+i)
+        check(f.bursts.length===n+1,'错过击点 '+i)
         check(f.bursts.at(-1).at===at,'实战余光未对齐演招击点 '+i)
         paintPort()
-        advancePeakSkill(d,.072);paintPort()
+        advancePeakSkill(d,Math.min(.072,((f.times[n+1]??Infinity)-f.age)/2));paintPort()
         beats++
       }
       for(const m of d.foes)check(m.max-m.hp===(f.numbers?.get(m)?.damage||0),'扣血与数字不一致 '+i)
@@ -240,9 +261,9 @@ async function martial(page){
       check(!d.peakCast,'未收招 '+i)
     }
     exitDuel();home()
-    return beats
+    return {count:beats,arts:peakArts.length}
   })
-  console.log('✓ 旧存档补全、传送、战斗拦截、七招与卸势、18 式实战 '+count+' 次击点和扣血')
+  console.log('✓ 旧存档补全、传送、战斗拦截、七招与卸势、'+arts+' 式实战 '+count+' 次击点和扣血')
 }
 async function flight(page){
   await page.click('#windBtn')
@@ -449,7 +470,7 @@ async function benchmark(page){
         const a=performance.now();fn(...args);draw.push(performance.now()-a)
       }
       const game=render,stage=drawFlowStage
-      let pulses=0,peak=0
+      let pulses=0,peak=0,dropped=0
       const start=await new Promise(requestAnimationFrame)
       home()
       if(name==='对话')begin(0)
@@ -463,6 +484,8 @@ async function benchmark(page){
       let prev=start
       await new Promise(resolve=>requestAnimationFrame(function record(now){
         const t=now-start
+        const stats=light?.stats()
+        if(stats?.frames>first)dropped=Math.max(dropped,stats.dropped||0)
         if(t>400){intervals.push(now-prev);peak=Math.max(peak,fx?.length||0)}
         else entry.push(now-prev)
         prev=now
@@ -484,7 +507,7 @@ async function benchmark(page){
       const q=(a,f)=>+a.sort((a,b)=>a-b)[Math.min(a.length-1,Math.floor(f*a.length))].toFixed(2)
       return {fps:+(1000*intervals.length/intervals.reduce((a,b)=>a+b,0)).toFixed(2),frames:intervals.length,
         entryMax:q(entry,1),p99:q(intervals,.99),over25ms:intervals.filter(d=>d>25).length,
-        max:q(intervals,1),renderP99:q(draw,.99),peakFX:peak,actionCount:pulses,lightFrames:(light?.stats().frames||0)-first,coarse:light?.stats().coarse}
+        max:q(intervals,1),renderP99:q(draw,.99),peakFX:peak,actionCount:pulses,lightFrames:(light?.stats().frames||0)-first,dropped,coarse:light?.stats().coarse}
     },{name,duration})
     page.verify()
     if(info.theatre!=='无'&&['泼墨','武场','演招'].includes(name))assert.ok(result[name].lightFrames>60,'特效没有参与测速 '+name)
@@ -507,15 +530,18 @@ async function localWeb(){
   await new Promise((resolve,reject)=>server.on('error',reject).listen(0,'127.0.0.1',resolve))
   return {url:'http://127.0.0.1:'+server.address().port+prefix,server}
 }
+function openBrowser(){
+  const local=process.platform==='linux'?'/usr/bin/google-chrome':'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  return chromium.launch({
+    executablePath:process.env.CHROME_PATH||(fs.existsSync(local)?local:undefined),
+    headless:true,args:['--enable-gpu','--mute-audio',...(software?['--use-gl=angle','--use-angle=swiftshader']:[])]
+  })
+}
 async function run(){
   const flags=process.argv.slice(2),web=flags.includes('--web')
   const file=web?'dist/web/index.html':flags.find(s=>!s.startsWith('--'))||'dist/墨行.html'
   assert.ok(fs.existsSync(file),'请先运行 npm run '+(web?'build:web':'build'))
-  const local=process.platform==='linux'?'/usr/bin/google-chrome':'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-  const browser=await chromium.launch({
-    executablePath:process.env.CHROME_PATH||(fs.existsSync(local)?local:undefined),
-    headless:true,args:['--enable-gpu','--mute-audio',...(software?['--use-gl=angle','--use-angle=swiftshader']:[])]
-  })
+  const browser=await openBrowser()
   let http
   try{
     if(web)http=await localWeb()
@@ -539,4 +565,5 @@ async function run(){
     }
   }finally{http?.server.close();await browser.close()}
 }
-run().catch(e=>{console.error(e);process.exitCode=1})
+module.exports={openBrowser,gamePage}
+if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1})

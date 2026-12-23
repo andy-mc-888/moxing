@@ -8,7 +8,8 @@ function startFlowStage(i){
   if([2,7,12].includes(i))warmArt('riverBreak');
   if([4,7,9].includes(i))warmArt(i===9?'mountrelic1':'mountrelic0')
  }
- warmArt(keeperStride((i+1)%18),keeperStride((i+17)%18));
+ const count=peakArts.length;
+ warmArt(keeperStride((i+1)%count),keeperStride((i+count-1)%count));
  let rate=peakBook.stage?.rate??1;
  let f=demoFlow(i);
  peakBook.i=i;peakBook.tipTime=0;
@@ -72,7 +73,7 @@ function flowStageKey(code){
  if(code==='KeyL'&&lightPlay.ready)s.compare=!s.compare;
  if(code==='Space'||code==='ArrowLeft'||code==='ArrowRight'){
   let step=code==='Space'?0:code==='ArrowLeft'?-1:1;
-  startFlowStage((peakBook.i+18+step)%18);
+  startFlowStage((peakBook.i+peakArts.length+step)%peakArts.length);
   return
  }
  if(code==='KeyS')s.rate=s.rate===1?.4:1;
@@ -175,7 +176,7 @@ function drawFlowStage(s){
  textAt('演招',110,63,30,cream);
  riteText(mountainNames[i]+'　·　'+art.beast,193,64,27,'#fdd591','left');
  riteText(art.name,57,143,73,c,'left');
- riteText(String(i+1).padStart(2,'0')+' / 18',1450,829,23,'#ffe4ad','center','serif');
+ riteText(String(i+1).padStart(2,'0')+' / '+peakArts.length,1450,829,23,'#ffe4ad','center','serif');
  if(s.rate<1||s.paused)riteText((s.paused?'已暂停　':'')+(s.rate<1?'慢放 × 0.4':''),800,112,23,'#ffe19f','center','serif');
  riteText(art.info,800,715,28,'#fff2cf','center','serif');
  let {x:start,width:span,y:rail}=flowRail,u=sat(age/length);

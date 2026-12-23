@@ -383,7 +383,9 @@ const lightPlay=(()=>{
  function echoes(f){
   for(const b of f.bursts)if(f.age-b.at<.56)flowEcho(f,b,f.age-b.at)
  }
- // 山号沿用 peakArts。cast 画整招，beat 每个击点画一次，hit 逐个画落点，brush 补人物笔锋。
+ // 山号沿用 peakArts。每帧调用 cast 画整招，beat 逐击画余效，hit 逐个画落点，brush 补人物笔锋。
+ // t 是出招秒数，v 是距本击的秒数，fin 表示最后一击。f 与 spirit 保留战场坐标。
+ // 光影使用屏幕坐标。o 是起点，p 是主角，z 是镜头倍率，hit 的 x/y 与 foot 已换算。
  // 只选本招需要的部分。空挥会留下轨迹落点（empty），默认受击光和回春都跳过它。
  const peakLights={
   0:{ // 踏风惊尘

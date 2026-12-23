@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨行 · 招式对照</title>
+<style>
+:root{color-scheme:light;--ink:#252c32;--paper:#f6f1e7;--line:#cec6b4;--muted:#6b685f;--red:#a13c28;--jade:#1b655b}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px 4vw 44px;max-width:1410px;color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC",sans-serif;background:var(--paper)}
+header,nav,.row,.tabs,.stats,.controls,.info{display:flex;align-items:center;gap:16px}
+header,nav,.row,.info{justify-content:space-between}
+h1,h2,.seal,.tabs button{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}
+h1{font-size:32px;letter-spacing:.12em;margin:0;font-weight:600;line-height:1.4}
+.seal{background:var(--red);color:#fff9e9;font-size:17px;line-height:1.12;font-weight:700;border-radius:4px;padding:5px 6px;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px var(--paper);transform:rotate(-3deg)}
+small,.muted{color:var(--muted);font-size:13px}
+button,select{cursor:pointer;font:inherit;border:none;color:inherit;background:transparent;touch-action:manipulation}
+button:hover,summary:hover{color:var(--red)}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+nav{margin:18px 0 14px;border-top:1px solid var(--line);padding-top:12px}
+.tabs{gap:clamp(10px,2.4vw,38px)}
+.tabs button{position:relative;font-size:18px;font-weight:600;padding:4px 1px;letter-spacing:.06em}
+.tabs button[aria-pressed=true]{color:var(--red);box-shadow:inset 0 -2px var(--red)}
+select,.plain{border:1px solid var(--line);padding:5px 12px;border-radius:4px;font-size:14px}
+figure{margin:0;position:relative;background:#1a2130;isolation:isolate;--reveal:50%;overflow:hidden;aspect-ratio:8/3}
+figure img,figure input,#before{position:absolute;inset:0;width:100%;height:100%;margin:0;user-select:none}
+figure input{opacity:0;cursor:ew-resize}
+#before{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+.tag{position:absolute;bottom:4%;font-size:13px;color:white;background:#08111ddd;border-radius:3px;padding:2px 8px}
+#before .tag{left:1.6%}#newTag{right:1.6%}
+#edge{position:absolute;top:0;bottom:0;left:var(--reveal);width:2px;background:#fff8db}
+#edge:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--paper);color:var(--ink);width:34px;text-align:center;line-height:34px;font:22px/34px sans-serif}
+figure:focus-within #edge:after{outline:3px solid #eac779}
+.row{margin:12px 0;flex-wrap:wrap;gap:8px}
+.controls{gap:8px}.stats{gap:12px;color:var(--muted);font-size:14px}
+#toggle[aria-pressed=true],#play[aria-pressed=true]{color:#fff;background:var(--ink)}
+#time{font-variant-numeric:tabular-nums;color:var(--ink)}
+.same{color:var(--jade)}.different{color:var(--red)}
+#film{display:flex;gap:10px;overflow-x:auto;padding:4px 3px 8px;scrollbar-width:thin}
+#film button{flex:1 0 clamp(96px,11vw,144px);position:relative;padding:0 0 4px;border-bottom:2px solid transparent;font-size:13px;color:var(--muted)}
+#film img{width:100%;aspect-ratio:8/3;display:block;margin-bottom:4px;opacity:.78}
+#film button[aria-current=true]{border-color:var(--red);color:var(--red);font-weight:bold}
+#film button[aria-current=true] img,#film button:hover img{opacity:1}
+#film button.changed:before{content:"";position:absolute;right:6px;top:6px;width:7px;height:7px;background:#ffd073;z-index:1;border-radius:50%}
+.info{margin:16px 0 12px;flex-wrap:wrap;gap:8px}
+#intro{margin:0;font-size:16px}kbd{border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:500}
+h2{font-size:17px;margin:18px 0 4px}p{margin:8px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#192328;color:#e9f1df;padding:16px 20px;margin:6px 0 18px;font:13px/1.65 Menlo,Consolas,monospace;tab-size:2}
+code{font:13px Menlo,Consolas,monospace}
+[hidden]{display:none!important}
+@media(max-width:690px){
+ body{padding:14px}h1{font-size:23px}.seal{font-size:14px}.stats{font-size:12px;gap:6px}header .muted{display:none}
+ nav{flex-wrap:wrap;gap:6px;margin:12px 0}.tabs{justify-content:space-between;width:100%;gap:4px}.tabs button{font-size:16px}
+ .plain,select{padding:4px 9px;font-size:13px}.tag{font-size:10px}.row{gap:8px}.info{margin-top:8px}
+ #film{gap:6px}#intro{font-size:14px}.controls{gap:6px}#edge:after{font:16px/24px sans-serif;width:24px}
+}
+</style>
+<body>
+<header>
+  <div class="row"><span class="seal" aria-label="墨行">墨<br>行</span><h1>招式对照</h1></div>
+  <div><div id="count"></div><div class="muted">同一招 · 同一时刻 · 同一台电脑</div></div>
+</header>
+<nav aria-label="选择招式">
+  <div class="tabs" id="tabs"></div>
+  <select id="arts" aria-label="全部招式"></select>
+</nav>
+<main>
+  <figure id="scene">
+    <img id="after" alt="本次实机画面">
+    <div id="before" hidden><img id="prior" alt="参照版实机画面"><span class="tag">参照版</span></div>
+    <span class="tag" id="newTag" hidden>本次</span>
+    <div id="edge" hidden></div>
+    <input id="split" hidden type="range" min="0" max="100" value="50" aria-label="左右拖动查看两个版本">
+  </figure>
+  <div class="row">
+    <div class="controls">
+      <button class="plain" id="play">依次看图</button>
+      <button class="plain" id="toggle">左右对照</button>
+      <span id="time"></span>
+    </div>
+    <div class="stats"><span id="change" aria-live="polite"></span><span id="budget"></span></div>
+  </div>
+  <div id="film" aria-label="按顺序查看动作"></div>
+  <div class="info">
+    <p id="intro"></p>
+    <small>按 <kbd>←</kbd> <kbd>→</kbd> 换图，在游戏主界面按 <kbd>V</kbd> 看连续动作。</small>
+  </div>
+  <details id="code">
+    <summary>看游戏里这一招的代码</summary>
+    <p id="timing"></p><p id="path" class="muted"></p><div id="hooks"></div>
+  </details>
+  <details>
+    <summary>怎么看结果</summary>
+    <p>先看起势能不能猜到打向哪里，再看命中那一刻人和地面有没有反应，最后看收势有没有挡住下一招。</p>
+    <p>两版都取自演招。命中图在击点后的 40 毫秒内截取，让光和碎屑展开。金点标出画面有变化的帧。选择左右对照后，拖动分界线查看细节。</p>
+    <p>逐像素核对的是画面中间的战场，比较发生在压缩之前。颜色或动作的变化需要看图判断。这些截图只用于找变化。运行速度要在游戏里另测。</p>
+    <p class="muted" id="versions"></p>
+  </details>
+</main>
+<script type="application/json" id="review">/*REVIEW*/</script>
+<script>
+const el=id=>document.getElementById(id)
+const data=JSON.parse(el('review').textContent),{arts,total,same}=data
+const make=(tag,label='')=>{const item=document.createElement(tag);item.textContent=label;return item}
+const labels={cast:'整招持续的变化',beat:'每一击发生一次',hit:'每个落点各画一次',brush:'跟随动作的笔锋'}
+let art,index,playing=0,split=false
+el('count').textContent=arts.length+' 招　'+same+' / '+total+' 帧像素相同'
+el('versions').textContent='参照版 '+data.baseline.slice(0,7)+'　·　本次 '+data.revision.slice(0,7)+(data.dirty?' 和本机未提交的修改':'')+
+  (data.changed?'。依赖清单已变化，两版都用本机当前的依赖重建。':'。两版都用本机相同的依赖重建。')
+function compare(){
+  const active=split&&!!art.prior
+  for(const id of ['before','newTag','edge','split'])el(id).hidden=!active
+  el('toggle').hidden=!art.prior
+  el('toggle').setAttribute('aria-pressed',active)
+  el('toggle').textContent=active?'看本次全图':'左右对照'
+}
+function show(n){
+  const list=art.frames
+  index=(n+list.length)%list.length
+  const f=list[index]
+  el('after').src=f.image
+  el('prior').src=f.old||f.image
+  el('time').textContent=f.label+'　'+f.at.toFixed(3).replace(/0$/,'')+' 秒'
+  el('budget').textContent='绘制 '+f.calls+' 批'+(f.lost?' · 超限 '+f.lost+' 项':'')
+  el('change').className=f.identical?'same':'different'
+  el('change').textContent=f.identical?'与参照版逐像素相同':f.old?'画面有变化':'新增招式'
+  const strip=el('film')
+  Array.from(strip.children).forEach((button,j)=>button.setAttribute('aria-current',j===index))
+  const item=strip.children[index]
+  strip.scrollLeft+=item.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-item.offsetWidth)/2
+  compare()
+}
+function stop(){
+  clearInterval(playing);playing=0
+  el('play').textContent='依次看图';el('play').setAttribute('aria-pressed',false)
+}
+function select(artwork){
+  stop();art=artwork
+  el('arts').value=art.i
+  for(const btn of el('tabs').children)btn.setAttribute('aria-pressed',Number(btn.value)===art.i)
+  el('intro').textContent=art.info
+  el('film').replaceChildren(...art.frames.map((f,j)=>{
+    const button=make('button'),pic=make('img')
+    pic.alt='';pic.src=f.image
+    button.append(pic,f.label)
+    if(f.old)button.className='changed'
+    button.onclick=()=>{stop();show(j)}
+    return button
+  }))
+  const changed=art.frames.findIndex(f=>f.old)
+  split=changed>=0
+  el('split').value=50;el('split').oninput()
+  show(split?changed:Math.floor(art.frames.length/2))
+  el('timing').textContent='实战击点　'+art.times.join(' · ')+' 秒'+
+    (art.prior&&art.prior.join()!==art.times.join()?'　参照版　'+art.prior.join(' · ')+' 秒':'')
+  el('path').textContent='取自正在运行的游戏　src/spell-scene.js　→　peakLights['+art.i+']'
+  el('hooks').replaceChildren()
+  for(const {key,source} of art.code){
+    el('hooks').append(make('h2',labels[key]?labels[key]+' · '+key:key),make('pre',source))
+  }
+}
+for(const a of arts){
+  const option=make('option',String(a.i+1).padStart(2,'0')+'　'+a.name+(a.frames.some(f=>f.old)?'　•':''))
+  option.value=a.i;el('arts').append(option)
+}
+for(const a of arts.filter(a=>a.demo).sort((a,b)=>a.shortcut-b.shortcut)){
+  const btn=make('button',a.demo);btn.value=a.i
+  btn.onclick=()=>select(a);el('tabs').append(btn)
+}
+el('arts').onchange=e=>select(arts.find(a=>a.i===Number(e.target.value)))
+el('toggle').onclick=()=>{split=!split;compare()}
+el('split').oninput=()=>el('scene').style.setProperty('--reveal',el('split').value+'%')
+el('play').onclick=()=>{
+  if(playing){stop();return}
+  show(0);el('play').textContent='停在这张';el('play').setAttribute('aria-pressed',true)
+  playing=setInterval(()=>{show(index+1);if(index===art.frames.length-1)stop()},850)
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('select,input')||e.altKey||e.metaKey||e.ctrlKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stop();show(index+(e.key==='ArrowLeft'?-1:1))}
+})
+select(arts.find(a=>a.frames.some(f=>f.old))||arts.find(a=>a.i===5)||arts[0])
+</script>
+</body>
+</html>
