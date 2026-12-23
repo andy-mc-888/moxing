@@ -25,6 +25,48 @@ function change(a,b){
   }
   return Math.round(1000*different/Math.max(1,union))/1000
 }
+// 图集切格时，靴尖可能被裁到另一格。沿原稿顺序比较左右边和上下边，
+// 跳过全幅不透明的画格，每格只提示最长的连续相接段，忽略孤立的一个像素。
+function checkCuts(frames,masks,w,h,flags){
+  const edges=frames.map((f,i)=>i).filter(i=>frames[i].edge&&frames[i].area<w*h)
+  for(const i of edges){
+    let longest=1,note
+    for(const j of edges){
+      if(frames[j].source<=frames[i].source)continue
+      for(const across of [true,false]){
+        const step=across?w:1,offset=across?w-1:(h-1)*w
+        let streak=0,peak=0
+        for(let k=0;k<(across?h:w);k++){
+          streak=masks[i][offset+k*step]>=128&&masks[j][k*step]>=128?streak+1:0
+          peak=Math.max(peak,streak)
+        }
+        if(peak<=longest)continue
+        longest=peak
+        note=across?`原稿 ${frames[i].source} 右边与 ${frames[j].source} 左边连续 ${peak} 行相接`:
+          `原稿 ${frames[i].source} 下边与 ${frames[j].source} 上边连续 ${peak} 列相接`
+      }
+    }
+    if(note)flags.push(note+'，核对切格')
+  }
+}
+// 侧跑还要看两次跨步之间有没有收腿。去掉两侧各 2.5% 的像素，减轻小碎片的影响。
+function recoveries(masks,w,h){
+  const spans=[]
+  for(const mask of masks){
+    const columns=new Uint32Array(w)
+    let area=0
+    for(let i=Math.ceil(h*.71)*w;i<mask.length;i++){
+      if(mask[i]>=128){columns[i%w]++;area++}
+    }
+    if(!area)return null
+    let left=0,right=w-1,trim=Math.floor(area*.025)
+    for(let n=trim;columns[left]<=n;left++)n-=columns[left]
+    for(let n=trim;columns[right]<=n;right--)n-=columns[right]
+    spans.push(right-left)
+  }
+  const threshold=Math.max(...spans)*.58
+  return spans.flatMap((v,i)=>v<=threshold&&spans.at(i-1)>threshold?[i+1]:[])
+}
 // 仅供正侧跑参考。找两次相隔至少约三分之一圈的局部最大跨步。
 function strides(frames){
   const n=frames.length
@@ -90,7 +132,12 @@ async function inspect(file,spec={},loop=false,side=false) {
     const next=frames[(i+1)%frames.length]
     if(f.next!=null&&Math.abs(next.x-f.x)>w*.08)flags.push(pair+' 轮廓重心横移')
   })
+  checkCuts(frames,masks,w,h,flags)
   const stride=side?strides(frames):undefined
+  if(side&&frames.some(f=>f.area<w*h)){
+    stride.recoveries=recoveries(masks,w,h)
+    if(stride.recoveries?.length!==2)flags.push('核对两次收腿和左右换步')
+  }
   if(spec.stride&&side){
     const uniform=frames.map((_,i)=>[1000*i/frames.length,0,0])
     stride.uniform=landing(frames,masks,w,uniform)
