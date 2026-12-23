@@ -28,7 +28,7 @@ function resource(file) {
 
 // 游戏脚本共享全局作用域，按依赖顺序拼接，最后运行 init.js。
 const scripts = [
-  "game.js", "figures.js", "tasks.js", "roads.js",
+  "game.js", "cover.js", "figures.js", "tasks.js", "roads.js",
   "port.js", "ground.js", "martial.js", "guild.js", "air-contracts.js",
   "air-voyage.js", "outposts.js", "inn.js", "elixirs.js", "herbs.js",
   "summit-layout.js", "trails.js", "summit-chart.js", "summit-art.js", "waypoints.js",
@@ -73,12 +73,13 @@ try {
   fs.rmSync(temp, { recursive: true })
 }
 
-let coverURL
-for (const key of ["cover", "field", "night", "town", "burst"]) {
-  const file = key === "cover" ? "skywind" : key === "burst" ? key : "sky" + key
-  const url = resource("assets/" + file + ".webp")
-  if (key === "cover") coverURL = url
-  page = page.replace("@" + key + "@", url)
+const covers = Object.entries(JSON.parse(read("art/covers/sources.json"))).map(([file, {title}]) => ({
+  title, url: resource("assets/covers/" + path.parse(file).name + ".webp")
+}))
+page = page.replace("/*COVERS*/", () => JSON.stringify(covers))
+for (const key of ["field", "night", "town", "burst"]) {
+  const file = key === "burst" ? key : "sky" + key
+  page = page.replace("@" + key + "@", resource("assets/" + file + ".webp"))
 }
 for (const file of images) {
   const key = file.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
@@ -105,7 +106,7 @@ if (web) {
     const url = emit("game.js", js)
     return '<script src="' + url + '" onerror="loadFailed()"></script>'
   })
-  page = page.replace("<body>", () => "<body>" + read("src/loading.html").replace("@cover@", coverURL))
+  page = page.replace("<body>", () => "<body>" + read("src/loading.html").replace("@cover@", covers[0].url))
 }
 fs.writeFileSync(output, page)
 console.log(output)

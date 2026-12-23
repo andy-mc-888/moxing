@@ -89,7 +89,8 @@ function home(){
  voyage=null;sky=null;duel=null;errand=null;clearRoute();
  mode='menu';resetInputs();overlay='';$('shade').hidden=true;$('talk').hidden=true;$('menu').hidden=false;$('pause').hidden=true;
  $('portNav').hidden=true;$('start').textContent='踏入江湖';
- $('back').style.backgroundImage='var(--paper)';$('back').className='';
+ coverBook.home();
+ $('back').style.backgroundImage='var(--cover)';$('back').className='';
  $('world').style.cursor='default'
 }
 function closePanel(){overlay='';$('shade').hidden=true;resetInputs()}
@@ -875,7 +876,7 @@ function flightBar(){
 }
 function render(dt){
  ctx.clearRect(0,0,W,H);
- if(mode==='menu'){foliage(true);return}
+ if(mode==='menu'){coverBook.turn(dt);foliage(true);return}
  if(mode==='port'){paintPort();return}
  if(mode==='cinema'){drawCinema();return}
  ctx.save();if(shake>.4){ctx.translate(rand(-shake,shake),rand(-shake,shake));shake*=Math.exp(-14*dt)}
@@ -1015,7 +1016,7 @@ onkeydown=e=>{
   return
  }
  if(mode==='talk'){if(['Space','Enter'].includes(code))nextLine();return}
- if(mode==='menu'){if(code==='Enter')$('start').click();return}
+ if(mode==='menu'){coverBook.key(e);return}
  if(mode!=='fight')return;
  keys[code]=true;
  if(ult||drawing)return;

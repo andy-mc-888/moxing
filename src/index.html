@@ -20,9 +20,11 @@ button:hover{filter:brightness(1.18);transform:translateY(-3px)}
 button:active{transform:scale(.96)}
 svg{height:1.12em;width:1.12em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
 body:has(#menu:not([hidden])) #back{filter:blur(20px) brightness(.55)}
-#stage:has(#menu:not([hidden])){background:var(--paper) center/cover no-repeat}
-#menu{position:absolute;top:92px;left:-12px;width:645px;text-align:center;color:#221f1b}
-#logo{width:645px;height:311px;display:block;overflow:visible}
+#stage:has(#menu:not([hidden])){background:var(--cover,var(--paper)) center/100% 100% no-repeat}
+#coverInk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage:has(#menu[hidden]) #coverInk{display:none}
+#menu{position:absolute;top:56px;left:-12px;width:574px;text-align:center;color:#221f1b;isolation:isolate}
+#logo{width:574px;height:277px;display:block;overflow:visible}
 .tagline{display:flex;gap:18px;align-items:center;justify-content:center;margin:5px auto 60px;font:bold 25px 'Songti SC',STSong,serif;letter-spacing:8px;padding-left:8px}
 .tagline i,.orn i{display:inline-block;width:70px;height:1px;background:linear-gradient(90deg,transparent,#7f5733);position:relative}
 .tagline i:after,.orn i:after{content:"";position:absolute;background:#9f3825;width:8px;height:8px;transform:rotate(45deg);right:0;top:-4px}
@@ -32,8 +34,17 @@ body:has(#menu:not([hidden])) #back{filter:blur(20px) brightness(.55)}
 .links{margin-top:34px;display:flex;align-items:center;gap:31px;justify-content:center}
 .links button{font:bold 26px 'Songti SC',serif;letter-spacing:3px}
 .links button:hover,.bare:hover{color:#a22b16}
-#menu .links{gap:15px;margin-top:20px}
-#menu .links button{font-size:25px;letter-spacing:2px}
+#menu .tagline{margin:9px auto 48px}
+#menu .links{gap:12px;margin-top:16px}
+#menu .links button{font-size:23px;letter-spacing:1px;gap:9px}
+#coverNav{display:flex;align-items:center;justify-content:center;margin:16px auto 0;width:fit-content;position:relative;color:#4f311f}
+#coverNav::before{content:"";position:absolute;inset:-54px -72px -40px;background:radial-gradient(ellipse,#ffead0cf 24%,#ffead084 49%,transparent 72%);z-index:-1;pointer-events:none}
+#coverNav button{width:40px;height:44px}
+#coverNav button:hover{transform:none;color:#a12817}
+#coverNav [data-page]::before{content:"";width:11px;height:11px;background:currentColor;opacity:.61;transform:rotate(12deg);border-radius:61% 39% 51% 49%}
+#coverNav [data-page]:hover::before{opacity:1}
+#coverNav [aria-current=true]::before{width:34px;height:12px;background:var(--red) center/100% 100% no-repeat;transform:rotate(-6deg);border-radius:0;opacity:1}
+#coverNav svg{width:20px;height:20px;stroke-width:2.5}
 #windBtn{color:#972d1c}
 #rides{position:absolute;left:499px;top:6px;display:flex;gap:7px}
 #rides button{width:108px;height:86px;display:flex;flex-direction:column;gap:1px;font:19px brush;color:#ffeed1;text-shadow:1px 2px 2px #211305;border:1px solid transparent}
@@ -270,12 +281,14 @@ button:disabled{opacity:.56;pointer-events:none}
 <body>
 <div id="back"></div>
 <main id="stage">
+<canvas id="coverInk" width="1600" height="900" hidden aria-hidden="true"></canvas>
 <canvas id="world" width="1600" height="900"></canvas>
 <section id="menu" hidden>
 <canvas id="logo" width="1290" height="622" aria-label="墨行 · 空战"></canvas>
 <div class="tagline"><i></i>长空泼墨　千里护航<i></i></div>
 <button class="stroke" id="start">启程</button>
 <div class="links"><button id="guideBtn"></button><b></b><button id="windBtn">御风试飞</button><b></b><button id="mapBtn"></button></div>
+<nav id="coverNav" aria-label="封面画卷"></nav>
 </section>
 <nav id="rides" aria-label="试飞换式" hidden></nav>
 <section id="talk" hidden>
@@ -294,7 +307,8 @@ button:disabled{opacity:.56;pointer-events:none}
 </main>
 <div id="portrait">横屏体验更佳 · 推荐使用键盘和鼠标</div>
 <script>
-const assets={mountaltar:"@mountaltar@",tianCloud:"@tianCloud@",tianPalaces:"@tianPalaces@",starDeck:"@starDeck@",teaSky:"@teaSky@",ironSky:"@ironSky@",jadeWall:"@jadeWall@",redWall:"@redWall@",snowWall:"@snowWall@",rocksFall:"@rocksFall@",verges:"@verges@",paving:"@paving@",crags:"@crags@",soil:"@soil@",wildprops:"@wildprops@",shancloud:"@shancloud@",peaks:"@peaks@",apron:"@apron@",realm:"@realm@",bamboo:"@bamboo@",pass:"@pass@",lantern:"@lantern@",port:"@port@",river:"@river@",cover:"@cover@",field:"@field@",night:"@night@",town:"@town@",burst:"@burst@"}
+const coverPages=/*COVERS*/
+const assets={mountaltar:"@mountaltar@",tianCloud:"@tianCloud@",tianPalaces:"@tianPalaces@",starDeck:"@starDeck@",teaSky:"@teaSky@",ironSky:"@ironSky@",jadeWall:"@jadeWall@",redWall:"@redWall@",snowWall:"@snowWall@",rocksFall:"@rocksFall@",verges:"@verges@",paving:"@paving@",crags:"@crags@",soil:"@soil@",wildprops:"@wildprops@",shancloud:"@shancloud@",peaks:"@peaks@",apron:"@apron@",realm:"@realm@",bamboo:"@bamboo@",pass:"@pass@",lantern:"@lantern@",port:"@port@",river:"@river@",cover:coverPages[0].url,field:"@field@",night:"@night@",town:"@town@",burst:"@burst@"}
 /*MOTION*/
 /*GAME*/
 </script></body></html>
