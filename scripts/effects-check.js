@@ -4,20 +4,26 @@ const fs=require('node:fs')
 const path=require('node:path')
 const {pathToFileURL}=require('node:url')
 const {chromium}=require('playwright-core')
+const software=process.env.MOXING_SOFTWARE_GL==='1'
 
 async function gamePage(browser,url,{fallback=false,manual=true}={}){
   const page=await browser.newPage({viewport:{width:1600,height:900},offline:url.startsWith('file:'),
     reducedMotion:fallback?'reduce':'no-preference'})
+  if(software)page.setDefaultTimeout(120000)
+  const root=new URL('.',url).href
   const errors=[],files=new Set()
   page.on('request',req=>{
+    if(/^https?:/.test(req.url())&&!req.url().startsWith(root))
+      errors.push('成品请求了目录外的资源 '+req.url())
     if(!/^https?:.*\.webp$/.test(req.url()))return
     if(files.has(req.url()))errors.push('图片重复请求 '+req.url())
     files.add(req.url())
   })
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url().slice(0,160))})
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,180))})
   page.verify=()=>assert.deepEqual(errors,[])
-  if(manual)await page.addInitScript(disable=>{
+  if(manual)await page.addInitScript(({disable,rate})=>{
     const real=requestAnimationFrame.bind(window),get=HTMLCanvasElement.prototype.getContext
     window.requestAnimationFrame=fn=>fn.name==='frame'?0:real(fn)
     // 没有传送字段的旧版记录。所有修改仅发生在当前无痕上下文中。
@@ -30,14 +36,19 @@ async function gamePage(browser,url,{fallback=false,manual=true}={}){
       return api
     }
     window.stepGame=(t=0)=>{
-      const steps=Math.max(1,Math.ceil(t*60))
+      // 软件渲染时降低连续动画的采样频率，单步仍在游戏的 66 毫秒上限内。
+      const steps=Math.max(1,Math.ceil(t*rate))
       for(let i=0;i<steps;i++)frame(last+t*1000/steps)
     }
     window.check=(ok,reason)=>{if(!ok)throw Error(reason)}
-  },fallback)
+  },{disable:fallback,rate:software&&!fallback?16:60})
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:75000})
   await page.waitForFunction(()=>!document.querySelector('#loading'),null,{timeout:30000})
   await page.evaluate(async ()=>{
+    await document.fonts.ready
+    for(const family of ['brush','wild']){
+      if(![...document.fonts].some(f=>f.family===family&&f.status==='loaded'))throw Error('字体未加载 '+family)
+    }
     sound=false
     inkFX.prepare()
     if(typeof lightPlay!=='undefined')await lightPlay.prepare()
@@ -406,7 +417,15 @@ async function restore(page){
     await page.waitForFunction(()=>lightPlay.ready)
     await page.evaluate(n=>{
       stepGame(.18)
-      check(lightPlay.stats().frames>n&&testThree.getError()===testThree.NO_ERROR,'场景光影未恢复')
+      check(lightPlay.stats().frames>n,'场景光影未恢复')
+      // 纹理在恢复后第一次切换画质时才释放，单测恢复的第一帧会漏掉这类错误。
+      for(const low of [true,false]){
+        for(let i=0;i<(low?66:840);i++)inkFX.budget(low?.033:1/60)
+        stepGame(.08)
+        const error=testThree.getError()
+        check(lightPlay.stats().coarse===low&&lightPlay.ready&&error===testThree.NO_ERROR,
+          '恢复后切换画质出错，WebGL '+error)
+      }
     },frames)
   }
   console.log('✓ 笔墨与场景光影分别中断时继续演招，恢复后重新使用显卡')
@@ -475,24 +494,26 @@ async function benchmark(page){
 // 仅向本机提供打包好的静态资源，不访问项目的源码和存档。
 async function localWeb(){
   const dir=path.resolve('dist/web'),names=new Set(fs.readdirSync(dir))
+  const prefix='/moxing/'
   const types={html:'text/html',css:'text/css',js:'text/javascript',webp:'image/webp',woff2:'font/woff2'}
   const server=require('node:http').createServer((req,res)=>{
-    const name=req.url.slice(1)||'index.html',type=types[path.extname(name).slice(1)]
-    if(!type||!names.has(name)){res.writeHead(name==='favicon.ico'?204:404);res.end();return}
+    if(!req.url.startsWith(prefix)){res.writeHead(req.url==='/favicon.ico'?204:404);res.end();return}
+    const name=req.url.slice(prefix.length)||'index.html',type=types[path.extname(name).slice(1)]
+    if(!type||!names.has(name)){res.writeHead(404);res.end();return}
     res.writeHead(200,{'Content-Type':type,'Cache-Control':'public,max-age=3600'})
     fs.createReadStream(path.join(dir,name)).pipe(res)
   })
   await new Promise((resolve,reject)=>server.on('error',reject).listen(0,'127.0.0.1',resolve))
-  return {url:'http://127.0.0.1:'+server.address().port+'/index.html',server}
+  return {url:'http://127.0.0.1:'+server.address().port+prefix,server}
 }
 async function run(){
   const flags=process.argv.slice(2),web=flags.includes('--web')
   const file=web?'dist/web/index.html':flags.find(s=>!s.startsWith('--'))||'dist/墨行.html'
   assert.ok(fs.existsSync(file),'请先运行 npm run '+(web?'build:web':'build'))
-  const local='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  const local=process.platform==='linux'?'/usr/bin/google-chrome':'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
   const browser=await chromium.launch({
     executablePath:process.env.CHROME_PATH||(fs.existsSync(local)?local:undefined),
-    headless:true,args:['--enable-gpu','--mute-audio']
+    headless:true,args:['--enable-gpu','--mute-audio',...(software?['--use-gl=angle','--use-angle=swiftshader']:[])]
   })
   let http
   try{
@@ -505,7 +526,7 @@ async function run(){
     }
     for(const fallback of [false,true]){
       const page=await gamePage(browser,url,{fallback})
-      console.log(fallback?'画布兼容模式 + 减少动态效果':'WebGL2 显卡模式')
+      console.log(fallback?'画布兼容模式 + 减少动态效果':software?'WebGL2 软件渲染':'WebGL2 显卡模式')
       await exhibition(page)
       await martial(page)
       await flight(page)
