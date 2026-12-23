@@ -33,7 +33,7 @@ const scripts = [
   "air-voyage.js", "outposts.js", "inn.js", "elixirs.js", "herbs.js",
   "summit-layout.js", "trails.js", "summit-chart.js", "summit-art.js", "waypoints.js",
   "waypoint-map.js", "peak-arts.js", "peak-duel.js", "peak-artwork.js", "peak-motion.js",
-  "peak-effects.js", "peak-ritual.js", "peak-stage.js", "peak-book.js", "wind.js", "garage.js",
+  "peak-effects.js", "peak-ritual.js", "peak-stage.js", "peak-book.js", "wind.js", "airframes.js", "plumes.js", "flight-menu.js", "garage.js",
   "cinema.js", "journey.js", "patterns.js", "keepsakes.js", "masters.js",
   "spectacle.js", "guild-art.js", "foundry-map.js", "foundry.js", "foundry-puzzles.js",
   "foundry-combat.js", "foundry-art.js", "foundry-rune-art.js", "foundry-chart.js", "init.js",
@@ -55,7 +55,7 @@ const images = [
 
 let page = read("src/index.html")
   .replace("/*MOTION-STYLE*/", () => read("src/interface.css"))
-  .replace("/*GUILD-STYLE*/", () => read("src/guild.css"))
+  .replace("/*GUILD-STYLE*/", () => read("src/guild.css") + "\n" + read("src/flight.css"))
   .replace("/*GAME*/", () => scripts.map(file => read("src/" + file)).join("\n"))
 
 const temp = fs.mkdtempSync(path.join(path.dirname(output), ".fonts-"))

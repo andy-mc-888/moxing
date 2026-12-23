@@ -1,0 +1,28 @@
+/* 御风阁和飞行中同一顺序，三架战机在前，七种御风按解锁等级排列。 */
+#rides button:nth-child(3),.strip.flightStrip button:nth-child(3){margin-right:12px}
+#rides button:nth-child(-n+3){font-size:21px;color:#ffdd9f}
+#rides button span{line-height:24px}
+#rides button[aria-pressed=true]{color:#fff5d9}
+.strip.flightStrip{gap:6px}
+.flightStrip button{min-width:0;white-space:nowrap;font-size:19px}
+.flightStrip canvas{width:87px;height:43px}
+.flightStrip .future{font:600 16px 'Songti SC',serif}
+#panel:has(.forms){width:1190px;padding:40px 61px 34px}
+.forms h2{margin:0 auto 11px}
+.forms h3{margin:27px auto 5px;font:32px brush;color:#93351c}
+.forms p,.forms footer{margin:7px 0 19px;font:600 22px 'Songti SC',serif;color:#5a351b}
+.forms footer{padding-top:18px;border-top:1px solid #93511b56;margin:23px auto 0;font-size:20px}
+.forms .jets,.forms .mounts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.forms .mounts{grid-template-columns:repeat(7,1fr);gap:10px}
+.forms button[data-form]{display:flex;flex-direction:column;justify-content:flex-start;background:linear-gradient(#fffae870,#c6985921);border:1px solid #80522e63;gap:9px;padding:13px 10px 16px;position:relative}
+.forms button[data-form]:enabled:hover,.forms button[data-form]:focus-visible{background-color:#fff8d6;outline:2px solid #a85927;outline-offset:2px}
+.forms button[aria-pressed=true]{background-color:#ffedc8;border-color:#a32c1a;box-shadow:inset 0 0 0 3px #fee8be,inset 0 0 0 4px #b33018}
+.forms button[aria-pressed=true]::after{content:"当前";position:absolute;top:-8px;right:6px;transform:rotate(3deg);background:#a3281b;padding:3px 6px;color:#fff7de;font:18px brush}
+.forms b{font:32px brush;color:#491e0c}
+.forms small{display:block;font:600 20px/1.45 'Songti SC',serif;width:280px}
+.forms kbd{font:600 19px Georgia,serif;display:inline-grid;place-content:center;color:#94301c;width:26px;height:26px;border:1px solid #a13018;vertical-align:4px}
+.forms p kbd{vertical-align:1px}
+.forms canvas{width:294px;height:113px}
+.forms .mounts canvas{width:111px;height:56px}
+.forms .mounts b{font-size:21px}
+.forms button:disabled{filter:grayscale(.95);opacity:.56;cursor:default;transform:none}

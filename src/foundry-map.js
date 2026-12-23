@@ -117,6 +117,7 @@ function panSky(dx,dy){
  function shift(p){p.x-=dx;p.y-=dy}
  shift(hero);shift(hero.wing);
  for(let a of hero.trail)shift(a);
+ shiftFlight(shift);
  for(let b of bolts)shift(b);
  for(let e of fx){shift(e);if(e.nodes)e.nodes.forEach(shift)}
  if(wall){shift(wall);if(wall.circle)wall.pts.forEach(shift);else{shift(wall.a);shift(wall.b)}}

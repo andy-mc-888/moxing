@@ -9,6 +9,8 @@ try{
  if(data&&Number.isInteger(data.money)&&data.money>=0&&Array.isArray(data.tune)&&[3,mods.length].includes(data.tune.length)&&data.tune.every(n=>Number.isInteger(n)&&n>=0)&&data.tune.reduce((a,b)=>a+b,0)<maxRank){
   ship={money:data.money,tune:mods.map((m,i)=>data.tune[i]||0)}
   if(Number.isInteger(data.ride)&&data.ride>=0&&data.ride<=tier())ship.ride=data.ride
+  if(Number.isInteger(data.jet)&&jets[data.jet])ship.jet=data.jet;
+  if(data.mount===true)ship.mount=true
  }
 }catch{canSave=false}
 function saveShip(){
@@ -25,9 +27,10 @@ function flightStats(level=rank(),t=ship.tune){
 }
 let craft=flightStats();
 function equipRide(i){
- if(overlay!=='garage'||i>tier()||i===currentRide())return;
- ship.ride=i;forge=null;saveShip();
- garage('已换为「'+rideName(i)+'」　·　强化和招式保留')
+ if(overlay!=='garage'||!unlockedForm(i)||i===currentRide())return;
+ ship.mount=i<firstJet;
+ if(ship.mount)ship.ride=i;else ship.jet=i-firstJet;
+ forge=null;saveShip();garage()
 }
 function updateWallet(){
  $('garage').innerHTML='御风阁　Lv.'+rank()+'　<span>◈ '+ship.money+'</span>';
@@ -44,16 +47,16 @@ function garage(message='',departure=null){
  let b=flightStats(n,t);
  let bonus=max?'七式已齐':(stage+1)*3+' 级解锁「'+rides[stage+1].name+'」';
  let line=(label,a,z)=>'<div><small>'+label+'</small><b>'+a+'</b>'+(max?'':'<span>→ '+z+'</span>')+'</div>';
- const pct=x=>Math.round(x*100)+'%';
- let extra=[['航速',pct(f.speed),pct(b.speed)],['冲刺间隔',f.dash+'s',b.dash+'s'],['锁定距离',f.aim,b.aim],['操控响应',pct(f.response/13),pct(b.response/13)],['操控响应',pct(f.response/13),pct(b.response/13)],['操控响应',pct(f.response/13),pct(b.response/13)],['操控响应',pct(f.response/13),pct(b.response/13)],['青羽威力',pct(f.wing),pct(b.wing)],['护送耐久',f.cargo,b.cargo]][focusMod];
+ const pct=x=>Math.round(x*100)+'%',speed=rides[chosen].speed||1;
+ let extra=[['航速',pct(f.speed*speed),pct(b.speed*speed)],['冲刺间隔',f.dash+'s',b.dash+'s'],['锁定距离',f.aim,b.aim],['操控响应',pct(f.response/13),pct(b.response/13)],['操控响应',pct(f.response/13),pct(b.response/13)],['操控响应',pct(f.response/13),pct(b.response/13)],['操控响应',pct(f.response/13),pct(b.response/13)],['青羽威力',pct(f.wing),pct(b.wing)],['护送耐久',f.cargo,b.cargo]][focusMod];
  const status=skyPass?'天机坊 · '+(skyPass==='higher'?'下一层':forgeCamp().name)+'　云上解谜':
   ready()?(guildFlight(job)?jobs[job].name+' · '+jobs[job].legs[errand.leg||0].name+'起飞':(job?jobs[job].name:names[chosenChapter])+'　·　准予起飞'):errand?'地面任务尚未完成':'请先向城内队伍接取委托';
  $('panel').innerHTML=`<div class="hangar"><button class="icon" id="close" aria-label="关闭">${icon('M5 5 19 19 M5 19 19 5')}</button>
  <div class="garageTitle">${towns[city].name} · 御风阁 <span>◈　${ship.money} 银铢</span></div>
  <div class="display"><div><canvas width="920" height="414" id="previewRide"></canvas><div class="model">${rideName(chosen)}　Lv.${level}　<small>${bonus}</small></div></div>
  <div class="specs">${line('沈砚气血',f.hull,b.hull)+line('飞墨威力',pct(f.power),pct(b.power))+line('技能效果',pct(f.skill),pct(b.skill))+line('招式冷却',f.cooldown+'s',b.cooldown+'s')+line(...extra)}</div></div>
- <div class="strip">${rides.map((r,i)=>'<button data-ride="'+i+'" class="'+(i===chosen?'current':i>stage?'future':'')+'" title="'+rideName(i)+'" aria-pressed="'+(i===chosen)+'" '+(i>stage?'disabled':'')+'><canvas width="238" height="98" id="model'+i+'"></canvas><span>'+r.name+' · '+(i>stage?(i*3)+'级':r.style)+'</span></button>').join('')}</div>
- <div class="modTitle">${!canSave?'浏览器未允许存档，本次进度仅在当前页面保留。':message||(max?'七式已齐　·　点击上方图案切换':ship.money<price()?'选一项强化　·　还差 '+(price()-ship.money)+' 银铢':'每次升级提升基础属性，再任选一项专长')}</div>
+ <div class="strip flightStrip">${formOrder.map(i=>'<button data-ride="'+i+'" class="'+(i===chosen?'current':!unlockedForm(i)?'future':'')+'" title="'+rideName(i)+'" aria-pressed="'+(i===chosen)+'" '+(!unlockedForm(i)?'disabled':'')+'><canvas width="238" height="98" id="model'+i+'"></canvas><span>'+(i>=firstJet?rides[i].name:i>stage?rides[i].style+' '+(i*3)+'级':rides[i].style)+'</span></button>').join('')}</div>
+ <div class="modTitle">${!canSave?'浏览器未允许存档，本次进度仅在当前页面保留。':message||((rides[chosen].hint||'飞过后化机，墨迹留在空中挡弹')+'　·　V 快切　X 选形')}</div>
  <div class="mods">${mods.map((label,i)=>'<button data-tune="'+i+'" aria-pressed="'+(i===focusMod)+'">'+label+' × '+ship.tune[i]+'<small>'+benefits[i]+'</small></button>').join('')}</div>
  <div class="buy"><button id="upgrade" ${max||ship.money<price()?'disabled':''}>${max?'已满级':'升级 · '+price()+' 银铢'}</button><div>${status}</div><button class="stroke" id="launch" ${skyPass||ready()?'':'disabled'}>整备起飞</button></div>
  </div>`;
@@ -63,7 +66,7 @@ function garage(message='',departure=null){
 function upgrade(){
  if(overlay!=='garage'||rank()>=maxRank||ship.money<price()||forge&&forge.t<.85)return;
  let old=currentRide(),previous=tier();ship.money-=price();ship.tune[focusMod]++;
- if(tier()!==previous)delete ship.ride;
+ if(tier()!==previous&&ship.mount)delete ship.ride;
  saveShip();updateWallet();
  forge={old,t:0,mod:focusMod};
  for(let [i,f] of [392,523,660,784,1046].entries())tone(f,.63,.061,f,'sine',i*.12);
@@ -84,7 +87,7 @@ function paintGarage(dt){
   ellipse(x,y,2,2,'#ffe594b5',0,g)
  }
  g.save();g.shadowBlur=27;g.shadowColor='#0e0706bf';
- modelArt(g,shown,468,203+lift-28*strength,668*(1+.06*strength),344);g.restore();
+ modelArt(g,shown,493,203+lift-28*strength,668*(1+.06*strength),344,previewTime,.17+strength*.42);g.restore();
  if(forge){
   let color=change?'#ffda68':'#a9fcff';
   g.save();g.translate(466,200);g.globalAlpha=Math.min(1,2-t);

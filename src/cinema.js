@@ -13,7 +13,7 @@ function flightScene(out,skyRoute=null){
  // 借起飞的几秒预读下一幕。跳过动画也可以直接用已加载的原图。
  changeArtScene();
  const ride=rides[currentRide()].art;
- warmArt('apron',ride,ride+'Ride','windQingRide','townQing','shenFaces');
+ warmArt('apron',ride,formSheet(currentRide()),'windQingRide','townQing','shenFaces');
  if(skyRoute){
   if(out)warmArt('tianCloud','tianPalaces','bizprops');
   else warmTown()
@@ -74,7 +74,7 @@ function drawCinema(){
   ctx.save();ctx.globalAlpha=out?ramp(.19,.32):1;
   if(!inkFX.reduced&&speed>.02&&inkFX.begin()){
    const q=inkFX,lo=rides[currentRide()].ink;
-   const tip=point(x-w*.27,y+12-w*pitch*.28),trail=873*speed;
+   const tip=cinemaWake(currentRide(),x,y,w,pitch),trail=873*speed;
    const mid=point(tip.x-trail*.51,tip.y+(out?114:-63)*rise);
    const from=point(tip.x-trail,tip.y+(out?382:-122)*rise);
    q.stroke(from,mid,tip,82*speed,lo,'#ffcb76',.89,t,8,.62);
@@ -91,7 +91,7 @@ function drawCinema(){
    q.flush()
   }
   ctx.save();ctx.translate(x,y);ctx.rotate(pitch);
-  modelArt(ctx,currentRide(),0,0,w,w*.55);
+  modelArt(ctx,currentRide(),0,0,w,w*.55,t,speed);
   ctx.restore();
   ctx.restore();
   for(let i=0;i<45;i++){

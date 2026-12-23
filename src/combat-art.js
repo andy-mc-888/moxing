@@ -37,20 +37,17 @@ function inkArc(a,b,t,seed,strength=1){
 }
 // 御风时沿真正的飞行历史采样，不把掉头前后的轨迹接成一条折线。
 function flyingBrush(p){
- const tail=p.trail,dir=p.dir,boost=p.dash>craft.dash-.38,q=inkFX;
- let n=0;while(n<tail.length&&tail[n].dir===dir)n++;
- if(n<2)return;
- const [lo,lit]=spiritInk[p.element];
- function tip(i){
-  const a=tail[i],t=elapsed-a.time;
-  return point(a.x-t*(boost?775:552)*dir,a.y+Math.sin(a.time*7)*t*37)
- }
- const a=tip(n-1),m=tip(n>>1),c=point(p.x-42*dir,riderHeight()+17-p.pitch*42);
+ const form=rides[p.flight.index],tail=wakePoints(p);
+ if(tail.length<3)return;
+ const q=inkFX,jet=!!form.nozzles,boost=jetRush(p),dir=p.dir;
+ const [lo,lit]=jet?[form.ink,form.light]:spiritInk[p.element];
+ const a=tail.at(-1),m=tail[tail.length>>1],c=tail[0];
  const b=point(2*m.x-(a.x+c.x)*.5,2*m.y-(a.y+c.y)*.5);
- const size=boost?39:19;
- q.stroke(a,b,c,size,rides[currentRide()].ink,'#e0ad78',.86,elapsed,21,.1);
- q.stroke(flowPt(a,0,16),flowPt(b,0,-8),flowPt(c,0,7),size*.56,lo,lit,.89,elapsed,9);
- q.stroke(flowPt(a,0,-9),flowPt(b,0,14),c,size*.17,'#ffb762','#fffacf',.83,elapsed,13);
+ const size=(jet?24+7*p.flight.throttle:18)+boost*18;
+ const wave=Math.sin(elapsed*6)*8;
+ q.stroke(a,b,c,size,form.ink,jet?lit:'#e0ad78',.86,elapsed,21,.25);
+ q.stroke(flowPt(a,0,16+wave),flowPt(b,0,-12-wave),c,size*.52,lo,lit,.83,elapsed,9);
+ q.stroke(flowPt(a,0,-9),flowPt(b,0,14+wave),c,size*.16,'#ffb762','#fffacf',.81,elapsed,13);
  if(!q.reduced){
   const now=elapsed*1.8;
   for(let j=0;j<2;j++){
@@ -105,6 +102,7 @@ function sealingInk(s){
 function airBrushwork(){
  if(!inkFX.begin())return;
  flyingBrush(hero);
+ jetLight(hero);
  for(let b of bolts)missileArt(b);
  if(!lightPlay.active)for(let m of mobs)if(m.burn>0)inkFX.fire(m.x,m.y+38,m.boss?86:43,117,m.age,'#d52c0d',sat(m.burn*3));
  if(hero.cd>.045){

@@ -46,10 +46,10 @@ body:has(#menu:not([hidden])) #back{filter:blur(20px) brightness(.55)}
 #coverNav [aria-current=true]::before{width:34px;height:12px;background:var(--red) center/100% 100% no-repeat;transform:rotate(-6deg);border-radius:0;opacity:1}
 #coverNav svg{width:20px;height:20px;stroke-width:2.5}
 #windBtn{color:#972d1c}
-#rides{position:absolute;left:499px;top:6px;display:flex;gap:7px}
-#rides button{width:108px;height:86px;display:flex;flex-direction:column;gap:1px;font:19px brush;color:#ffeed1;text-shadow:1px 2px 2px #211305;border:1px solid transparent}
+#rides{position:absolute;left:478px;top:6px;display:flex;gap:3px}
+#rides button{width:82px;height:89px;display:flex;flex-direction:column;gap:1px;font:19px brush;color:#ffeed1;text-shadow:1px 2px 2px #211305;border:1px solid transparent}
 #rides button[aria-pressed=true]{border-color:#f6cd84;color:#fff3d2;background:#952d19;box-shadow:inset 0 0 0 3px #942910,inset 0 0 0 4px #e6a356}
-#rides canvas{width:96px;height:48px;filter:drop-shadow(1px 2px 2px #271807aa)}
+#rides canvas{width:80px;height:46px;filter:drop-shadow(1px 2px 2px #271807aa)}
 .links b{height:22px;width:1px;background:#64412688}
 #tools{position:absolute;right:40px;top:32px;display:flex;gap:16px}
 .icon{font-size:25px;width:54px;height:54px;border-radius:50%;background:#201e1bdb;color:#fbeaca;box-shadow:0 0 0 1px #38261b,inset 0 0 0 3px #211e19,inset 0 0 0 4px #cbb58a}
@@ -282,7 +282,7 @@ button:disabled{opacity:.56;pointer-events:none}
 <canvas id="logo" width="1290" height="622" aria-label="墨行 · 空战"></canvas>
 <div class="tagline"><i></i>长空泼墨　千里护航<i></i></div>
 <button class="stroke" id="start">启程</button>
-<div class="links trials"><button id="windBtn" aria-keyshortcuts="F">御风试飞<kbd>F</kbd></button><b></b><button id="artsBtn" aria-keyshortcuts="V" title="演示十八种绝学 (V)">十八式演招<kbd>V</kbd></button></div>
+<div class="links trials"><button id="windBtn" aria-keyshortcuts="F">战机试飞<kbd>F</kbd></button><b></b><button id="artsBtn" aria-keyshortcuts="V" title="演示十八种绝学 (V)">十八式演招<kbd>V</kbd></button></div>
 <div class="links"><button id="guideBtn"></button><b></b><button id="mapBtn"></button></div>
 <nav id="coverNav" aria-label="封面画卷"></nav>
 </section>

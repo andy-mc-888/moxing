@@ -125,7 +125,7 @@ async function exhibition(page){
   await page.keyboard.press('f')
   await page.evaluate(()=>{
     stepGame(.12)
-    check(mode==='fight'&&rehearsal?.index===0,'主界面 F 试飞')
+    check(mode==='fight'&&rehearsal&&currentRide()===firstJet,'主界面 F 以玄燕试飞')
   })
   await page.keyboard.press('Escape')
   await page.evaluate(()=>check(mode==='menu'&&!overlay&&!rehearsal,'按键返回主界面'))
@@ -253,7 +253,7 @@ async function flight(page){
   await page.keyboard.down('j')
   await page.evaluate(()=>{
     stepGame(.21)
-    check(hero.q&&hero.dash&&rehearsal.index===1&&visions.at(-1)?.k===1,'切换、惊蛰或冲刺')
+    check(hero.q&&hero.dash&&rehearsal&&currentRide()===0&&visions.at(-1)?.k===1,'切换、惊蛰或冲刺')
     check(bolts.length,'飞墨连射')
     dispatchEvent(new Event('blur'))
     const hp=hero.hp,cd=hero.q,t=visions.at(-1).age

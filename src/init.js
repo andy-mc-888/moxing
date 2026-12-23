@@ -2,7 +2,7 @@
 async function init(){
   $('stage').inert = true
   // 将第一屏的解码和其他资源的读取重叠。其余图集仍在封面或切场的空闲时间准备。
-  const firstPaint=new Set(location.hash==='#wind'?['field','windBrushRide','windBargeRide','windQingRide']:
+  const firstPaint=new Set(location.hash==='#wind'?['field','jetSwallow','windBrushRide','windBargeRide','windQingRide']:
     [...townAssets(),'flowCourt','stride9','skillIcons'])
   async function loadImage(image){
     const {asset:name,file} = image.dataset
@@ -36,7 +36,7 @@ async function init(){
   if(location.hash!=='#wind'){
     warmTown()
     warmArt('skillIcons','rideIcons','flowCourt','stride9','shenWard','fastPalm','veilPalm','ironFist',
-      'field','windBrushRide','windQingRide','windBargeRide','windCrowRide','shenFaces','townLu')
+      'field','jetSwallow','windBrushRide','windQingRide','windBargeRide','windCrowRide','shenFaces','townLu')
   }
   await imgs.cover.decode()
   document.body.style.setProperty('--paper','url('+imgs.cover.src+')')

@@ -198,6 +198,7 @@ function drawDepot(){
  let x=hangarDoor.x,active=ready()||hangarNear()||runner.dest?.action==='garage';
  ellipse(x,324,113,18,'#422e1c52');
  fitFigure('windGate',0,x,326,264,132);
+ modelArt(ctx,jetId(),x,295+Math.sin(clock*2)*2,78,34);
  for(let s of [-1,1])halo(x+s*50,281,19+Math.cos(clock*4)*3,'#ff922ad9');
  if(duel)return;
  sign(x,211,ready()?'御风阁 · 待命':'H　御风阁',188,active);

@@ -11,7 +11,8 @@ const lightPlay=(()=>{
  stageCanvas.id='lightTheatre';
  function prepare(){
   if(loading)return loading;
-  if(!inkFX.ready)return Promise.resolve(false);
+  // 双击多文件网页时，浏览器禁止把 file: 图片送入纹理。此时仍可用独立的墨迹着色器。
+  if(!inkFX.ready||location.protocol==='file:'&&imgs.field?.dataset.file)return Promise.resolve(false);
   loading=(async()=>{
    try{
     const actors=document.createElement('canvas');
@@ -574,6 +575,13 @@ const lightPlay=(()=>{
  function flight(){
   if(!running)return;
   const {element:k,cd}=hero;
+  const form=rides[hero.flight.index];
+  if(form.nozzles){
+   const boost=jetRush(hero),throttle=hero.flight.throttle;
+   const x=hero.flight.change?alpha(1-(elapsed-hero.flight.change.at)/.44):0;
+   const a=wakeSource(hero,form);
+   lamp(a.x,a.y,84+51*boost,form===jets[2]?jade:ember,.24+.28*throttle+.61*boost+.8*x,42,.35,.34)
+  }
   if(ult){
    const {age:t,x,y,dir}=ult,v=flowFade(t,2.38,.31,.41),c=elements[ult.k];
    mood(.57*v);

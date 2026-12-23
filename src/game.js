@@ -115,7 +115,7 @@ function panel(id){
  if(id==='guide'){
  title='招式谱';
  body=`<div id="guide">
- <div><h3><kbd>W A S D</kbd> 飞行 · 冲刺</h3>上下升降，左右加减速。空格冲刺闪避，保护挂着金帆的云舟。</div>
+ <div><h3><kbd>W A S D</kbd> 飞行 · 冲刺</h3>空格冲刺。V 往返战机与御风，X 暂停选形。4、5、6 直换玄燕、白虎、鲲鹏。</div>
  <div><h3><kbd>左键</kbd> 飞墨三连</h3>瞄准连射，第三击贯穿，青羽同时出招。按住 J 可自动瞄准最近的敌人。</div>
  <div><h3><kbd>右键</kbd> 凌空画封</h3>按住右键，围着敌人画圈再松开。圈内敌人定身，无法攻击，持续 5 秒。</div>
  <div><h3><kbd>右键</kbd> 落笔成墙</h3>按住右键横划或竖划，松开筑墙，拦住敌人与飞弹 5 秒。与封圈共用冷却。</div>
@@ -124,7 +124,7 @@ function panel(id){
  <footer><strong style="color:#b93419">一 · 火</strong>朱雀定空吐焰，连续灼烧目标周围的敌人。<br><strong style="color:#653bab">二 · 雷</strong>白虎逐敌奔袭，打断蓄力并眩晕。<br><strong style="color:#08798c">三 · 水</strong>青龙掀浪击退敌人，恢复沈砚气血和护送目标的耐久。</footer></div>`;
  }else if(rehearsal&&id==='pause'){
   title='试飞暂停';
-  body='<div id="results">点击上方图案或按 V 切换七式，按 J 迎敌。<br>试飞期间保留行囊和委托进度。</div><button class="stroke" id="primary">继续试飞</button><div class="links"><button id="learn">招式谱</button><b></b><button id="leave">退出试飞</button></div>'
+  body='<div id="results">点选上方十式，按 V 往返战机与御风，按 X 展开图谱。<br>试飞期间保留行囊和委托进度。</div><button class="stroke" id="primary">继续试飞</button><div class="links"><button id="learn">招式谱</button><b></b><button id="leave">退出试飞</button></div>'
  }else if(id==='map'){
  title='委托簿';body=directory()
  }else{
@@ -134,7 +134,7 @@ function panel(id){
  $('panel').innerHTML='<h2 class="orn"><i></i>'+title+'<i></i></h2>'+body+(close?'<button class="icon" id="close" aria-label="关闭">'+icon('M5 5 19 19 M5 19 19 5')+'</button>':'');
  $('shade').hidden=false;if(id==='map')showClients()
 }
-function dismiss(){if(overlay==='treasury'||overlay==='skyPause'){closePanel();return}
+function dismiss(){if(overlay==='forms'||overlay==='treasury'||overlay==='skyPause'){closePanel();return}
  if(overlay==='stall'){leaveStall();return}
  if(overlay==="jianghu"){closePanel();return}
  if(overlay==="duelPause"){closePanel();return}
@@ -157,6 +157,7 @@ $('panel').onclick=e=>{
   for(let row of document.querySelectorAll('[data-chapter]'))row.setAttribute('aria-pressed',+row.dataset.chapter===chosenChapter);
   $('pay').textContent=bounty(0,chosenChapter);$('difficulty').textContent=difficulty(0,chosenChapter)
  }
+ else if(b.dataset.form!=null&&overlay==='forms'){closePanel();chooseRide(+b.dataset.form)}
  else if(b.dataset.ride!=null)equipRide(+b.dataset.ride);
  else if(b.dataset.tune!=null){focusMod=+b.dataset.tune;garage()}
  else if(b.id==='upgrade')upgrade();
@@ -191,12 +192,12 @@ $('audio').onclick=()=>{
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}}
 function prepareAircraft(i){
  changeArtScene();
- warmArt(rides[currentRide()].art+'Ride','windBargeRide','windQingRide','windCrowRide','windBatRide','skillIcons');
+ warmArt(formSheet(rehearsal?firstJet:departureForm()),'windBrushRide',...jets.map(r=>r.art),'windBargeRide','windQingRide','windCrowRide','windBatRide','skillIcons');
  if(!lightPlay.ready)warmArt('burst');
  warmSpirits();
  resetJourney();supplyCD=0;
  $('portNav').hidden=true;craft=flightStats();earned=0;unlocked=undefined;closePanel();ch=i;wave=0;route=0;kills=0;elapsed=0;travel=0;delay=1;banner='';bannerTime=shake=hurt=0;
- hero={x:622,y:403,vx:0,vy:0,pitch:0,wing:{x:487,y:497},trail:[],hp:craft.hull,max:craft.hull,element:0,ifr:0,cd:0,q:0,dash:0,drawing:0,combo:0,power:100,dir:1,step:0};
+ hero={x:622,y:403,vx:0,vy:0,pitch:0,wing:{x:487,y:497},flight:makeFlight(),trail:[],hp:craft.hull,max:craft.hull,element:0,ifr:0,cd:0,q:0,dash:0,drawing:0,combo:0,power:100,dir:1,step:0};
  cart={x:288,y:jobs[job].kind==='boat'?654:438,hp:craft.cargo,max:craft.cargo,ifr:0};
  mobs=[];bolts=[];fx=[];spawnList=[];wall=ult=null;mouse=point(1200,510);
 }
@@ -283,12 +284,13 @@ function attack(){
  if(dist(p,aim)<1)aim=point(p.x+p.dir,p.y);
  p.dir=aim.x<p.x?-1:1;p.combo=(p.combo+1)%3;p.cd=.175;
  function fire(from,ally){
-  // 近身目标可能已在笔锋内侧，出招点随距离收回，飞墨始终朝目标飞。
+  // 近身目标可能已在出招点内侧，随距离收回，让飞墨始终朝目标飞。
   const tip=windTip(ally),t=clamp((aim.x-from.x)*p.dir/(ally?85:138),0,1);
   const start=point(mix(from.x,tip.x,t),mix(from.y,tip.y,t)),v=unit(start,aim);
   bolts.push({x:start.x,y:start.y,vx:v.x*1180,vy:v.y*1180,k,ally,heavy:!ally&&!p.combo,hit:new Set(),life:1.7,aim:m===aim?aim:null});
  }
  fire(p,false);if(!p.combo)fire(p.wing,true);
+ swallowPair(p,m===aim?m:null);
  tone(540+90*k,.115,.033,119,'triangle')
 }
 function switchTo(i){hero.element=i;tone([392,494,587][i],.36);effect('ring',hero.x,hero.y,tones[i],.4,110)}
@@ -305,13 +307,15 @@ function dash(){
  let p=hero;if(p.dash>0||ult)return;
  let v=motion();if(!v.x&&!v.y)v=unit(p,mouse);
  const trail=inkFX.ready&&effect('swish',p.x,p.y,p.element,.39);
+ const start=point(p.x,p.y);
  p.ifr=.58;p.dash=craft.dash;p.trail=[];tone(280,.19,.06,60,'triangle');
  for(let i=0;i<8;i++){
-  if(!trail||i%3===0)effect('ghost',p.x,p.y,ink,.13+i*.025,0,p.dir);
+  if(!trail||i%3===0)effect('ghost',p.x,p.y,ink,.13+i*.025,0,p.dir).form=p.flight.index;
   if(!trail)particle(p.x,p.y,ink,3);
   p.x=clamp(p.x+v.x*29,96,1504);p.y=clamp(p.y+v.y*29,160,712)
  }
  if(trail)trail.nodes=[point(p.x,p.y)]
+ flightDash(p,start)
 }
 function flood(){
  if(ult)return;
@@ -477,12 +481,13 @@ function updateEnemy(m,dt){
 function updateBolt(b,dt){
  if(b.orb!=null)spellBolt(b,dt);
  b.life-=dt;
- if(b.aim&&b.aim.hp>0){
+ if(b.swallow)guideSwallow(b,dt);
+ else if(b.aim&&b.aim.hp>0){
   let v=unit(b,b.aim);b.vx=v.x*1100;b.vy=v.y*1100
  }
  let a=point(b.x,b.y);b.x+=dt*b.vx;b.y+=dt*b.vy;
  if(b.enemy){
-  if(blocked(a,b,6)){particle(b.x,b.y,ink,15);b.life=0;return}
+  if(blocked(a,b,6)||flightBlock(b)){particle(b.x,b.y,ink,15);b.life=0;return}
   for(let o of sky?[hero]:[hero,cart,secondPlane()]){
    if(nearSegment(o,a,b)<(o===hero?35:o===cart?52:40)){strike(o===hero?hero:cart,b.damage);b.life=0;break}
   }
@@ -493,8 +498,8 @@ function updateBolt(b,dt){
    const puff=effect('impact',b.x,b.y,b.k,.34,b.heavy?107:65);
    puff.angle=Math.atan2(b.vy,b.vx);puff.seed=b.x%11
   }
-  b.hit.add(m);b.aim=null;hurtMob(m,Math.round((b.ally?10*craft.wing:b.heavy?20:12)*craft.power),b.k,b.ally?1:3);
-  if(b.k===1){
+  b.hit.add(m);b.aim=null;hurtMob(m,Math.round((b.swallow?6:b.ally?10*craft.wing:b.heavy?20:12)*craft.power),b.k,b.ally||b.swallow?1:3);
+  if(b.k===1&&!b.swallow){
    let other=mobs.find(n=>n!==m&&n.hp>0&&dist(n,m)<295);
    if(other){lightning(m,other);hurtMob(other,Math.round(11*craft.power),1)}
   }
@@ -533,7 +538,7 @@ function update(dt){
 
  if(!ult){
   let v=sky?forgeHeading():motion(),blend=1-Math.exp(-craft.response*dt);
-  let speed=craft.speed*(v.boost||1);
+  let speed=craft.speed*(v.boost||1)*(rides[p.flight.index].speed||1);
   p.vx=mix(p.vx,v.x*475*speed,blend);p.vy=mix(p.vy,v.y*440*speed,blend);
   p.x=clamp(p.x+p.vx*dt,96,1504);p.y=clamp(p.y+p.vy*dt,160,712);
   p.pitch=mix(p.pitch,p.vy*.0007,blend);
@@ -543,10 +548,7 @@ function update(dt){
  let wing=p.wing;
  wing.x=mix(wing.x,clamp(p.x-132*p.dir,52,1548),1-Math.exp(-7*dt));
  wing.y=mix(wing.y,p.y+(p.y>586?-76:76)+Math.sin(elapsed*4)*9,1-Math.exp(-7*dt));
- if(!p.trail.length||elapsed-p.trail[0].time>.022){
-  p.trail.unshift({x:p.x-55*p.dir,y:p.y-p.pitch*55+17,time:elapsed,dir:p.dir});
-  if(p.trail.length>22)p.trail.pop()
- }
+ updateFlight(p,dt);
  if(sky){tickSkyForge(dt);return}
  if(voyage){voyageStep(dt);if(mode!=='fight')return}
  else if(trial)updateTrial(dt);
@@ -581,7 +583,7 @@ function update(dt){
  }
 }
 function stepProjectiles(dt){
- for(let b of bolts)updateBolt(b,dt);
+ for(let b of bolts)if(b.life>0)updateBolt(b,dt);
  mobs=mobs.filter(m=>m.hp>0);bolts=bolts.filter(b=>b.life>0&&b.x>-80&&b.x<1710&&b.y>0&&b.y<900)
 }
 
@@ -614,7 +616,8 @@ function caravan(){
 function drawHero(){
  let p=hero,x=p.x,y=riderHeight(),k=p.element,c=tones[k],v=p.dir;
  let w=p.wing;
- if(!inkFX.ready)drawWake(p);
+ drawFlightInk(p);
+ if(!inkFX.ready)paintSlipstream(rides[p.flight.index],wakePoints(p),jetRush(p));
  if(guild.runes.some(n=>n)){
   let color=['#ff8834','#ffeab6','#4aeae0','#bc8bff'][guild.runes.indexOf(Math.max(...guild.runes))];
   for(let s of [-1,1]){
@@ -626,7 +629,7 @@ function drawHero(){
  }
  drawFlyer('windQingRide',w.x,w.y,wingSize,v,p.pitch*.52);
  ctx.save();if(p.ifr>.4)ctx.globalAlpha=.67;
- drawRider(x,y,riderSize,v,p.pitch,p.ifr>.54);
+ drawFlight(p);
  if(!inkFX.ready&&p.cd>.103){let tip=windTip();halo(tip.x,tip.y,25,c+'cc')}
  ctx.restore();
  if(mode==="fight"&&!sky&&!rehearsal&&elapsed<4&&y>330){
@@ -751,7 +754,7 @@ function effects(dt){
    let r=e.r*(1-t*t);ellipse(e.x,e.y,r,r*.67,e.c,t*13+1);ellipse(e.x,e.y,r*.92,r*.61,e.c,2)
   }else if(e.type==='arc'){
    ctx.shadowBlur=20;ctx.shadowColor='#9944ff';path(e.nodes,'#a35cff',12*t+2);path(e.nodes,'#fffcfd',5*t+1)
-  }else if(e.type==='ghost'){ctx.globalAlpha=t*.34;drawRider(e.x,e.y,riderSize,e.str,hero.pitch)}
+  }else if(e.type==='ghost'){ctx.globalAlpha=t*.34;drawForm(e.form,e.x,e.y,riderSize,e.str,hero.pitch,false)}
   ctx.restore();e.t-=dt
  }
  fx=fx.filter(e=>e.t>0)
@@ -832,6 +835,7 @@ function hud(){
 }
 function flightBar(){
  flightShelf();
+ flightSwitches();showFlightHint();
  if(!rehearsal)supplyHud();
  eventHud();if(voyage)voyageHud();
  if(joystick){
@@ -848,7 +852,7 @@ function render(dt){
  if(voyage)voyageSky();
  if(mode==='fight'){
   drawTrial();
-  if(visions.length||ult||bolts.length||fx.length||hero.cd>.039||mobs.some(m=>m.burn>0)){
+  if(visions.length||ult||bolts.length||fx.length||hero.cd>.039||hero.flight.change||mobs.some(m=>m.burn>0)){
    if(lightPlay.begin('air',elapsed))lightPlay.flight();
    else if(ult)splash()
   }
@@ -908,6 +912,7 @@ $('world').onpointerdown=e=>{
  if(mode!=='fight'||overlay||ult)return;
  e.preventDefault();tune();let pos=locate(e);
  if(sky&&e.button===0&&skyPointer(pos))return;
+ if(e.button===0&&formClick(pos))return;
  if(!rehearsal&&supplyClick(pos))return;
  if(e.pointerType==='touch'&&pos.x<225&&pos.y>545&&pos.y<767&&!pen){joystick={...pos,id:e.pointerId,dx:0,dy:0};$('world').setPointerCapture(e.pointerId);return}
  if(activePointer!=null)return;
@@ -976,10 +981,8 @@ onkeydown=e=>{
  }
  if(mode==='cinema'){if(['Escape','Enter','Space'].includes(code))endFilm();return}
  if(sky&&mode==='fight'&&!overlay&&skyKey(code))return;
- if(rehearsal&&!overlay){
-  if(code==='KeyV'){chooseRide((rehearsal.index+1)%rides.length);return}
-  if(code==='Escape'){home();return}
- }
+ if(flightKey(code))return;
+ if(rehearsal&&!overlay&&code==='Escape'){home();return}
  if(!overlay&&!rehearsal&&(duel||mode==='fight')&&useGood(code))return;
  if(duel&&!overlay){
   keys[code]=true;
@@ -1044,6 +1047,7 @@ function frame(now){
  if(overlay==='waymap')drawWayMap(dt);
  if(overlay==='stall'){clock+=dt;tickStore(dt);paintPort()}
  if(overlay==='garage')paintGarage(dt);
+ if(overlay==='forms'&&!inkFX.reduced)paintFormJets(dt);
  requestAnimationFrame(frame)
 }
 
