@@ -17,12 +17,14 @@
   "fastWalk": {
     "src": "qingyi-walk.gif",
     "max": 224,
-    "small": 147
+    "small": 147,
+    "loopFrames": 10
   },
   "ironWalk": {
     "src": "tiewan-walk.gif",
     "max": 240,
-    "small": 178
+    "small": 178,
+    "loopFrames": 11
   },
   "veilWalk": {
     "src": "ziying-walk.gif",

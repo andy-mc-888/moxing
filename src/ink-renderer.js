@@ -230,7 +230,10 @@ const inkFX=(()=>{
   late=sampleTime=0
  }
  function space(){
-  matrix=ctx.getTransform();scale=Math.hypot(matrix.a,matrix.b)
+  matrix=ctx.getTransform();
+  // 笔迹仍在逻辑画布上绘制，合成时再匹配城镇的像素密度。
+  if(ctx.canvas.width!==W)matrix.preMultiplySelf(new DOMMatrix().scale(W/ctx.canvas.width,H/ctx.canvas.height));
+  scale=Math.hypot(matrix.a,matrix.b)
  }
  function begin(){
   if(!program)return false;
@@ -251,7 +254,7 @@ const inkFX=(()=>{
    else gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,i===1?66:4,group.count)
   }
   ctx.save();ctx.resetTransform();ctx.globalAlpha=1;
-  ctx.drawImage(sheet,0,0,W,H);ctx.restore()
+  ctx.drawImage(sheet,0,0,ctx.canvas.width,ctx.canvas.height);ctx.restore()
  }
  const colors=new Map();
  function rgb(hex){

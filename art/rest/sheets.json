@@ -1,7 +1,7 @@
 {
   "restLu": {
     "src": "lu.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -14,11 +14,12 @@
       2,
       1
     ],
-    "hold": 2090
+    "hold": 2090,
+    "small": 118
   },
   "restJiang": {
     "src": "jiang.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -36,11 +37,12 @@
       13,
       14
     ],
-    "hold": 1020
+    "hold": 1020,
+    "small": 118
   },
   "restLin": {
     "src": "lin.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -51,11 +53,12 @@
       2,
       1
     ],
-    "hold": 1660
+    "hold": 1660,
+    "small": 118
   },
   "restSu": {
     "src": "su.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       1,
       2,
@@ -72,21 +75,24 @@
       13,
       14
     ],
-    "hold": 1410
+    "hold": 1410,
+    "small": 118
   },
   "restFang": {
     "src": "fang.gif",
-    "max": 118,
-    "hold": 1380
+    "max": 236,
+    "hold": 1380,
+    "small": 118
   },
   "restJing": {
     "src": "jing.gif",
-    "max": 118,
-    "hold": 2560
+    "max": 236,
+    "hold": 2560,
+    "small": 118
   },
   "restTie": {
     "src": "tie.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -105,16 +111,18 @@
       2,
       1
     ],
-    "hold": 1260
+    "hold": 1260,
+    "small": 118
   },
   "restXu": {
     "src": "xu.gif",
-    "max": 118,
-    "hold": 1810
+    "max": 236,
+    "hold": 1810,
+    "small": 118
   },
   "restBai": {
     "src": "bai.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -132,11 +140,12 @@
       13,
       14
     ],
-    "hold": 820
+    "hold": 820,
+    "small": 118
   },
   "restGu": {
     "src": "gu.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       1,
       2,
@@ -153,11 +162,12 @@
       13,
       14
     ],
-    "hold": 1960
+    "hold": 1960,
+    "small": 118
   },
   "restYan": {
     "src": "yan.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -172,11 +182,12 @@
       2,
       1
     ],
-    "hold": 1770
+    "hold": 1770,
+    "small": 118
   },
   "restYun": {
     "src": "yun.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -187,11 +198,12 @@
       2,
       1
     ],
-    "hold": 1080
+    "hold": 1080,
+    "small": 118
   },
   "restLuWork": {
     "src": "lu-work.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -210,11 +222,12 @@
       2,
       1
     ],
-    "hold": 2210
+    "hold": 2210,
+    "small": 118
   },
   "restFangWork": {
     "src": "fang-work.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       1,
       2,
@@ -232,11 +245,12 @@
       14,
       15
     ],
-    "hold": 1830
+    "hold": 1830,
+    "small": 118
   },
   "restTieWork": {
     "src": "tie-work.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -251,11 +265,12 @@
       10,
       11
     ],
-    "hold": 1870
+    "hold": 1870,
+    "small": 118
   },
   "restGuWork": {
     "src": "gu-work.gif",
-    "max": 118,
+    "max": 236,
     "take": [
       0,
       1,
@@ -272,6 +287,7 @@
       2,
       1
     ],
-    "hold": 2010
+    "hold": 2010,
+    "small": 118
   }
 }

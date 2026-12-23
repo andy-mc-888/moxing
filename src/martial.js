@@ -222,8 +222,7 @@ function schoolFighter(m,h){
   const u=sat(1-m.wind/m.totalWind);
   k=u<.78?Math.floor(u*5.12):Math.floor(4+(a.power-4)*(u-.78)/.22)
  }else if(walking){
-  const n=figures[a.walk].rects.length;
-  k=Math.floor(m.stride*n)%n
+  k=strideFrame(a.walk,m.stride)
  }else if(m.guard)k=3;
  fighterArt(a,m,h,m.dir,k,walking)
 }

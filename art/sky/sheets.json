@@ -66,7 +66,8 @@
   "skyBaizeFlight": {
     "src": "baize-move.gif",
     "max": 284,
-    "small": 157
+    "small": 157,
+    "loopFrames": 10
   },
   "skyEagleFlight": {
     "src": "eagle-move.gif",
@@ -205,6 +206,7 @@
   "skyCicadaFlight": {
     "src": "cicada-move.gif",
     "max": 314,
-    "small": 141
+    "small": 141,
+    "loopFrames": 11
   }
 }

@@ -19,8 +19,8 @@ function keeperInBattle(i,m,x,y,w,h){
   const last=figures[name].rects.length-1;
   const hit=i===1?10:i===5?7:Math.round(.5*last);
   k=m.attack>0?Math.round(mix(hit,last,1-m.attack/.27)):Math.round(hit*(1-m.wind/m.totalWind))
- }else if(flying)k=playFrame(name,clock);
- else if(m.moving||m.evade)k=Math.floor(m.stride%1*figures[name].rects.length);
+ }else if(flying)k=moveFrame(name,clock);
+ else if(m.moving||m.evade)k=strideFrame(name,m.stride);
  else{fitFigure(keeperSheet(i),1,x,y,w,h,m.dir);return}
  fitFigure(name,k,x,y,w*1.1,h*1.1,m.dir,keeperFeet[i])
 }

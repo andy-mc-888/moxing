@@ -173,6 +173,18 @@ async function packFrames(name,spec,{frames,ms}) {
     }
   }
   if(ms)result.ms=ms
+  if(spec.stride){
+    const poses=spec.stride
+    if(poses.length!==frames.length||poses[0][0]!==0||
+      poses.some((p,i)=>p.length!==3||!p.every(Number.isFinite)||p[0]>=1000||i>0&&p[0]<=poses[i-1][0]))
+      throw Error(name+' 行进相位或落点无效')
+    result.stride=poses
+  }
+  if(spec.loopFrames!=null){
+    const n=spec.loopFrames
+    if(!Number.isInteger(n)||n<2||!ms||n>ms.length)throw Error(name+' 循环范围无效')
+    result.loopFrames=n
+  }
   const {width,height,buffers}=arrange(tiles)
   await sharp({create:{width,height,channels:4,background:'#00000000'}})
     .composite(buffers).webp({quality:94,alphaQuality:100,smartSubsample:true,effort:5}).toFile(out+'/'+name+'.webp')

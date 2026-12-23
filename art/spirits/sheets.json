@@ -23,7 +23,8 @@
   "tigerRun": {
     "src": "tiger-move.gif",
     "max": 352,
-    "small": 193
+    "small": 193,
+    "loopFrames": 11
   },
   "vermilionFlight": {
     "src": "flame-move.gif",

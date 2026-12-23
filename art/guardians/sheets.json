@@ -54,7 +54,8 @@
   "masterFerryWalk": {
     "src": "ferry-walk.gif",
     "max": 187,
-    "small": 122
+    "small": 122,
+    "loopFrames": 11
   },
   "masterFerryHit": {
     "src": "ferry-hit.gif",
@@ -64,7 +65,8 @@
   "masterSpringWalk": {
     "src": "spring-walk.gif",
     "max": 187,
-    "small": 122
+    "small": 122,
+    "loopFrames": 11
   },
   "masterSpringHit": {
     "src": "spring-hit.gif",

@@ -325,6 +325,7 @@ function drawMarkers(){
  ellipse(x,y,8,8,'white');ellipse(x,y,6,6,red)
 }
 function paintPort(){
+ worldScale(duel?1:townScale);
  if(duel?.trail){paintRange(duel);return}
  let z=overlay==='stall'?1.25:outside?1:duel?.zoom||1.1;
  camera={z,x:clamp(runner.x-W*.5/z,0,(outside?worldW:W)-W/z),y:clamp(duel?.lookY??runner.y-H*.56/z,outside||duel?0:53,(outside?worldH:H)-H/z)};

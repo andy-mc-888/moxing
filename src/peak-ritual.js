@@ -10,6 +10,7 @@ const riteMottos=[
 ];
 const peakEase=t=>{t=sat(t);return t*t*(3-2*t)};
 function peakScreen(page){
+ worldScale(1);
  closePanel();overlay=page;$('portNav').hidden=true;$('world').style.cursor='pointer'
 }
 function leavePeakScreen(){

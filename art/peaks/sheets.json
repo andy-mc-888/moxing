@@ -407,7 +407,8 @@
   "stride4": {
     "src": "luan-move.gif",
     "max": 450,
-    "small": 165
+    "small": 165,
+    "loopFrames": 13
   },
   "stride5": {
     "src": "kui-move.gif",

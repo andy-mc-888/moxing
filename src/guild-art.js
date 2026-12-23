@@ -3,7 +3,7 @@ const airGuardians=[11,'skyBaize','skyEagle','skySnake',3,'skyKite'];
 const forgeGuardians=['skyFrost','skySerpentine','skyFangs','skyScarlet','skyKing','skyCicada'];
 function skyFlight(id,seconds,width){
  const name=typeof id==='number'?keeperStride(id):id+'Flight';
- const k=playFrame(name,seconds);
+ const k=moveFrame(name,seconds);
  fitFigure(name,k,0,0,width,width,-1,.5)
 }
 function guildPicture(g,sheet,n,x,y,w,h,flip=1){

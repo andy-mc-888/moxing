@@ -24,9 +24,18 @@ const waves=[
  ['gwmmwa','wmgawgwm','Bmmawwmg']
 ];
 try{highest=clamp(+localStorage.getItem('moxingAirStage')||0,0,2);finished=localStorage.getItem('moxingAirEnd')==='1'}catch{}
+let townScale=1;
 function resize(){
  let s=Math.min(innerWidth/W,innerHeight/H);
  $('stage').style.transform='scale('+s+') translate(-50%,-50%)';
+ // 按屏幕实际覆盖的像素选择城镇画布，保持 16:9 和原有输入坐标。
+ townScale=Math.ceil(clamp(s*devicePixelRatio,1,navigator.deviceMemory<=4?1.25:2)*100)/100
+}
+function worldScale(scale){
+ const canvas=ctx.canvas;
+ if(canvas.width===Math.round(W*scale))return;
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ ctx.setTransform(scale,0,0,scale,0,0)
 }
 onresize=resize;resize();
 // 首次创建音频设备可能耗时上百毫秒。载入期间预备，等玩家操作才接入乐声。
@@ -843,6 +852,7 @@ function flightBar(){
  }
 }
 function render(dt){
+ if(mode!=='port')worldScale(1);
  ctx.clearRect(0,0,W,H);
  if(mode==='menu'){coverBook.turn(dt);foliage(true);return}
  if(mode==='port'){paintPort();return}
