@@ -1,6 +1,7 @@
 {
   "shenIdle": {
     "src": "idle.gif",
+    "nearLossless": 60,
     "max": 256,
     "small": 128
   },
@@ -26,6 +27,7 @@
   },
   "shenRun": {
     "src": "dash.gif",
+    "nearLossless": 60,
     "max": 240,
     "small": 120,
     "stride": [
@@ -56,6 +58,7 @@
   },
   "shenAway": {
     "src": "away.gif",
+    "nearLossless": 60,
     "max": 246,
     "small": 123,
     "take": [
@@ -71,6 +74,7 @@
   },
   "shenToward": {
     "src": "toward.gif",
+    "nearLossless": 60,
     "max": 246,
     "small": 123
   },

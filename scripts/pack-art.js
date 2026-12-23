@@ -196,8 +196,12 @@ async function packFrames(name,spec,{frames,ms}) {
     result.loopFrames=n
   }
   const {width,height,buffers}=arrange(tiles)
+  // 小图的发带、袖口只有一两像素宽。有损 WebP 的色度抽样会把红色混到相邻的透明边和墨线上。
+  const encoding=spec.nearLossless
+    ? {nearLossless:true,quality:spec.nearLossless,effort:5}
+    : {quality:94,alphaQuality:100,smartSubsample:true,effort:5}
   await sharp({create:{width,height,channels:4,background:'#00000000'}})
-    .composite(buffers).webp({quality:94,alphaQuality:100,smartSubsample:true,effort:5}).toFile(out+'/'+name+'.webp')
+    .composite(buffers).webp(encoding).toFile(out+'/'+name+'.webp')
   return result
 }
 // 整本传承谱同屏用到十八枚头像。直接从原画取同一格，打开时只需解码一张小图。
