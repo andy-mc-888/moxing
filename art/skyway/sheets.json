@@ -1,0 +1,36 @@
+{
+  "windQingRide": {
+    "src": "qing-move.gif",
+    "max": 287,
+    "small": 112
+  },
+  "windBargeRide": {
+    "src": "barge-move.gif",
+    "max": 302,
+    "small": 157
+  },
+  "windCrowRide": {
+    "src": "crow-move.gif",
+    "max": 232,
+    "small": 142
+  },
+  "windBatRide": {
+    "src": "bat-move.gif",
+    "max": 236,
+    "small": 148
+  },
+  "windTortoiseRide": {
+    "src": "tortoise-move.gif",
+    "max": 297,
+    "small": 195
+  },
+  "windCitadelRide": {
+    "src": "citadel-move.gif",
+    "max": 312
+  },
+  "windGate": {
+    "src": "gate.png",
+    "max": 608,
+    "small": 289
+  }
+}
