@@ -4,8 +4,7 @@ const fs=require('node:fs')
 const path=require('node:path')
 const sharp=require('sharp')
 
-async function preview(dir,frames,lift,out){
-  // 保留同一标尺。所有画格按公共支点留边，避免每格裁到不同的中心。
+function layout(frames,lift,out){
   const unit=384
   let elapsed=0,ticks=0
   const plan=frames.map(([file,left,top,width,height,x,y,k,ms,face=1],i)=>{
@@ -18,9 +17,19 @@ async function preview(dir,frames,lift,out){
     ticks=end
     return {file,rect:{left,top,width,height},w,h,ax,ay,delay,face}
   })
-  const max=fn=>Math.max(0,...plan.map(fn))+4
+  return {out,plan,ticks}
+}
+
+// 同一角色本批 GIF 共用画布和支点。在等宽预览中切换文件也保留真实比例。
+function bounds(clips){
+  const all=clips.flatMap(c=>c.plan)
+  const max=fn=>Math.max(0,...all.map(fn))+4
   const ox=max(f=>f.ax),oy=max(f=>f.ay)
   const width=ox+max(f=>f.w-f.ax),pageHeight=oy+max(f=>f.h-f.ay)
+  return {ox,oy,width,pageHeight}
+}
+
+async function preview(dir,{out,plan,ticks},{ox,oy,width,pageHeight}){
   const height=pageHeight*plan.length,delay=plan.map(f=>f.delay)
   const layers=[]
   for(const [i,f] of plan.entries()){
@@ -33,7 +42,8 @@ async function preview(dir,frames,lift,out){
     .composite(layers).raw().toBuffer()
   const result=await sharp(pixels,{raw}).gif({delay,loop:0,keepDuplicateFrames:true,dither:.35}).toBuffer()
   const m=await sharp(result,{animated:true}).metadata()
-  if(m.pages!==plan.length||!delay.every((d,i)=>m.delay[i]===d))throw Error(out+' 导出格数或时长不匹配')
+  if(m.width!==width||m.pageHeight!==pageHeight||m.pages!==plan.length||!delay.every((d,i)=>m.delay[i]===d))
+    throw Error(out+' 导出尺寸、格数或时长不匹配')
   fs.writeFileSync(out,result)
   console.log(out+' · '+m.pages+' 格 · '+ticks*10+' ms')
 }
@@ -42,10 +52,13 @@ module.exports=async function previews(root,jobs){
   for(const [i,job] of jobs.entries()){
     const dir=path.join(root,'role'+(i+1))
     const actor=JSON.parse(fs.readFileSync(path.join(dir,'rig.json'),'utf8'))
-    for(const key of Object.keys(actor.hd)){
-      const frames=actor.hd[key]
-      if(!job[key]||frames.length<2||key==='stand')continue
-      await preview(dir,frames,key==='act'?actor.lift:null,path.join(dir,key+'.gif'))
+    const clips=[]
+    for(const [key,frames] of Object.entries(actor.hd)){
+      const reference=key==='idle'&&(job.jog||job.sprint||job.sprintFront||job.sprintBack)
+      if((!job[key]&&!reference)||frames.length<2||key==='stand')continue
+      clips.push(layout(frames,key==='act'?actor.lift:null,path.join(dir,key+'.gif')))
     }
+    const box=bounds(clips)
+    for(const clip of clips)await preview(dir,clip,box)
   }
 }
