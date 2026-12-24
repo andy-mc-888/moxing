@@ -182,10 +182,17 @@ function createPair(a,mode='new'){
           const i=entrance.key==='move'?entry.fromMove?.[entrance.k]:null
           if(i!=null){key='move';k=i}
           else if(entrance.key==='jog'||entrance.key==='sprint'){
-            // 收步仍留在入招所用的跑姿里，避免闪回小图。保留原来的命中时刻。
+            // 用入招前的步相加上已走出的路程。急收步到落脚时停止推进，
+            // 避免身体已经开始蓄力，前脚还往下一次腾空迈。
             const strip=a.hd[entrance.key]
             key=entrance.key
-            k=(entrance.k+1)%strip.length
+            if(entry.followStride){
+              const stride=(key==='jog'?a.jogStride:a.sprintStride)||a.stride
+              const phase=entrance.phase
+              const plant=(Math.floor(phase*2)+1)/2
+              const at=Math.min(plant,phase+Math.max(0,step)/stride)
+              k=expose(strip,at*total(strip),true).k
+            }else k=(entrance.k+1)%strip.length
           }
           else k=entry.k
           join='接招'

@@ -27,6 +27,7 @@ nav{border:var(--line);padding:3px;gap:3px;border-radius:10px;background:#0002}
 nav button{font:600 18px var(--serif);border:0;border-radius:6px;min-width:88px;padding:.55em 1.18em}
 .tools{gap:7px}
 .tools button{font-size:14px}
+#sameSize{color:var(--gilt);border-color:#e5be7b94}
 main{min-height:0;display:grid;position:relative;grid-template-columns:1fr 1fr;gap:2px;background:#695841;user-select:none}
 main.solo{grid-template-columns:1fr}
 main section{min-width:0;min-height:0;position:relative;overflow:hidden;background:#d1b996}
@@ -148,6 +149,43 @@ dialog button:hover{background:#365c54}
   #gallery button{padding:6px}
 }
 @media(max-width:460px){.name small{display:none}}
+#measure{width:min(1160px,96vw,148dvh);max-width:none;height:min(94dvh,63vw + 180px,930px);padding:0;border:0;background:var(--pine);color:var(--rice);box-shadow:0 18px 88px #001c19bb}
+#measure[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#measure .bar{display:flex;align-items:center;gap:12px;padding:10px 16px}
+#measure h2{margin:0 auto 0 0;font-size:21px}
+#measureExit{background:transparent;font-size:20px;line-height:1}
+#measureBody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr);gap:0 1px;background:#b69b74}
+#measureBody h3{grid-column:1/-1;background:var(--jade);margin:0;padding:5px 14px;color:var(--gilt);font-size:14px;font-weight:500}
+#measureBody>div{display:grid;grid-template-rows:auto minmax(0,1fr);background:#f6ebd4;color:#52432f;text-align:center}
+#measureBody>div>div{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:14px;background:#e9d9b9}
+#measureBody span{font-size:12px;color:#6a5037}
+#measureBody canvas{cursor:default;min-height:0}
+#measurePhase{min-width:0;height:32px}
+@media(max-width:900px){
+ header{display:grid;grid-template-columns:auto auto}
+ .tools{justify-self:end}
+ nav{grid-column:1/-1;grid-row:2;display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+ nav button{min-width:0;padding-inline:2px}
+}
+@media(max-width:560px){
+ #measure .bar{gap:6px;padding:8px}
+ #measure h2{font-size:17px}
+ #measureBody h3{padding:4px 8px;font-size:12px}
+ #measureBody>div>div{font-size:12px;padding:4px 6px}
+ #measureBody span{font-size:11px}
+ #measure button,#measure select{padding:6px}
+}
+@media(max-width:370px){
+ .tools button{padding-inline:4px}
+ nav button{font-size:12px}
+ .name .stamp{display:none}
+}
+@media(max-height:480px){
+ #measure .bar{padding:4px 10px}
+ #measure h2{font-size:17px}
+ #measureBody h3,#measureBody>div>div{padding:2px 8px;font-size:12px}
+ #measure button,#measure select{padding:4px 8px}
+}
 </style>
 </head>
 <body>
@@ -158,6 +196,7 @@ dialog button:hover{background:#365c54}
 <button id="zoom" title="切换近景、全景与常规镜头 (Z)">近看</button>
 <button id="guide" aria-pressed="false" title="落脚线与发力点 (L)">落脚线</button>
 <button id="sheet" title="逐格检查本次回放 (G)">逐格</button>
+<button id="sameSize" title="同一标尺比较两版姿势">同尺</button>
 <button id="help">说明</button>
 <button id="full" title="全屏" aria-label="全屏">⛶</button>
 </div>
@@ -207,6 +246,11 @@ dialog button:hover{background:#365c54}
 <div class="bar"><h2 id="sheetTitle">逐格检查</h2><button id="sheetLeft">原版逐帧</button><button id="sheetRight">程序带原画</button><button id="sheetExit" aria-label="关闭逐格检查">×</button></div>
 <div id="grid"></div>
 <div class="bar"><span class="count" id="sheetCount"></span><span>选一格回同屏</span><button id="earlier">前一页</button><button id="later">后一页</button></div>
+</dialog>
+<dialog id="measure" aria-labelledby="measureTitle">
+<div class="bar"><h2 id="measureTitle">同尺</h2><select id="measureView" aria-label="姿势与方向"></select><button id="measureExit" aria-label="关闭同尺对照">×</button></div>
+<div id="measureBody"></div>
+<div class="bar"><button id="measurePrev">上格</button><input id="measurePhase" type="range" min="0" max="1" value="0" aria-label="同步调整动作相位"><button id="measureNext">下格</button></div>
 </dialog>
 <dialog id="hints">
 <h2>云津港 · 原画试演</h2>

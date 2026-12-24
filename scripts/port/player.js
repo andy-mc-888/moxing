@@ -94,7 +94,7 @@ function choose(i){
   scene(route)
 }
 function startInput(action=false){
-  if(!ready||$('hints').open||$('gallery').open)return
+  if(!ready||document.querySelector('dialog[open]'))return
   if(!live())scene('live')
   if(action)pending=true
   cursor=frames.length-1;follow=true
@@ -132,6 +132,14 @@ function showPanel(p){
   }
   dirty=true
 }
+function drawPose(g,item,f,cx,cy,size){
+  const [file,sx,sy,sw,sh,ax,ay,scale,,orient=1]=item
+  const dir=f.dir*orient,k=scale*size,ox=cx+(f.dx||0)*size*dir,oy=cy-(f.lift||0)*size
+  g.save();g.translate(ox,oy);g.scale(dir,1);g.imageSmoothingQuality='medium'
+  g.drawImage(images[file],sx,sy,sw,sh,-ax*k,-ay*k,sw*k,sh*k)
+  g.restore()
+  return f.beak&&[ox+dir*(f.beak[0]-ax)*k,oy+(f.beak[1]-ay)*k]
+}
 function draw(p,f){
   if(p.node.hidden)return
   const {canvas,g,side}=p
@@ -142,15 +150,14 @@ function draw(p,f){
   }
   const air=actor.type==='wing', beast=actor.type==='paw'
   const factor=actor.size, near=zoom===1
-  const hh=near?.628:.475, ww=air?(near?.42:.335):beast?(near?.47:.38):near?.72:.56
+  // 跑兽腾空时尾巴离锚点最远。整段预留同一宽度，避免镜头随每帧收放。
+  const hh=near?.628:.475, ww=air?(near?.42:.335):beast?(near?.395:.34):near?.72:.56
   const framing=zoom===2?Math.min(w/1280,h/710):Math.min(h*(air?(near?.488:.395):hh)/H,w*ww/(H*factor))
   const z=Math.max(h/900,w/1600,framing)
   const size=H*factor*z
   const cx=limit(w*.5,(f.x-1600)*z+w,f.x*z)
   const cy=limit(h*.5+size*(air?-.055:beast?.345:near?.484:.445),(f.y-900)*z+h,f.y*z)
   const bank=actor[side],strip=bank[f.key],item=strip[f.k]
-  const [file,sx,sy,sw,sh,ax,ay,scale,,orient=1]=item
-  const dir=f.dir*orient,k=scale*size,ox=cx+(f.dx||0)*size*dir,oy=cy-(f.lift||0)*size
   g.setTransform(d,0,0,d,0,0)
   g.imageSmoothingEnabled=true
   g.imageSmoothingQuality='low'
@@ -176,10 +183,7 @@ function draw(p,f){
     g.strokeStyle='#a24429ba';g.beginPath();g.moveTo(cx,cy-size*.88);g.lineTo(cx,cy+10);g.stroke()
     g.restore()
   }
-  g.save();g.translate(ox,oy);g.scale(dir,1);g.imageSmoothingQuality='medium'
-  g.drawImage(images[file],sx,sy,sw,sh,-ax*k,-ay*k,sw*k,sh*k)
-  g.restore()
-  const point=f.beak&&[ox+dir*(f.beak[0]-ax)*k,oy+(f.beak[1]-ay)*k]
+  const point=drawPose(g,item,f,cx,cy,size)
   if(point&&flame&&extensions.breath)extensions.breath(g,f,point,size,w,h)
   if(point&&guide){
     const [x,y]=point
@@ -303,11 +307,12 @@ function connect(){
     else await document.exitFullscreen()
   }catch{$('full').hidden=true}}
   setupGallery()
+  setupMeasure()
   $('help').onclick=()=>{resumeAfterHelp=!paused;play(false);clearHeld();$('hints').showModal()}
   $('close').onclick=()=>$('hints').close()
   $('hints').onclose=()=>play(resumeAfterHelp)
   addEventListener('keydown',e=>{
-    if($('hints').open||$('gallery').open||e.ctrlKey||e.metaKey||e.altKey||!ready)return
+    if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||!ready)return
     const code=e.code, dir=keyDir[code]
     if(e.target.tagName==='SELECT'&&code.startsWith('Arrow'))return
     if(dir){
