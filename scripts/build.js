@@ -28,7 +28,7 @@ function resource(file) {
 
 // 游戏脚本共享全局作用域，按依赖顺序拼接，最后运行 init.js。
 const scripts = [
-  "game.js", "kui-audio.js", "cover.js", "ink-renderer.js", "spell-scene.js", "combat-art.js", "interface.js", "figures.js", "tasks.js", "roads.js",
+  "game.js", "kui-audio.js", "cover.js", "ink-renderer.js", "spell-scene.js", "combat-art.js", "interface.js", "figures.js", "shen-gait.js", "tasks.js", "roads.js",
   "port.js", "ground.js", "martial.js", "guild.js", "air-contracts.js",
   "air-voyage.js", "outposts.js", "inn.js", "elixirs.js", "herbs.js",
   "summit-layout.js", "trails.js", "summit-chart.js", "summit-art.js", "waypoints.js",
@@ -92,6 +92,8 @@ const art = {}
 for (const file of fs.readdirSync("assets/actors").filter(file => file.endsWith(".json")).sort()) {
   Object.assign(art, JSON.parse(read("assets/actors/" + file)))
 }
+// 旧的单步态原稿还可用于美术复查，正式游戏只打包沈砚的双步态。
+for (const key of ["shenRun", "shenAway", "shenToward"]) delete art[key]
 const files = {field: "skyfield", night: "skynight", town: "skytown", burst: "burst", flowCourt: "motion-art/court"}
 for (const name of images) files[name] = name
 for (const key of Object.keys(art)) files[key] = "actors/" + key

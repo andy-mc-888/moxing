@@ -1,4 +1,4 @@
-// 仓库内的对照起点。两边画同一动作，左用正式图集，右从原稿按现有取格规则排版。
+// 单步态时期的取格对照。正式双步态从 art/shen/gait 进入游戏。
 // 未验收的补绘由各自的本地目录提供。
 const fs = require('node:fs')
 const path = require('node:path')
@@ -20,7 +20,7 @@ async function sample(role, dir, {gif,cell}) {
     hd[key]=await gif(path.join(root,'art',category,src),dir,key+'.webp',{take,x,y,height,ms:ms||page.ms})
     if(old[key].length!==hd[key].length)throw Error('原稿取格已变化，请复核 '+name)
   }
-  const base={old,hd,size:1,type:'human',description:'正稿与同源原稿，同一动作和发力时刻。'}
+  const base={old,hd,size:1,type:'human',leftTitle:'旧单步态图集',rightTitle:'同源原稿',description:'取格复查。正式小跑与冲刺请在游戏里查看。'}
   await pair('idle','shenIdle',167/312,299/312,312/295)
   await pair('move','shenRun',.531,.959,.99)
   await pair('back','shenAway',.5,.975,1.015)

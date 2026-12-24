@@ -93,7 +93,7 @@ function landOnMountain(d,a){
  t.arrival={mark:a,p};
  t.goal=t.lastCheck=null;t.route=[];t.timer=0;
  d.effects=[];d.shock=0;d.banner=0;d.helper=null;
- Object.assign(runner,point(p.x,p.y),{dir:Math.sign(a.p.x-p.x)||1,step:0});
+ Object.assign(runner,point(p.x,p.y),{dir:Math.sign(a.p.x-p.x)||1});shenGait.reset();
  rangeTick(d,0);wayArrival(a,true);
  return true
 }

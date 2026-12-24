@@ -5,7 +5,7 @@ const qiInk=['#095866','#95fff1'],goldInk=['#952a0b','#ffd671'];
 function stepInk(h){
  const {x,y,step,stepX:dx,stepY:dy}=runner;
  if(!step||dx==null)return;
- const q=inkFX,run=keys.ShiftLeft||keys.ShiftRight;
+ const q=inkFX,run=shenGait.sprinting;
  const angle=Math.atan2(-dy,-dx),t=step*2;
  for(let i=0;i<2;i++){
   const n=Math.floor(t)-i,u=(t-n)*.68;

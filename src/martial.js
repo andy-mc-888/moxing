@@ -8,7 +8,7 @@ function startDuel(training=false,trip=null,entry=null){
  if(outside&&trip?.kind!==0||mode!=='port'||training&&errand)return;
  changeArtScene();
  warmArt('fastWalk','ironWalk','shenPunch','shenFaces','shenIdle','shenWard','toolsBag','skillIcons',
-  'shenPalm','shenKick','shenLeap','fastPalm','ironFist','shenRun','shenToward','shenAway');
+  'shenPalm','shenKick','shenLeap','fastPalm','ironFist',...shenGait.sheets);
  if(!trip)warmArt(towns[city].art,'windGate');
  if(equippedPeak())warmArt(keeperStride(equippedPeak().i));
  warmSpirits();
@@ -32,7 +32,7 @@ function exitDuel(){
  wayFlash=null;
  if(duel.trip){Object.assign(runner,duel.trip.returnPoint);outside=duel.trip.returnOutside}
  if(duel.trail){landTiles.clear();sparks=[]}
- resetInputs();duel=null;visions=[];closePanel();$('portNav').hidden=false;runner.step=0;townBackground()
+ resetInputs();duel=null;visions=[];closePanel();$('portNav').hidden=false;shenGait.reset();townBackground()
 }
 function duelMenu(lost=false){
  if(resolveBandit())return;
@@ -180,8 +180,8 @@ function tickDuel(dt){
   const x0=runner.x,y0=runner.y;
   pushMartial(runner,v,dt*speed);
   if(v.x&&!d.pose)runner.dir=Math.sign(v.x);
-  runnerStride(runner.x-x0,runner.y-y0,dt,128)
- }else runner.step=0;
+  shenGait.track(runner.x-x0,runner.y-y0,dt,128,!!sprint,d.trail?355:301)
+ }else if(shenGait.moving)shenGait.reset();
  if(d.pressed>=0||keys.KeyJ)martialAction(d.pressed>=0?d.pressed:0);
  if(d.palm&&(d.palm.t-=dt)<=0)palmContact(d);
  if(d.echo&&(d.echo.t-=dt)<=0){
@@ -255,7 +255,7 @@ function duelScene(){
     if(d.guard)halo(a.x,a.y-47,77,'#5de2d65a');
     let form=flowStance(d);
     if(d.inv&&!form&&!visions.length&&!d.riposte&&!inkFX.reduced&&Math.sin(clock*33)<0)ctx.globalAlpha=.78;
-    if(d.riposte>.29||!form&&(d.guard||d.pose||!a.step))drawMartialHero(d,a);
+    if(d.riposte>.29||!form&&(d.guard||d.pose||!shenGait.moving))drawMartialHero(d,a);
     else if(form)drawFlowHero(d.peakCast,form);
     else groundPerson(a,0,a.dir,128);
     if(d.guard)ellipse(a.x,a.y-54,77,79,'#b9f5e1ac',2);

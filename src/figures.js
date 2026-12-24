@@ -46,33 +46,9 @@ function playFrame(name,seconds,loop=true,count=figures[name].ms.length){
  for(let i=0;i<count;i++)if((t-=times[i])<0)return i;
  return count-1
 }
-// 行进的相位跟着实际移动距离走，碰墙时停止。大地图上保持能看清双脚交替的步频。
-function runnerStride(dx,dy,dt,height){
- const length=Math.hypot(dx,dy);
- if(length<.001){runner.step=0;return}
- runner.view=Math.abs(dy)>Math.abs(dx)*1.65?Math.sign(dy):0;
- runner.stepX=dx/length;runner.stepY=dy/length;
- runner.step+=Math.min(length/(height*1.62),dt*2.65)
-}
 function drawShen(a,facing,h){
- const {x,y,view,step}=a;
- if(step){
-  if(a===runner&&!duel&&!inkFX.reduced&&inkFX.begin()){stepInk(h);inkFX.flush()}
-  let name=view===-1?'shenAway':view===1?'shenToward':'shenRun';
-  if(view)drawFigure(name,strideFrame(name,step),x,y,h*1.015,1,.5,.975);
-  else{
-   // 按行进距离换姿势，整格校准身体中线和靴底，腾空帧保留离地量。
-   const poses=figures[name].stride,phase=step%1*1000;
-   let k=0;
-   while(k+1<poses.length&&phase>=poses[k+1][0])k++;
-   const [,dx,dy]=poses[k];
-   drawFigure(name,k,x,y,h*.99,facing,.531-dx/352,.959-dy/352)
-  }
- }else if(view&&!duel){
-  drawFigure('shenTurn',view<0?1:0,x,y,h,1,view<0?.51:.615)
- }else{
-  drawFigure('shenIdle',playFrame('shenIdle',clock),x,y,h*312/295,facing,167/312,299/312)
- }
+ if(a.step&&!duel&&!inkFX.reduced&&inkFX.begin()){stepInk(h);inkFX.flush()}
+ shenGait.draw(a.x,a.y,facing,h)
 }
 // 表情顺序与原画对应：招呼、专注、惊讶、忧虑、呼喊、欢笑。
 function shenPortrait(g,expression){

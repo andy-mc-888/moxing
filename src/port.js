@@ -30,9 +30,9 @@ function townBackground(){
  changeArtScene();
  if(!outside){
   warmTown();
-  warmArt('shenRun','shenToward','shenAway','shenTurn','shenFaces','keeperIcons','mountaltar',
+  warmArt(...shenGait.sheets,'shenFaces','keeperIcons','mountaltar',
    keeperSheet(equippedPeak()?.i??0),'mountrelic0','mountrelic1',...indices(city).map(i=>townsfolk[jobs[i].actor]))
- }else warmArt('realm','shenIdle','shenRun','shenTurn','shenAway','shenToward');
+ }else warmArt('realm','shenIdle',...shenGait.sheets);
  if(!outside&&!errand){
   let p=clearOfPost(runner);runner.x=p.x;runner.y=p.y
  }
@@ -45,12 +45,12 @@ function townBackground(){
 }
 function positionAt(p){
  wayFlash=null;
- runner.x=p.x;runner.y=p.y;runner.step=0;runner.dest=null;runner.dir=1;runner.view=0;
+ runner.x=p.x;runner.y=p.y;runner.dest=null;runner.dir=1;runner.view=0;shenGait.reset();
  townBackground()
 }
 function goPort(reset=false){
  voyage=null;sky=null;
- closePanel();mode='port';routeTo=null;runner.dest=null;runner.step=0;
+ closePanel();mode='port';routeTo=null;runner.dest=null;shenGait.reset();
  if(reset){outside=false;errand=null;positionAt(point(800,559));resumePrep();restoreWaymarks()}
  $('menu').hidden=$('pause').hidden=$('talk').hidden=true;
  $('portNav').hidden=false;$('world').style.cursor='pointer';
@@ -66,7 +66,7 @@ function enterTown(i,arrival=point(800,651)){
  try{localStorage.setItem(stateKey,city)}catch{}
  positionAt(arrival);tone(523,.4);lightWaymark(roadMarks[i])
 }
-function clearRoute(){marketRoute=null;seekGarage=false;runner.dest=null;routeTo=null;runner.step=0}
+function clearRoute(){marketRoute=null;seekGarage=false;runner.dest=null;routeTo=null;shenGait.reset()}
 function aimFor(p,action='stop',n=-1){
  let route=outside?roadPath(runner,p):plazaRoute(p);
  let first=route.shift();
@@ -105,7 +105,9 @@ function arrive(d){
  if(d.via?.length){
   Object.assign(d,d.via.shift());return
  }
- runner.step=0;runner.dest=null;
+ // 点击空地后由原地收步接回待机，切换场景则清除旧动量。
+ if(d.action!=='stop')shenGait.reset();
+ runner.dest=null;
  if(d.action==='leaveForMark'&&nearGate()){
   leaveTown();followRoadMark(roadMarks[d.n]);return
  }
@@ -168,13 +170,26 @@ function groundClick(p){
  }
  aimFor(dest)
 }
+function plazaStep(next){
+ for(let i of indices(city)){
+  let s=stops[i];
+  if(dist(s,next)<53){let n=unit(s,next);next=point(s.x+53*n.x,s.y+53*n.y)}
+ }
+ return onSquare(errand?next:clearOfPost(next))
+}
 function walk(dt){
  let a=runner,v=motion();
  if(v.x||v.y){marketRoute=null;a.dest=null;routeTo=null;seekGarage=false}
- let speed=(outside?425:260)*(keys.ShiftLeft||keys.ShiftRight||routeTo!=null||marketRoute!=null?1.78:1);
- let length=speed*dt*(errand?.carrying?.77:1);
+ const boost=!!(keys.ShiftLeft||keys.ShiftRight||routeTo!=null||marketRoute!=null);
+ const normal=(outside?425:260)*(errand?.carrying?.77:1);
+ let length=normal*(boost?1.78:1)*dt;
  if(!length)return;
- let next;
+ if(!outside&&!a.dest){
+  const x=a.x,y=a.y;
+  shenGait.walk(v,boost,dt,normal,plazaStep);
+  if(errand&&(a.x!==x||a.y!==y))collect();
+  return
+ }
  if(a.dest){
   let d=a.dest;
   while(dist(a,d)<=length){
@@ -187,22 +202,10 @@ function walk(dt){
    if(a.dest!==d)return
   }
   v=unit(a,d)
- }else if(!v.x&&!v.y){a.step=0;return}
- if(outside&&!a.dest)next=followRoad(v,length);
- else{
-  next=point(a.x+v.x*length,a.y+v.y*length);
-  if(!outside&&!a.dest){
-   for(let i of indices(city)){
-    let s=stops[i];
-    if(dist(s,next)<53){let n=unit(s,next);next=point(s.x+53*n.x,s.y+53*n.y)}
-   }
-   if(!errand)next=clearOfPost(next);
-   next=onSquare(next)
-  }
- }
- if(dist(a,next)<.001){a.step=0;return}
- if(Math.abs(next.x-a.x)>.1)a.dir=Math.sign(next.x-a.x);
- runnerStride(next.x-a.x,next.y-a.y,dt,outside?67:110);
+ }else if(!v.x&&!v.y){shenGait.track(0,0,dt,67,false,normal);return}
+ const next=outside&&!a.dest?followRoad(v,length):point(a.x+v.x*length,a.y+v.y*length);
+ shenGait.track(next.x-a.x,next.y-a.y,dt,outside?67:110,boost,normal);
+ if(dist(a,next)<.001)return;
  a.x=next.x;a.y=next.y;
  if(outside)checkWaymarks(roadMarks);
  if(errand)collect()

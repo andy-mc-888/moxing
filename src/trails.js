@@ -23,7 +23,7 @@ function startRange(d,entry=null){
  });
  sceneEdges('shancloud');
  if(entry&&landOnMountain(d,entry))return;
- Object.assign(runner,point(s.base.x,s.base.y));runner.step=0;
+ Object.assign(runner,point(s.base.x,s.base.y));shenGait.reset();
  guild.seen|=1;guild.waymarks[1]|=1;saveGuild();
  // 第一段引导走完整的盘山路。主动点山图时，再按当前位置计算捷径。
  d.trail.goal={p:s.peak,name:mountainNames[0]+'峰顶'};
