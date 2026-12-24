@@ -45,6 +45,7 @@ function prepareAudio(){
  try{
   const audio=new (window.AudioContext||window.webkitAudioContext)();
   silentAudio=audio;
+  prepareKui(audio);
   if(audio.state==='running')audio.suspend().catch(()=>{})
  }catch{} // 部分浏览器只允许在点击时创建，交给 tune 重试。
 }
@@ -54,6 +55,7 @@ function tune(){
   try{ac=silentAudio||new (window.AudioContext||window.webkitAudioContext)()}catch{return}
   silentAudio=null;
   ac.resume().catch(()=>{})
+  prepareKui(ac)
  }else if(ac.state==='suspended')ac.resume().catch(()=>{})
 }
 function tone(f,d=.2,v=.05,to=f,type='sine',wait=0){
@@ -106,7 +108,7 @@ function logo(){
   g.globalAlpha=rand(.1,.8);g.fillRect(rand(42,601),rand(25,300),rand(.4,2),rand(.4,1.7))
  }
 }
-function resetInputs(){hoverSeal=-1;if(duel)duel.pressed=-1;activePointer=null;pen=false;firing=false;drawing=null;joystick=null;keys={}}
+function resetInputs(){stopKui();hoverSeal=-1;if(duel)duel.pressed=-1;activePointer=null;pen=false;firing=false;drawing=null;joystick=null;keys={}}
 function home(){
  if(rehearsal)endRehearsal();
  voyage=null;sky=null;duel=null;errand=null;clearRoute();
@@ -196,7 +198,7 @@ $('mapBtn').onclick=()=>{tap();book()}
 $('pause').onclick=()=>{tap();panel('pause')}
 $('audio').onclick=()=>{
  sound=!sound;$('audio').innerHTML=icon(sound?soundIcon:'M3 9h4l5-5v16l-5-5H3z M16 9l6 6m-6 0 6-6');
- if(!sound)ac?.suspend();else tap()
+ if(!sound){stopKui();ac?.suspend()}else tap()
 }
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}}
 function prepareAircraft(i){

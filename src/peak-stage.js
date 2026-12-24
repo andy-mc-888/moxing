@@ -2,6 +2,8 @@
 const lightDemos=[[9,'烈火'],[5,'天雷'],[12,'水龙卷'],[16,'寒冰'],[17,'日蚀']];
 const flowRail={x:235,y:767,width:1130};
 function startFlowStage(i){
+ // 用下一式起势前的留白收掉上一轮的余雷。
+ stopKui(.045);
  changeArtScene();
  warmArt(keeperStride(i),flowMoves[flowStyles[i]].sheet,'flowCourt','fastPalm','veilPalm','ironFist','shenWard');
  if(!lightPlay.ready||peakBook.stage?.compare){
@@ -33,6 +35,7 @@ function flowScrub(e,down=false){
  const p=locate(e),{x,y,width}=flowRail;
  if(down){
   if(e.button!==0||Math.abs(p.y-y)>23||p.x<x-13||p.x>x+width+13)return false;
+  stopKui();
   s.seekId=e.pointerId;
   $('world').setPointerCapture(e.pointerId)
  }else if(s.seekId!==e.pointerId)return false;
@@ -65,6 +68,7 @@ function flowStageButtons(s){
 function flowStageKey(code){
  let s=peakBook.stage;
  if(code==='Escape'||code==='KeyV'){
+  stopKui();
   if(peakBook.fromMenu){peakBook=null;home();return}
   peakBook.stage=null;tickPeakBook(0);return
  }
@@ -77,7 +81,10 @@ function flowStageKey(code){
   return
  }
  if(code==='KeyS')s.rate=s.rate===1?.4:1;
- if(code==='KeyP')s.paused=!s.paused;
+ if(code==='KeyP'){
+  s.paused=!s.paused;
+  if(s.paused)stopKui()
+ }
  drawFlowStage(s)
 }
 function flowStageClick(p){

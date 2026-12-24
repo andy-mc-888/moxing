@@ -28,7 +28,7 @@ function resource(file) {
 
 // 游戏脚本共享全局作用域，按依赖顺序拼接，最后运行 init.js。
 const scripts = [
-  "game.js", "cover.js", "ink-renderer.js", "spell-scene.js", "combat-art.js", "interface.js", "figures.js", "tasks.js", "roads.js",
+  "game.js", "kui-audio.js", "cover.js", "ink-renderer.js", "spell-scene.js", "combat-art.js", "interface.js", "figures.js", "tasks.js", "roads.js",
   "port.js", "ground.js", "martial.js", "guild.js", "air-contracts.js",
   "air-voyage.js", "outposts.js", "inn.js", "elixirs.js", "herbs.js",
   "summit-layout.js", "trails.js", "summit-chart.js", "summit-art.js", "waypoints.js",
@@ -96,6 +96,10 @@ const files = {field: "skyfield", night: "skynight", town: "skytown", burst: "bu
 for (const name of images) files[name] = name
 for (const key of Object.keys(art)) files[key] = "actors/" + key
 page = page.replace("/*MOTION*/", () => JSON.stringify(art))
+// 四段短音随脚本缓存，单文件和网页版都能在首次按键前解码，不等网络补发击点。
+const kuiSounds = ["cast", "first", "second", "last"].map(part =>
+  fs.readFileSync("assets/sound/kui-" + part + ".mp3").toString("base64"))
+page = page.replace("[/*KUI-SOUNDS*/]", () => JSON.stringify(kuiSounds))
 if (web) {
   page = page.replace(/<style>([\s\S]*?)<\/style>/, (_, css) =>
     '<link rel="stylesheet" href="' + emit("game.css", css) + '">')
