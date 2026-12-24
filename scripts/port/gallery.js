@@ -2,6 +2,7 @@
 function setupGallery(){
   const dialog=$('gallery'),grid=$('grid'),pageSize=12
   const names={idle:'待机',move:'行进',cruise:'振翅',stand:'转身',front:'迎面',back:'背向',
+    jog:'小跑',jogStart:'小跑起步',jogStop:'小跑收步',sprint:'冲刺',sprintFront:'迎面冲刺',sprintBack:'背向冲刺',
     start:'起步',stop:'制动',turn:'转向',reverse:'转身',around:'转身',pivot:'落地转身',act:'出招',same:'出招'}
   let events=[],page=0,side=1,resume=false,now=0
   function chooseSide(index){

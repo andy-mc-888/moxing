@@ -43,6 +43,9 @@ async function candidateFrames(src, dir, grid, stem='candidate') {
   const cols=+parts[1],rows=+parts[2]
   const {width,height,hasAlpha,format,pages}=await sharp(src).metadata()
   assert(hasAlpha&&format==='png'&&!(pages>1)&&cols<=width&&rows<=height,'图集需要带透明通道的静态 PNG')
+  // 有些生成稿带 Alpha 通道，实际整张都有底色。
+  const {min,max}=(await sharp(src).stats()).channels.at(-1)
+  assert(min<=8&&max>128,src+' 未找到透明底或可见主体，请复核整张图集')
   fs.copyFileSync(src,path.join(dir,stem+'.png'))
   const x=i=>Math.round(width*i/cols),y=i=>Math.round(height*i/rows)
   return Array.from({length:cols*rows},(_,i)=>{
@@ -139,13 +142,24 @@ async function pack(dir) {
         cruise.every(k=>valid(k,actor.hd.cruise?.length))&&Number.isFinite(duration)&&duration>0,id+' 落地衔接错误')
     }
     if(actor.hd.front||actor.hd.back)assert(actor.hd.front?.length&&actor.hd.back?.length&&actor.hd.stand?.length===2,id+' 四向移动缺少正背面或站姿')
+    for(const key of ['jogStride','sprintStride'])if(actor[key]!=null){
+      assert(Number.isFinite(actor[key])&&actor[key]>0,id+' '+key+' 必须是正数')
+    }
+    for(const book of [actor.old,actor.hd]){
+      for(const key of ['jog','sprint','sprintFront','sprintBack','jogStart','jogStop'])if(book[key]){
+        const minimum=key==='jogStart'||key==='jogStop'?1:2
+        assert(actor.type!=='wing'&&book[key].length>=minimum,id+' '+key+' 需要至少 '+minimum+' 格陆地动作')
+        if(key==='sprintFront'||key==='sprintBack')assert(book.front&&book.back&&book.stand,id+' 纵向冲刺需提供普通正背向与站姿')
+      }
+    }
     for(const [key,book] of [['hits',act],['oldHits',actor.old.act]]){
       const points=actor[key]
       if(points)assert(Array.isArray(points)&&points.every((n,i)=>Number.isFinite(n)&&n>=0&&(!i||n>points[i-1])&&
         n<book.reduce((s,f)=>s+f[8],0)),id+' 发力时刻越界或次序有误')
     }
     actors.push({...actor,id})
-    console.log(actor.name, ...['old','hd'].map(s=>s+' '+['idle','move','act'].map(k=>actor[s][k].length).join('/')))
+    console.log(actor.name, ...['old','hd'].map(s=>s+' '+['idle','move','act'].map(k=>actor[s][k].length).join('/')),
+      ...['jog','sprint','sprintFront','sprintBack'].filter(k=>actor.hd[k]).map(k=>k+' '+actor.hd[k].length))
   }
   return {actors,images,port}
 }
@@ -166,7 +180,10 @@ async function build(dir, out=dest, extension='') {
 }
 
 async function main(args) {
+  const previews=args.at(-1)==='--gifs'
+  if(previews)args.pop()
   let [dir,folder,...options]=args
+  assert(!previews||dir==='--batch','--gifs 与 --batch 清单一起使用')
   if(!dir){
     dir=path.join(root,'dist/port-example')
     for(const role of roles){
@@ -192,6 +209,7 @@ async function main(args) {
     console.log('本地标注文件',path.join(dir,'rig.json'))
   }else assert(!folder,'用法 npm run art:port -- [目录 | --init 新目录 [--role 角色] [原稿 [列x行]]]')
   await build(path.resolve(dir))
+  if(previews)await require('./previews')(dir,read(folder))
 }
 module.exports={cell,gif,starter,build}
 if (require.main===module) main(process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1})

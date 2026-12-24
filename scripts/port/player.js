@@ -6,8 +6,8 @@ const panels=['left','right'].map((id,index)=>{
     step:node.querySelector('.foot b'),expand:node.querySelector('.expand')}
 })
 const images={}, keys=new Set(), speed=$('rate'), rail=$('seek'), scenes=$('script')
-const shortNames={idle:'待机',start:'起步',run:'跑动',reverse:'反向',turn:'转身',stop:'制动',act:'出招'}
-const titles={cancel:'出招反向',action:'出招回放',turn:'急停反向',route:'四向往返',chain:'连贯回放',live:'自由操控'}
+const shortNames={idle:'待机',start:'起步',jogStart:'起步',jogStop:'收步',run:'跑动',reverse:'反向',turn:'转身',stop:'制动',act:'出招'}
+const titles={pace:'跑步与冲刺',cancel:'出招反向',action:'出招回放',turn:'急停反向',route:'四向往返',chain:'连贯回放',live:'自由操控'}
 const keyDir={KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',ArrowLeft:'left',ArrowRight:'right',
   ArrowUp:'up',ArrowDown:'down',ShiftLeft:'boost',ShiftRight:'boost'}
 const set=(el,text)=>{if(el.textContent!==text)el.textContent=text}
@@ -16,7 +16,8 @@ let actor,frames=[],cursor=0,take,mode='new',route='chain',paused=false,zoom=0,g
 let pending=false,drag=null,focused=null,prior=0,carry=0,ready=false,resumeAfterHelp=false,dirty=true
 let historyStart=0,flame=true,otherTake,otherFrames=[]
 function nextMode(){
-  return mode==='new'?(actor.hd.same?.length?'same':'cruise'):'new'
+  if(mode!=='new')return 'new'
+  return actor.hd.same?.length?'same':actor.hd.cruise?.length?'cruise':mode
 }
 const live=()=>route==='live'
 const stance=()=>mode==='same'&&actor.hd.same?.length
@@ -28,8 +29,17 @@ function readCmd(){
 }
 function updateTitles(){
   const plain=actor.oldAction||actor.action
-  set(panels[0].note,plain)
-  set(panels[1].note,stance()?plain+' · 同源':mode==='cruise'?'原巡航接新招':actor.action)
+  set(panels[0].note,actor.leftNote||plain)
+  set(panels[1].note,actor.rightNote||(stance()?plain+' · 同源':mode==='cruise'?'原巡航接新招':actor.action))
+  for(const [j,txt] of [actor.leftTitle||'原版逐帧',actor.rightTitle||'程序带原画'].entries()){
+    set(panels[j].node.querySelector('strong'),txt)
+    set(j?$('sheetRight'):$('sheetLeft'),txt)
+    panels[j].canvas.setAttribute('aria-label',txt+'操作区域')
+    if(!focused){
+      panels[j].expand.title='单看'+txt
+      panels[j].expand.setAttribute('aria-label',panels[j].expand.title)
+    }
+  }
   set($('act').querySelector('span'),stance()?plain:actor.action)
   set($('mode'),actor.hd.same?.length?'同招对照':actor.preferCruise?'六格巡航':'原版巡航')
   $('flame').hidden=actor.type!=='wing'||!extensions.breath
@@ -78,6 +88,7 @@ function scene(id,autoplay=true){
 }
 function choose(i){
   actor=data.actors[i];mode=actor.preferCruise?'cruise':'new'
+  if(hasGaits(actor.hd)&&!ready)route='pace'
   for(const [n,button] of [...$('actors').children].entries())press(button,n===i)
   updateTitles()
   scene(route)
@@ -116,7 +127,7 @@ function showPanel(p){
   for(const q of panels){
     q.node.hidden=!!focused&&q!==focused
     set(q.expand,focused?'↙':'↗')
-    q.expand.title=focused?'恢复同屏':q===panels[0]?'单看原版':'单看程序带原画'
+    q.expand.title=focused?'恢复同屏':'单看'+q.node.querySelector('strong').textContent
     q.expand.setAttribute('aria-label',q.expand.title)
   }
   dirty=true
@@ -185,7 +196,13 @@ function draw(p,f){
   let name=shortNames[f.action]||f.action
   if(active)name=side==='old'||stance()?actor.oldAction||actor.action:actor.action
   else if(air)name=running?'巡航':'悬停'
-  else if(running)name=f.speed>(actor.speed||260)*1.23?'冲刺':actor.walk?'行走':'跑动'
+  else if(running){
+    const fast=f.speed>(actor.speed||260)*1.23
+    if(!hasGaits(bank))name=fast?'冲刺':actor.walk?'行走':'跑动'
+    else if(f.key.startsWith('sprint'))name='冲刺'
+    else if(f.key==='jog'||f.view&&bank.jog)name='小跑'
+    else name=fast?'加速跑':actor.walk?'行走':'跑动'
+  }
   set(p.label,name)
   const hit=active&&f.age>=0&&f.age<100
   const station=f.join||(active&&f.age===Infinity?'起势':active?'收势':(f.view===1?'迎面':f.view===-1?'背向':''))
@@ -200,7 +217,8 @@ function paint(){
   rail.max=Math.max(1,end);rail.value=cursor
   rail.style.setProperty('--pct',100*cursor/Math.max(1,end)+'%')
   set($('state'),live()&&!follow?'操作回看':titles[route])
-  set($('clock'),((historyStart+cursor)/hz).toFixed(2)+' / '+((historyStart+end)/hz).toFixed(2)+' s')
+  const length=live()?historyStart+end:frames.length
+  set($('clock'),((historyStart+cursor)/hz).toFixed(2)+' / '+(length/hz).toFixed(2)+' s')
   $('act').classList.toggle('on',frame[1].action==='act')
   dirty=false
 }
@@ -230,6 +248,7 @@ function tick(t){
 }
 function clearHeld(){keys.clear();drag=null;pending=false;prior=0;dirty=true}
 function connect(){
+  if(data.actors.some(a=>hasGaits(a.hd)))scenes.prepend(new Option('小跑与冲刺','pace'))
   for(const [i,a] of data.actors.entries()){
     const b=document.createElement('button');b.textContent=a.name;b.onclick=()=>choose(i)
     b.title=a.name+' · '+a.action+' ('+(i+1)+')';$('actors').appendChild(b)

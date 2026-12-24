@@ -1,7 +1,8 @@
 // 一个目录保存原稿和 jobs.json。反复改取格表可重做试演，不改播放器、不覆盖素材。
 const fs = require('node:fs')
 const path = require('node:path')
-const keys=['act','idle','move','start','stop','turn','front','back','stand','pivot']
+const keys=['act','idle','move','start','stop','turn','front','back','stand','pivot',
+  'jog','sprint','sprintFront','sprintBack','jogStart','jogStop']
 
 async function batch(manifest, dest, api) {
   const {assert,read,save,roles,starter,candidateFrames,within}=api
@@ -10,7 +11,8 @@ async function batch(manifest, dest, api) {
   const ids=jobs.map((_,i)=>'role'+(i+1))
   for(const [index,job] of jobs.entries()){
     const id=ids[index],dir=path.join(dest,id)
-    assert(job.action&&job.act,id+' 缺少动作名或出招稿')
+    assert(job.act ? job.action : job.jog||job.sprint||job.sprintFront||job.sprintBack||job.jogStart||job.jogStop,
+      id+' 请提供带名称的出招稿或独立跑姿')
     fs.mkdirSync(dir,{recursive:true})
     const sheets=new Map()
     async function collect(book,config){
@@ -58,13 +60,21 @@ async function batch(manifest, dest, api) {
       a.oldHits=a.hits
     }
     a.name=job.name||a.name
-    a.action=job.action
+    a.action=job.action||a.oldAction
     a.description=job.description||'候选动作。左右同时接收移动与出招指令。'
     a.extra=job.extra||'本页仅作试演。'
-    a.hdBeak=job.beak
-    a.hits=job.hits
-    a.impact=job.impact??null
-    for(const field of ['lift','travel','entry','exit','recoverMs','landing'])if(job[field]!=null)a[field]=job[field]
+    if(job.act){
+      a.hdBeak=job.beak
+      a.hits=job.hits
+      a.impact=job.impact??null
+    }else{
+      delete a.hd.same
+      a.impact=a.oldImpact
+      a.hits=a.oldHits
+      a.hdBeak=a.oldBeak
+    }
+    for(const field of ['lift','travel','entry','exit','recoverMs','landing','jogStride','sprintStride'])
+      if(job[field]!=null)a[field]=job[field]
     await collect(a.hd,job)
     save(path.join(dir,'rig.json'),a)
   }

@@ -31,11 +31,34 @@ function confine(x,y){
   return inside?[x,y]:near
 }
 
+// 两套整身稿共用落脚相位。0 与 0.5 为两脚接地，切换时不倒带、不叠化。
+function hasGaits(book){
+  return !!(book.jog||book.sprint||book.sprintFront||book.sprintBack)
+}
+function gaitCycle(a,book){
+  const base=a.speed||H*a.size*a.stride*1000/total(book.move)
+  let sprint=false
+  return (phase,speed,view,boost,launch=false,braking=false)=>{
+    // 起跑和蹬地反向时可以直接进冲刺。连续跑改按实际速度换挡，避免临界点反复切。
+    if(!braking)sprint=boost ? launch||speed>base*(sprint ? .8 : 1.26) : sprint&&speed>base*1.13
+    let key=book.jog?'jog':'move'
+    if(view===1)key=sprint&&book.sprintFront?'sprintFront':'front'
+    else if(view===-1)key=sprint&&book.sprintBack?'sprintBack':'back'
+    else if(sprint&&book.sprint)key='sprint'
+    const stride=(key==='jog'?a.jogStride:key==='sprint'?a.sprintStride:0)||a.stride
+    phase=(phase+speed*dt/(H*a.size*stride))%1
+    const frames=book[key]
+    const k=expose(frames,total(frames)*phase,true).k
+    return {key,k,phase}
+  }
+}
+
 function walker(a,side,cruise){
   const hd=side==='hd', book=a[side], air=a.type==='wing'
   let x=800,y=559,vx=0,vy=0,phase=0,dir=1,elapsed=0,clock=0
-  let clip='idle',wasMoving=false,view=0
+  let clip='idle',wasMoving=false,view=0,wasSprinting=false
   const loop=cruise&&hd?'cruise':'move'
+  const gait=hasGaits(book)&&gaitCycle(a,book)
   return cmd=>{
     const mag=Math.hypot(cmd.x,cmd.y)||1
     const speed=(a.speed||H*a.size*a.stride*1000/total(book.move))*(cmd.boost?1.78:1)
@@ -54,7 +77,10 @@ function walker(a,side,cruise){
     if(cmd.face && !moving)dir=cmd.face
     const go=moving&&!wasMoving,stop=!moving&&wasMoving
     if(go||stop||reverse){
-      const key=reverse?'turn':go?'start':'stop'
+      const short=go?'jogStart':'jogStop'
+      const side=go?Math.abs(ty)<=Math.abs(tx)*1.65:!view
+      const light=side&&!reverse&&!(go?cmd.boost:wasSprinting)&&book[short]?.length
+      const key=light?short:reverse?'turn':go?'start':'stop'
       clip=hd&&book[key]?.length?key:moving?'move':'idle'
       elapsed=0
       if(!air&&(go||reverse&&clip==='turn'))phase=0
@@ -62,7 +88,7 @@ function walker(a,side,cruise){
     if(!['move','idle'].includes(clip)&&elapsed>=total(book[clip])){
       clip=moving?'move':'idle';elapsed=0
     }
-    if(moving&&clip==='move')phase=(phase+ds/(H*a.size*a.stride))%1
+    if(moving&&clip==='move'&&!gait)phase=(phase+ds/(H*a.size*a.stride))%1
     // 吐焰末格回到双翼举起；只在右侧续接巡航起始相位。原版本身保持连续。
     if(cmd.cycle && air && !a.syncWing)clock=0
     else clock+=dt*1000
@@ -73,10 +99,17 @@ function walker(a,side,cruise){
       if(view&&clip==='move')key=view>0?'front':'back'
       if(view&&clip==='idle')key='stand'
     }
-    const frames=book[key]
+    if(moving)wasSprinting=!!cmd.boost
     // 翼拍即使悬停仍继续，手脚的步相才跟随走过的距离。
-    const t=clip==='move'||air&&clip==='idle'?(air?clock:phase*total(frames)):elapsed
-    const k=key==='stand'?Number(view<0):expose(frames,t,true).k
+    let k
+    if(gait&&clip==='move'){
+      ;({key,k,phase}=gait(phase,ds/dt,view,cmd.boost,go||reverse,!tx&&!ty))
+      wasSprinting=key.startsWith('sprint')
+    }else{
+      const frames=book[key]
+      const t=clip==='move'||air&&clip==='idle'?(air?clock:phase*total(frames)):elapsed
+      k=key==='stand'?Number(view<0):expose(frames,t,true).k
+    }
     wasMoving=moving;elapsed+=dt*1000
     return {x,y,view,dir:view?1:dir,facing:dir,speed:ds/dt,key,k,phase,action:clip==='move'?'run':clip}
   }
@@ -148,6 +181,12 @@ function createPair(a,mode='new'){
         if(entry&&ms<entry.duration){
           const i=entrance.key==='move'?entry.fromMove?.[entrance.k]:null
           if(i!=null){key='move';k=i}
+          else if(entrance.key==='jog'||entrance.key==='sprint'){
+            // 收步仍留在入招所用的跑姿里，避免闪回小图。保留原来的命中时刻。
+            const strip=a.hd[entrance.key]
+            key=entrance.key
+            k=(entrance.k+1)%strip.length
+          }
           else k=entry.k
           join='接招'
         }
@@ -187,7 +226,10 @@ function demo(a,mode,which){
     for(let i=0;i<ticks;i++)frames.push(sim({x,y,boost,act:act&&i===0}))
   }
   hold(42)
-  if(which==='action'){
+  if(which==='pace'){
+    hold(88,1);hold(54,1,0,true);hold(92,-1,0,true)
+    hold(91,-1);hold(55);hold(67,1);hold(60)
+  }else if(which==='action'){
     hold(period,0,0,false,true);hold(64)
   }else if(which==='cancel'){
     hold(58,1);hold(51,1,0,true)
