@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>墨行 · 云津港原画试演</title>
+<style>
+:root{color-scheme:dark;--rice:#faefd5;--gilt:#ecc885;--pine:#152825;--jade:#243c37;--dim:#b7c5b7;--seal:#983e25;--line:1px solid #c9c2a13d;--serif:Songti SC,STSong,'Noto Serif CJK SC',serif}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-rows:auto 1fr auto;width:100%;height:100vh;height:100dvh;min-height:280px;overflow:hidden;color:var(--rice);background:var(--pine);font:15px/1.4 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,select{border:var(--line);border-radius:7px;background:#ffffff05;padding:.5em .88em;white-space:nowrap}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+button:disabled{cursor:default;opacity:.45}
+button:hover,select:hover{background:#fff1cb16;border-color:#fff2}
+button[aria-pressed=true],.loud,.loud:hover{color:#192c27;background:var(--rice);border-color:var(--rice)}
+button:active{transform:translateY(1px)}
+header,footer{background:linear-gradient(106deg,#122321,#203631 74%,#1b302e);padding:12px clamp(14px,2.1vw,38px)}
+header,nav,.row,.tools,.sets,.left,.right,.name,.legend,.stamp,.foot,.time,.tag{display:flex;align-items:center;gap:10px}
+header,.row,.time{justify-content:space-between}
+header{border-bottom:1px solid #ac976d;padding-block:14px}
+.name{gap:13px;white-space:nowrap}
+.stamp{background:#9b3b22;border:1px solid #e7ad7e;box-shadow:0 0 0 2px #983e25;color:#ffefcb;writing-mode:vertical-rl;letter-spacing:1px;font:17px/1.18 var(--serif);padding:3px 2px}
+h1{display:inline-block;font:650 31px/1.2 var(--serif);letter-spacing:3px;margin:0}
+.name small{font:16px var(--serif);color:var(--gilt)}
+nav{border:var(--line);padding:3px;gap:3px;border-radius:10px;background:#0002}
+nav button{font:600 18px var(--serif);border:0;border-radius:6px;min-width:88px;padding:.55em 1.18em}
+.tools{gap:7px}
+.tools button{font-size:14px}
+main{min-height:0;display:grid;position:relative;grid-template-columns:1fr 1fr;gap:2px;background:#695841;user-select:none}
+main.solo{grid-template-columns:1fr}
+main section{min-width:0;min-height:0;position:relative;overflow:hidden;background:#d1b996}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+main section:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#30180025,transparent 18%,transparent 80%,#34180032);box-shadow:inset 0 0 45px #42200014}
+.tag,.foot,.expand{position:absolute;z-index:1}
+.tag,.foot{left:clamp(14px,2vw,35px);pointer-events:none}
+.tag,.expand{top:clamp(14px,2.7vh,27px)}
+.tag{background:#fff4daef;color:#24302b;gap:12px;box-shadow:0 1px 8px #3020081c;border-left:4px solid #6e6551;border-radius:2px 7px 7px 2px;padding:10px 15px}
+#right .tag{border-left-color:#a03821}
+.tag strong{font:650 clamp(17px,1.58vw,24px)/1.35 var(--serif);letter-spacing:.02em}
+.tag i{font-size:14px;font-style:normal;color:#70422b;border-left:1px solid #bead8f;padding-left:12px}
+.foot{bottom:clamp(13px,2.5vh,28px);gap:7px}
+.foot span,.foot b,.expand{background:#142a26d9;color:#fff5d9;border:1px solid #fff4d153;box-shadow:0 1px 6px #431b1020;border-radius:7px}
+.foot span,.foot b{padding:6px 12px;font-size:14px;font-weight:500}
+.foot b{color:#f1ce91}
+.foot b.strike{background:#9c3a24;color:#fff3d9}
+.expand{right:20px;width:36px;height:36px;display:grid;place-content:center;font-size:20px}
+.expand:hover{background:#283c37}
+#load{position:absolute;inset:0;background:#192f2b;display:grid;place-content:center;z-index:4;color:var(--gilt);letter-spacing:2px}
+footer{display:grid;gap:11px;border-top:1px solid #97713d;padding-bottom:calc(13px + env(safe-area-inset-bottom))}
+.time{gap:16px;font-size:13px;color:var(--dim)}
+.time b{color:var(--gilt);font-weight:500}
+#clock{min-width:96px;text-align:end}
+#rail{flex:1;display:flex;position:relative;align-items:center;min-width:20px}
+input[type=range]{margin:0;appearance:none;width:100%;height:18px;background:none;z-index:1}
+input::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--gilt) var(--pct),#d5ceae4d var(--pct))}
+input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:#ffebbf;box-shadow:0 0 0 2px #5d4c34}
+#marks{position:absolute;inset:0 6px;pointer-events:none}
+#marks i{position:absolute;top:2px;bottom:2px;width:2px;background:#f3a064}
+#marks i.alt{background:#fce8b5}
+.time em{font-style:normal;color:#e2d4b8}
+#timeline{min-height:36px}
+.sets{gap:6px}
+.sets button,.sets select,.left button,.right button{height:39px;padding:0 13px}
+#play{min-width:57px}
+select{color:var(--rice);background:#1a2c28}
+.legend{font-size:13px;color:var(--dim);gap:5px}
+kbd{font:12px/1.5 inherit;font-family:inherit;border:1px solid #e7e7cb52;color:var(--rice);padding:1px 6px;border-radius:5px}
+#act{touch-action:none;user-select:none;background:#983e25;border-color:#d78462;color:#fff1d7;font-weight:500;min-width:124px}
+#act:hover{background:#ae4b2f}
+#act kbd{margin-left:7px}
+#act.on{background:#ce7444}
+#mode{color:var(--gilt)}
+#mode[aria-pressed=true]{color:#172f2a;background:var(--gilt)}
+dialog{background:#f9efd8;color:#26332f;width:min(520px,90vw);border-radius:12px;padding:24px 28px;border:1px solid #7e5f40}
+dialog::backdrop{background:#09161195}
+dialog h2{font:650 24px var(--serif);margin:0 0 12px}
+dialog p{font-size:15px;line-height:1.8}
+dialog button{color:#fff;background:#264238}
+dialog button:hover{background:#365c54}
+[hidden]{display:none!important}
+@media(max-width:1180px){.name small,.legend{display:none}nav button{min-width:auto;padding:.55em 1em}.left,.right{gap:6px}}
+@media(max-width:990px){
+ header,footer{padding:9px 12px;gap:8px}body{font-size:13px}
+ .name{gap:8px}h1{font-size:22px}.stamp{font-size:13px}
+ nav button{font-size:15px;padding:.52em .8em}.tools button{font-size:13px;padding:7px 9px}
+ .sets button,.sets select,.left button,.right button{height:35px;padding:0 9px}
+ .left,.right,.sets,.tools{gap:5px}#act{min-width:auto}.time em{display:none}
+ .tag,.foot{left:12px}.tag{padding:7px 11px;gap:8px}.tag strong{font-size:16px}.tag i,.foot span,.foot b{font-size:12px}
+ .expand{right:12px;width:30px;height:30px;font-size:16px}.foot b,.foot span{padding:4px 9px}
+}
+@media(max-width:805px){
+ .tools button#full,.time #tip,.keys{display:none}
+ h1{font-size:18px;letter-spacing:1px}.name{gap:7px}nav button{font-size:14px;padding:.5em}
+ .row{flex-wrap:wrap;gap:7px}.sets{order:1}.right{order:2}.left{order:3}
+ .sets select{max-width:124px}#act kbd{display:none}
+ .tag i{font-size:12px;padding-left:6px}
+}
+@media(max-aspect-ratio:9/10){
+ main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}main.solo{grid-template-rows:1fr}
+ header{display:grid;grid-template-columns:auto auto;gap:7px;padding-top:calc(9px + env(safe-area-inset-top))}
+ .tools{justify-self:end}.name small{display:block;font-size:14px}
+ nav{grid-column:1/-1;grid-row:2;display:grid;grid-auto-columns:1fr;grid-auto-flow:column}
+ .tag,.expand{top:10px}.foot{bottom:9px}.foot b,.foot span{font-size:11px}.tag strong{font-size:15px}.tag{padding:6px 10px}
+ .time{gap:10px}.time #clock{font-size:12px}
+ .left{width:100%;justify-content:space-between}.sets button,.sets select,.left button,.right button{padding:0 8px;font-size:13px}
+ .row{gap:7px}.sets,.right{gap:4px}
+ #mode{margin-left:auto}footer{padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+}
+@media(max-height:520px) and (orientation:landscape){
+ header,footer{padding:4px 10px;gap:4px}.time{font-size:12px}
+ .stamp{display:none}.sets button,.sets select,.left button,.right button{height:29px}
+ nav button{font-size:14px;padding:6px 12px}.tag,.expand{top:8px}.foot{bottom:7px}
+ .tag strong{font-size:14px}.tag i{font-size:11px}#timeline{min-height:29px}
+}
+@media(max-width:445px){
+  .sets button,.sets select,.left button,.right button{padding:0 7px;font-size:12px}
+  .row{gap:5px}.sets,.right{gap:3px}#play{min-width:49px}
+}
+@media(max-width:370px){
+  .name small{display:none}
+  .sets button,.sets select,.left button,.right button{padding:0 5px;font-size:11px}
+  .left{gap:3px}
+}
+#gallery{padding:0;border:0;width:min(1260px,94vw);max-width:none;height:min(870px,91dvh);background:#142b27;color:var(--rice);box-shadow:0 18px 88px #001c19bb}
+#gallery[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#gallery .bar{display:flex;align-items:center;gap:12px;padding:12px 18px;flex-wrap:wrap}
+#gallery h2{font-size:21px;margin:0 auto 0 0}
+#gallery .bar span{color:var(--gilt);font-size:13px}
+#gallery .bar .count{margin-right:auto}
+#gallery button{color:var(--rice)}
+#gallery button[aria-pressed=true]{background:var(--rice);color:var(--pine)}
+#grid{display:grid;grid-auto-rows:max-content;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(258px,100%),1fr));gap:2px;overflow:auto;align-content:start;background:#827059}
+#grid button{padding:0;display:block;width:100%;border:none;border-radius:0;position:relative;overflow:hidden;background:#e9d9b9}
+#grid canvas{height:auto;width:100%;cursor:pointer;background:#f3e7d1}
+#grid small{display:block;font-size:14px;color:var(--rice);background:#30413a;text-align:left;padding:7px 12px}
+#grid button:hover:after,#grid button[aria-current=true]:after{content:"";position:absolute;inset:0;border:4px solid var(--gilt);pointer-events:none}
+#grid button[aria-current=true] small{background:#923e26}
+#gallery #sheetExit{background:transparent;font-size:20px;line-height:1}
+@media(max-width:700px){
+  .tools{gap:4px}.tools button{padding:7px}
+  #gallery .bar{padding:8px 9px;gap:6px}
+  #gallery .bar span{font-size:12px}#gallery h2{font-size:17px}
+  #gallery #sheetExit{padding:6px}
+  #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #grid small{font-size:11px;padding:5px}
+  #gallery button{padding:6px}
+}
+@media(max-width:460px){.name small{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="name"><span class="stamp">墨行</span><h1>云津港</h1><small>原画试演</small></div>
+<nav id="actors" aria-label="切换角色"></nav>
+<div class="tools">
+<button id="zoom" title="切换近景、全景与常规镜头 (Z)">近看</button>
+<button id="guide" aria-pressed="false" title="落脚线与发力点 (L)">落脚线</button>
+<button id="sheet" title="逐格检查本次回放 (G)">逐格</button>
+<button id="help">说明</button>
+<button id="full" title="全屏" aria-label="全屏">⛶</button>
+</div>
+</header>
+<main>
+<section id="left">
+<canvas aria-label="原版逐帧操作区域"></canvas>
+<div class="tag"><strong>原版逐帧</strong><i></i></div>
+<button class="expand" title="单看原版" aria-label="单看原版">↗</button>
+<div class="foot"><span></span><b></b></div>
+</section>
+<section id="right">
+<canvas aria-label="程序带原画操作区域"></canvas>
+<div class="tag"><strong>程序带原画</strong><i></i></div>
+<button class="expand" title="单看程序带原画" aria-label="单看程序带原画">↗</button>
+<div class="foot"><span></span><b></b></div>
+</section>
+<div id="load" role="status">载入云津港原画…</div>
+</main>
+<footer>
+<div class="time">
+<b id="state">连招回放</b>
+<div id="rail"><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="拖动时间轴"><span id="marks"></span></div>
+<span id="clock">0.00 s</span><em id="tip">金线标记发力</em>
+</div>
+<div id="timeline" class="row">
+<div class="sets">
+<button id="prev" title="上一格（逗号）" aria-label="上一格">上格</button>
+<button id="play" class="loud">暂停</button>
+<button id="next" title="下一格（句号）" aria-label="下一格">下格</button>
+<select id="rate" aria-label="播放速度"><option value="1">原速</option><option value=".5">½ 倍</option><option value=".25">¼ 倍</option><option value=".125">⅛ 倍</option></select>
+</div>
+<div class="left">
+<select id="script" aria-label="选择试演内容"><option value="chain">跑动接招</option><option value="action">只看出招</option><option value="cancel">出招反向</option><option value="turn">急停反向</option><option value="route">四向往返</option><option value="live">自由操控</option></select>
+<button id="reset" title="从头再来（R）">重来</button>
+<button id="mode">同招对照</button>
+<button id="flame" hidden aria-pressed="true">火焰</button>
+</div>
+<div class="right">
+<span class="legend"><kbd>WASD</kbd>移动　<kbd>Shift</kbd>加速</span>
+<button id="run">操控</button>
+<button id="act"><span>出招</span><kbd>J</kbd></button>
+</div>
+</div>
+</footer>
+<dialog id="gallery">
+<div class="bar"><h2 id="sheetTitle">逐格检查</h2><button id="sheetLeft">原版逐帧</button><button id="sheetRight">程序带原画</button><button id="sheetExit" aria-label="关闭逐格检查">×</button></div>
+<div id="grid"></div>
+<div class="bar"><span class="count" id="sheetCount"></span><span>选一格回同屏</span><button id="earlier">前一页</button><button id="later">后一页</button></div>
+</dialog>
+<dialog id="hints">
+<h2>云津港 · 原画试演</h2>
+<p id="about"></p>
+<p>两边同时收到按键。直接按方向键或 WASD 移动，按住 Shift 加速，按 J 出招。触屏在任意半边拖动，长距离拖动可加速，另一指可点招式。点「重来」回到场地中央。</p>
+<p>空格暂停，逗号和句号切换相邻画格。拖动时间轴可复看刚才的操作，重新按方向键回到实时位置。按 G 打开这段动作的逐格图，点一格回到同一时刻。按 Z 切镜头，L 切参考线，数字键可切换角色。</p>
+<p id="details"></p>
+<button id="close">回到试演</button>
+</dialog>
+<script>
+'use strict'
+const data=/*DATA*/
+;
+/*MOTION*/
+;
+/*EXTENSION*/
+;
+/*PLAYER*/
+</script>
+</body>
+</html>
