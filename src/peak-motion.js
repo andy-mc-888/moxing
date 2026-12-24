@@ -12,16 +12,20 @@ const flowFade=(t,life,rise=.12,fall=.29)=>peakEase(t/rise)*peakEase((life-t)/fa
 const flowOut=t=>1-(1-sat(t))**3;
 const flowBeat=(t,a,b)=>sat((t-a)/(b-a));
 function flowChord(f,n){
- if(f.i===5&&kuiBuffers)return playKui(n);
+ if(f.i===5){
+  if(kuiCue!==f)playKui(n);
+  kuiCue=null;
+  return
+ }
  let i=f.i,base=[392,110,330,440,523,93,147,293,220,247,98,196,165,123,392,523,659,82][i];
  if(n<0){
   tone(base,.67,.043,base*1.5,'sine');tone(base*.5,.7,.039,base*.48,'triangle');
   tone(base*2,.24,.022,base*3.02,'sine',.055);
   return
  }
- let end=n===f.times.length-1,hard=[1,5,6,10,13,17].includes(i);
+ let end=n===f.times.length-1,hard=[1,6,10,13,17].includes(i);
  if(hard||end)tone(hard?145:176,end?.48:.29,end?.063:.042,46,'triangle');
- if(i===5||i===14||i===8)tone(986,.175,.033,114,'triangle');
+ if(i===14||i===8)tone(986,.175,.033,114,'triangle');
  else if(i===16&&end)for(let j=0;j<6;j++)tone(1200+149*j,.47,.022,895+139*j,'sine',j*.029);
  else if(i===13){tone(109,.92,.059,82);tone(326,1.1,.04,260,'triangle')}
  else{

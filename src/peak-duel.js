@@ -148,12 +148,13 @@ function recordPeakBeat(f,n,from,hits,silent=false){
  f.bursts.push({n,at:f.times[n],from,hits,center});
  if(!silent)flowChord(f,n)
 }
-function advancePeakSkill(d,dt){
+function advancePeakSkill(d,dt,rate=1){
  d.peakWait=Math.max(0,d.peakWait-dt);
  let f=d.peakCast;
  if(f){
   f.age+=dt;
   while(f.beat<f.times.length&&f.age>=f.times[f.beat])peakPulse(d,f,f.beat++);
+  cueKui(f,rate);
   if(f.age>f.times.at(-1)+.64)d.peakCast=null
  }
  if(!guild.pendingPeaks)advanceKeeperMarks(d,dt)

@@ -131,10 +131,11 @@ function tickDuel(dt){
  supplyCD=Math.max(0,supplyCD-dt);
  if(resolveBandit())return;
  if(d.freeze>0){d.freeze-=dt;return}
- if(d.slowTime>0){d.slowTime-=dt;dt*=.27}
+ const rate=d.slowTime>0?.27:1;
+ if(d.slowTime>0){d.slowTime-=dt;dt*=rate}
  advanceSpirits(dt);
  if(d.trail&&pendingRite())return;
- advancePeakSkill(d,dt);
+ advancePeakSkill(d,dt,rate);
  if(overlay||d.trail&&pendingRite())return;
  if(resolveBandit())return;
  d.riposte=Math.max(0,d.riposte-dt);

@@ -123,7 +123,8 @@ function tickFlowStage(dt){
  if(s.time>=0){
   if(!s.started){s.started=true;flowChord(f,-1)}
   // 小步采样跨过命中点时，先按准确时刻留下轨迹再绘制当前帧。
-  sampleFlow(f,s.time)
+  sampleFlow(f,s.time);
+  cueKui(f,rate)
  }
  drawFlowStage(s)
 }

@@ -135,7 +135,11 @@ function guardBlow(m,damage,stun,force,c,peak=false){
  }
  d.hits++;d.chain=1.7;d.shock=Math.max(d.shock,force*.105);
  if(m.hp&&m.master&&!m.enraged&&m.hp<=m.max*.58)breakStance(m);
- if(!m.hp){if(d.trip||!d.training&&escortJob(job)){m.alias=m.alias||banditNames[m.type];tripDrop(m)}m.dead=.47;tone(196,.38,.055,55,'triangle')}
+ if(!m.hp){
+  if(d.trip||!d.training&&escortJob(job)){m.alias=m.alias||banditNames[m.type];tripDrop(m)}
+  m.dead=.47;
+  if(!peak||d.peakCast?.i!==5)tone(196,.38,.055,55,'triangle')
+ }
 }
 function opponentHeight(m){
  return m.peakBoss?peakBodyHeight(m):[119,144,121][m.type]*(m.master?1.13:1)
