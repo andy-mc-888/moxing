@@ -226,6 +226,35 @@ async function packIcons(){
   const skillIcons=await packFrames('skillIcons',{max:254},{frames:seals})
   write(out+'/icons.json',{keeperIcons,rideIcons,skillIcons})
 }
+// 沈砚的双步态按原稿标定身高，裁透明边前保留每格的地面锚点。腾空时锚点可在画面外。
+async function packShenGait(){
+  const dir='art/shen/gait',atlas={}
+  for(const [name,clip] of Object.entries(read(dir+'/clips.json'))){
+    const {frames:cells,stride,beats,at,lift}=clip
+    const frames=[],ms=[],anchors=[],scales=[]
+    for(const [file,left,top,width,height,x,y,body,time] of cells){
+      if(![left,top,width,height,x,y,body,time].every(Number.isFinite)||body<=0||time<=0)
+        throw Error(name+' 取格、锚点或身高无效')
+      frames.push(sharp(path.join(dir,file)).extract({left,top,width,height}))
+      ms.push(time)
+      anchors.push([x/width,y/height,height/body])
+      scales.push(Math.max(width,height)/body)
+    }
+    const sizes=h=>scales.map(scale=>Math.round(scale*h))
+    const sheet=await packFrames(name,{max:sizes(256),small:sizes(121),nearLossless:60},{frames,ms})
+    sheet.anchors=anchors
+    if(stride)sheet.distance=stride
+    if(beats){
+      if(at.length!==cells.length||lift.length!==cells.length||
+        at.some((n,i)=>!Number.isInteger(n)||n<0||n>=beats||i>0&&n<=at[i-1]))
+        throw Error(name+' 过渡时间轴无效')
+      Object.assign(sheet,{beats,at,lift})
+    }
+    atlas[name]=sheet
+    console.log(name,cells.length)
+  }
+  write(out+'/shen-gait.json',atlas)
+}
 async function main(){
   if(!requested.length||requested.includes('covers')){
     fs.mkdirSync('assets/covers',{recursive:true})
@@ -245,6 +274,7 @@ async function main(){
     }
     write(out+'/'+group+'.json',atlas)
   }
+  if(!requested.length||requested.includes('shen')||requested.includes('shen-gait'))await packShenGait()
   if(!requested.length||requested.some(name=>['icons','peaks','spirits','wind','shen'].includes(name)))await packIcons()
 }
 main().catch(err=>{console.error(err);process.exitCode=1})
