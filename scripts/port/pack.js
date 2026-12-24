@@ -64,13 +64,6 @@ async function starter(dir, candidate,role='shen',grid) {
     actor.description='候选稿待标注。检查比例、锚点、发力格与进出姿势，切到同招可查看底稿。'
     actor.extra='候选动作采用初始参数，发力格确认后再用于验收。'
     actor.impact=null
-    actor.syncWing=false
-    if(actor.hits){actor.oldHits=actor.hits;delete actor.hits}
-    if(actor.hdBeak){actor.sameBeak=actor.hdBeak;delete actor.hdBeak}
-    for(const f of hd.act){
-      if(actor.type==='wing'){f[5]=f[3]*.61;f[6]=f[4]*.43;f[7]=1.66/f[4]}
-      if(actor.type==='paw'){f[6]=f[4]*.83;f[7]=1.85/f[3]}
-    }
   }
   save(path.join(dir,'rig.json'),actor)
   return actor
@@ -197,7 +190,7 @@ async function main(args) {
     dir=await require('./batch')(folder,path.join(root,'dist/port-batch'),
       {assert,read,save,roles,starter,candidateFrames,within})
   }else if(dir==='--init'){
-    assert(folder,'--init 需要新目录。可选 --role shen|tiewan|tiger|phoenix，随后是透明 GIF 或 PNG 列x行')
+    assert(folder,'--init 需要新目录。内置参照为沈砚，可附透明 GIF 或 PNG 列x行')
     const role=options[0]==='--role'?options.splice(0,2)[1]:'shen'
     assert(roles.includes(role),'请选择 '+roles.join(' / '))
     assert(options.length<=2,'请传一个候选 GIF 或一张 PNG 和列x行')
@@ -207,7 +200,7 @@ async function main(args) {
     fs.mkdirSync(dir,{recursive:true})
     await starter(dir,options[0],role,options[1])
     console.log('本地标注文件',path.join(dir,'rig.json'))
-  }else assert(!folder,'用法 npm run art:port -- [目录 | --init 新目录 [--role 角色] [原稿 [列x行]]]')
+  }else assert(!folder,'用法 npm run art:port -- [目录 | --init 新目录 [--role shen] [原稿 [列x行]]]')
   await build(path.resolve(dir))
   if(previews)await require('./previews')(dir,read(folder))
 }
